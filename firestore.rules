@@ -15,12 +15,27 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
-    // 중고 마켓: 누구나 보기, 접속한 사람만 올리기, 내 글만 지우기
+    // 내 글 고치기: 내 글만, 글쓴이·작성 시간은 못 바꿈
+    function mineEdit() {
+      return request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function mine() {
+      return request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // 중고 마켓: 누구나 보기, 접속한 사람만 올리기, 내 글만 고치기·지우기
     match /used/{id} {
       allow read: if true;
       allow create: if base() && okText("name", 80) && okText("town", 80) && okText("price", 30)
         && request.resource.data.keys().hasOnly(["name", "town", "price", "uid", "createdAt"]);
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow update: if mineEdit() && okText("name", 80) && okText("town", 80) && okText("price", 30)
+        && request.resource.data.keys().hasOnly(["name", "town", "price", "uid", "createdAt", "updatedAt"]);
+      allow delete: if mine();
     }
 
     // 유기펫
@@ -28,7 +43,9 @@ service cloud.firestore {
       allow read: if true;
       allow create: if base() && okText("title", 80) && okText("desc", 80)
         && request.resource.data.keys().hasOnly(["title", "desc", "uid", "createdAt"]);
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow update: if mineEdit() && okText("title", 80) && okText("desc", 80)
+        && request.resource.data.keys().hasOnly(["title", "desc", "uid", "createdAt", "updatedAt"]);
+      allow delete: if mine();
     }
 
     // 동네 채팅
@@ -36,7 +53,9 @@ service cloud.firestore {
       allow read: if true;
       allow create: if base() && okText("text", 80)
         && request.resource.data.keys().hasOnly(["text", "uid", "createdAt"]);
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow update: if mineEdit() && okText("text", 80)
+        && request.resource.data.keys().hasOnly(["text", "uid", "createdAt", "updatedAt"]);
+      allow delete: if mine();
     }
   }
 }

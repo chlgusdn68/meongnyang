@@ -341,6 +341,32 @@
       transform: scale(0.97);
     }
 
+    /* 내 글 수정·삭제 버튼 */
+    .mine {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mine button {
+      width: auto;
+      margin: 0;
+      padding: 6px 14px;
+      font-size: 13px;
+      border-radius: 99px;
+      background: #f3efe9;
+      color: var(--sub);
+    }
+
+    .mine button.del {
+      color: #c0392b;
+    }
+
+    .mine button[type="submit"] {
+      background: var(--main);
+      color: #ffffff;
+    }
+
     /* 하단 플로팅 내비게이션 바 */
     nav {
       position: fixed;
@@ -440,6 +466,35 @@
     const form = (a, b, c, label) =>
       `<form class="card"><b>${label}</b><input name="a" placeholder="${a}" required><input name="b" placeholder="${b}" required>${c ? `<input name="c" placeholder="${c}" required>` : ""}<button type="submit">등록하기</button></form>`;
 
+    // 글 한 개의 칸 값 (폰 저장: 배열/문자열, 서버: { id, mine, v })
+    const vals = x => typeof x === "string" ? [x] : Array.isArray(x) ? x : x.v;
+
+    // 종류별 입력 칸 이름과 글자 수 제한
+    const fields = {
+      used: ["물건 이름", "동네", "가격 또는 나눔"],
+      pets: ["이름 · 품종 · 나이", "보호소 · 지역 · 특징"],
+      chat: ["메시지"]
+    };
+    const maxLen = [80, 80, 30];
+
+    // 지금 고치고 있는 글 ("종류:글번호")
+    let editing = null;
+
+    // 글 카드 — 내 글이면 수정·삭제 버튼, 고치는 중이면 수정 폼
+    const item = (kind, x) => {
+      const v = vals(x);
+      if (x.id && editing === kind + ":" + x.id) {
+        return `<form class="card" data-kind="${kind}" data-id="${esc(x.id)}"><b>글 수정</b>` +
+          fields[kind].map((p, i) =>
+            `<input name="${"abc"[i]}" placeholder="${p}" value="${esc(v[i] || "")}" maxlength="${maxLen[i]}" required>`).join("") +
+          `<div class="mine"><button type="submit">저장</button><button type="button" data-cancel="1">취소</button></div></form>`;
+      }
+      const tools = x.mine
+        ? `<div class="mine"><button type="button" data-edit="${kind}:${esc(x.id)}">수정</button><button type="button" class="del" data-del="${kind}:${esc(x.id)}">삭제</button></div>`
+        : "";
+      return card(v[0], v[1] || "", v[2] || "").replace(/<\/div>$/, tools + "</div>");
+    };
+
     // 카테고리별 안내 데이터
     const info = {
       "🏥 주변 병원": "병원 정보와 후기가 들어갈 자리입니다. 지도 연동은 아직 없습니다.",
@@ -509,18 +564,18 @@
           ].map((x, i) => pic(x[0], x[1], "예시 상품", x[2], i)).join("")}
         </div>
         <h2>가족을 기다려요</h2>
-      ` + d.pets.map(x => card(...x)).join(""),
+      ` + d.pets.map(x => card(...vals(x))).join(""),
 
       "🛍️ 마켓": () =>
         form("물건 이름", "동네", "가격 또는 나눔", "중고 물건 올리기") +
-        d.used.map(x => card(...x)).join(""),
+        d.used.map(x => item("used", x)).join(""),
 
       "🐾 유기펫": () =>
         form("이름 · 품종 · 나이", "보호소 · 지역 · 특징", "", "보호 동물 무료 등록") +
-        d.pets.map(x => card(...x)).join(""),
+        d.pets.map(x => item("pets", x)).join(""),
 
       "💬 채팅": () =>
-        d.chat.map(x => card(x, "")).join("") +
+        d.chat.map(x => item("chat", x)).join("") +
         `<form><input name="a" placeholder="메시지 입력" required><button type="submit">전송</button></form>`,
 
       "☰ 카테고리": () =>
@@ -529,13 +584,31 @@
     };
 
     // 전체 화면 다시 그리기
+    // 다른 사람이 글을 올려 화면이 바뀌어도, 입력 중이던 글자는 그대로 남김
+    let drawnTab = null;
+    const inputKey = i => cur + (i.form.dataset.id || "new") + i.name;
     function draw() {
+      const keep = {};
+      let focus = null;
+      if (drawnTab === cur) {
+        $("m").querySelectorAll("form input").forEach(i => {
+          keep[inputKey(i)] = i.value;
+          if (i === document.activeElement) focus = inputKey(i);
+        });
+      }
+
       $("seg").style.display = cur === "🏠 홈" ? "inline-flex" : "none";
       $("seg").innerHTML = ["발견", "펫스타"]
         .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🔍" : "📸"} ${v}</button>`)
         .join("");
 
       $("m").innerHTML = tabs[cur]();
+      drawnTab = cur;
+      $("m").querySelectorAll("form input").forEach(i => {
+        const key = inputKey(i);
+        if (key in keep) i.value = keep[key];
+        if (key === focus) i.focus();
+      });
 
       $("n").innerHTML = Object.keys(tabs)
         .map(k => `<button type="button" class="${k === cur ? "on" : ""}" data-t="${k}"><span>${k.split(" ")[0]}</span>${k.split(" ")[1]}</button>`)
@@ -546,7 +619,22 @@
     document.addEventListener("click", e => {
       const btn = e.target.closest("button");
       if (!btn) return;
-      const { t, k, v, l, g } = btn.dataset;
+      const { t, k, v, l, g, edit, cancel, del } = btn.dataset;
+      if (edit) {
+        editing = edit;
+        draw();
+      }
+      if (cancel) {
+        editing = null;
+        draw();
+      }
+      if (del && app.remote && confirm("이 글을 지울까요? 지운 글은 되살릴 수 없어요.")) {
+        const [kind, id] = del.split(":");
+        app.remote.remove(kind, id).catch(err => {
+          console.warn("삭제 실패:", err);
+          alert("삭제에 실패했어요. 잠시 후 다시 시도해 주세요.");
+        });
+      }
       if (g) {
         cols = g;
         try { localStorage.setItem("cols", g); } catch (err) {}
@@ -562,6 +650,7 @@
       }
       if (t) {
         cur = t;
+        editing = null;
         draw();
       }
       if (k) {
@@ -577,7 +666,27 @@
       e.preventDefault();
       const form = e.target;
       const f = new FormData(form);
-      const a = String(f.get("a") || "").trim().slice(0, 80);
+
+      // 내 글 수정 저장
+      if (form.dataset.id) {
+        const kind = form.dataset.kind;
+        const values = fields[kind].map((_, i) => String(f.get("abc"[i]) || "").trim().slice(0, maxLen[i]));
+        if (values.some(x => !x) || !app.remote) return;
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true;
+        try {
+          await app.remote.update(kind, form.dataset.id, values);
+          editing = null;
+          draw();
+        } catch (err) {
+          console.warn("수정 실패:", err);
+          alert("수정에 실패했어요. 잠시 후 다시 시도해 주세요.");
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      const a =String(f.get("a") || "").trim().slice(0, 80);
       const b = String(f.get("b") || "").trim().slice(0, 80);
       const c = String(f.get("c") || "").trim().slice(0, 30);
       if (!a) return;
@@ -597,6 +706,9 @@
           else d.chat.push(a);
           save();
         }
+        // 올린 뒤 입력칸 비우기 (화면이 이미 다시 그려졌을 수 있어서 지금 화면 기준으로)
+        $("m").querySelectorAll("form:not([data-id]) input").forEach(i => (i.value = ""));
+        if (btn) btn.disabled = false;
         draw();
       } catch (err) {
         console.warn("저장 실패:", err);
@@ -632,7 +744,7 @@
       const V = "11.0.2";
       const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
       const { getAuth, signInAnonymously, onAuthStateChanged } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
-      const { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } =
+      const { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, query, orderBy, limit, onSnapshot, serverTimestamp } =
         await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
       const fb = initializeApp(firebaseConfig);
@@ -653,8 +765,13 @@
         for (const [kind, s] of Object.entries(shape)) {
           const q = query(collection(db, kind), orderBy("createdAt", s.order), limit(s.max));
           onSnapshot(q, snap => {
-            const rows = snap.docs.map(doc => s.keys.map(k => doc.get(k) || ""));
-            app.setData(kind, kind === "chat" ? rows.map(r => r[0]) : rows);
+            // mine = 이 폰(이 사용자)이 쓴 글인지
+            const rows = snap.docs.map(x => ({
+              id: x.id,
+              mine: x.get("uid") === user.uid,
+              v: s.keys.map(k => x.get(k) || "")
+            }));
+            app.setData(kind, rows);
           }, err => console.warn(kind + " 불러오기 실패:", err));
         }
 
@@ -663,7 +780,14 @@
             const data = { uid: user.uid, createdAt: serverTimestamp() };
             shape[kind].keys.forEach((k, i) => (data[k] = values[i] || ""));
             return addDoc(collection(db, kind), data);
-          }
+          },
+          // 내 글 고치기 (보안 규칙이 내 글인지 한 번 더 확인함)
+          update: (kind, id, values) => {
+            const data = { updatedAt: serverTimestamp() };
+            shape[kind].keys.forEach((k, i) => (data[k] = values[i] || ""));
+            return updateDoc(doc(db, kind, id), data);
+          },
+          remove: (kind, id) => deleteDoc(doc(db, kind, id))
         };
       });
 
