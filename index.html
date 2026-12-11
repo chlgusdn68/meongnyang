@@ -954,6 +954,20 @@
     }
 
     .rep b { font-size: 14px; }
+
+    /* 관리자: 가입한 사람들 */
+    .mem-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 6px; }
+    .mem-stats div { padding: 12px 6px; border-radius: 14px; background: #f7f4f1; text-align: center; }
+    .mem-stats b { display: block; font-size: 20px; font-weight: 800; color: var(--main); }
+    .mem-stats small { color: var(--sub); font-size: 12px; }
+    .mem-q { width: 100%; margin: 10px 0 4px; padding: 12px 14px; border: 0; border-radius: 12px; background: #f2f4f6; font-size: 15px; }
+    .mem { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
+    .mem-ava { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: #f7efe9; font-size: 20px; }
+    .mem-who { flex: 1; min-width: 0; }
+    .mem-who b { display: flex; align-items: center; gap: 4px; font-size: 15px; }
+    .mem-who small { color: var(--sub); font-size: 12.5px; }
+    .mem-btn { width: auto; margin: 0; padding: 7px 12px; border-radius: 10px; background: #fdecec; color: #d64545; font-size: 12.5px; font-weight: 700; }
+    .mem-btn.off { background: #f2f4f6; color: #4e5968; }
     .rep p { margin: 4px 0 8px; font-size: 13px; }
 
     .rep .row-btns {
@@ -1052,6 +1066,40 @@
     .my-head p {
       margin: 2px 0 0;
       font-size: 13.5px;
+    }
+
+    .ava { overflow: hidden; }
+    .ava-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .pd-ava .ava-img, .mem-ava .ava-img { border-radius: 50%; }
+    .pd-ava, .mem-ava { overflow: visible; }
+    .pd-ava .ava-img { position: relative; z-index: 1; }
+    .mem-ava { overflow: hidden; }
+
+    .my-ava { position: relative; margin: 0; padding: 0; overflow: visible !important; cursor: pointer; }
+    .my-ava .ava-img { border-radius: 50%; }
+    .my-cam {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      background: var(--main);
+      color: #ffffff;
+    }
+    .my-edits { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .my-edits .my-edit { margin-top: 16px; }
+    .my-photo-del { width: auto; margin: 10px auto 0; display: block; padding: 4px 8px; background: none; color: var(--sub); font-size: 12.5px; font-weight: 500; text-decoration: underline; }
+    .cr-stage.round::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
     }
 
     .my-edit {
@@ -3224,7 +3272,7 @@
           ? `<button type="button" class="dots-btn" data-act="${kind}:${esc(x.id)}" aria-label="더 보기 메뉴">⋯</button>`
           : "";
       const badge = x.admin ? '<span class="badge">관리자</span>' : "";
-      const by = x.nick ? `<div class="by"><span class="ava">${esc(x.ava || "🐾")}</span>${esc(x.nick)}${badge}</div>` : "";
+      const by = x.nick ? `<div class="by"><span class="ava">${av(x.ava, x.pic)}</span>${esc(x.nick)}${badge}</div>` : "";
       const talk = !x.mine && x.u && kind !== "chat"
         ? `<button type="button" class="chat-btn" data-dm-start="${kind}:${esc(x.id)}">💬 채팅하기</button>`
         : "";
@@ -3901,14 +3949,14 @@
         <button type="button" class="sheet-bg" data-sheet-close="1" aria-label="닫기"></button>
         <div class="sheet-panel">
           <div class="grab"></div>
-          <div class="ava big-ava">${esc(p.ava)}</div>
+          <div class="ava big-ava">${av(p.ava, p.photo)}</div>
           <b class="sheet-nick">${esc(p.nick)}${me.admin ? '<span class="badge">관리자</span>' : ""}</b>
           <p>📍 ${esc(p.town)}</p>
           <p style="font-size:12.5px">${me.idName ? "아이디 " + esc(me.idName) : esc(me.email || "")}</p>
           ${me.banned ? '<p class="msg bad" style="text-align:center">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
           ${me.phone ? "" : '<button type="button" data-verify-phone="1" style="margin-top:18px">📱 휴대폰 인증하기</button>'}
           <button type="button" data-edit-profile="1" style="margin-top:${me.phone ? 18 : 0}px">프로필 수정</button>
-          ${me.admin ? '<button type="button" data-admin="1">🛡️ 관리자 · 신고 목록</button>' : ""}
+          ${me.admin ? '<button type="button" data-admin="1">🛡️ 관리자 · 신고 목록</button><button type="button" data-members="1">👥 가입한 사람들</button>' : ""}
           ${Object.keys(blocked).length ? `<button type="button" class="out" data-blocklist="1">차단한 이웃 ${Object.keys(blocked).length}명</button>` : ""}
           <button type="button" class="out" data-logout="1">로그아웃</button>
           <div class="sheet-links">
@@ -3973,14 +4021,18 @@
 
           <div class="my-card">
             <div class="my-head">
-              <span class="ava">${esc(p.ava)}</span>
+              <button type="button" class="ava my-ava" data-ava-photo="1" aria-label="프로필 사진 바꾸기">${av(p.ava, p.photo)}<i class="my-cam"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="3.2" fill="#c4654d"/></svg></i></button>
               <div>
                 <b>${esc(p.nick)}${me.admin ? '<span class="badge">관리자</span>' : ""}</b>
                 <p>📍 ${esc(p.town)}</p>
               </div>
             </div>
             ${me.banned ? '<p class="msg bad" style="margin:12px 0 0">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
-            <button type="button" class="my-edit" data-edit-profile="1">프로필 수정 (닉네임 · 동네 · 캐릭터)</button>
+            <div class="my-edits">
+              <button type="button" class="my-edit" data-ava-photo="1">📸 ${p.photo ? "사진 바꾸기" : "프로필 사진 걸기"}</button>
+              <button type="button" class="my-edit" data-edit-profile="1">✏️ 프로필 수정</button>
+            </div>
+            ${p.photo ? '<button type="button" class="my-photo-del" data-ava-photo-del="1">사진 지우고 이모지로 돌아가기</button>' : ""}
           </div>
 
           <div class="my-card">
@@ -4010,6 +4062,7 @@
           <div class="my-card">
             <h3>설정</h3>
             ${me.admin ? `<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
+              <button type="button" class="my-row" data-members="1">👥 가입한 사람들</button>
               <button type="button" class="my-row" data-posts-make="1">🧪 예시 글 올리기 (마켓·유기펫)</button>
               <button type="button" class="my-row warn" data-posts-clear="1">🧪 예시 글 지우기</button>
               <button type="button" class="my-row" data-demo-make="1">🧪 시험용 대화방 만들기</button>
@@ -4124,6 +4177,51 @@
       }
     }
 
+    // 관리자: 가입한 사람들
+    let members = [];
+    function membersHTML(q = "") {
+      const t = q.trim().toLowerCase();
+      const rows = t ? members.filter(m => (m.nick + " " + m.town).toLowerCase().includes(t)) : members;
+      return rows.length ? rows.map(m => `
+        <div class="mem">
+          <span class="mem-ava">${av(m.ava, m.photo)}</span>
+          <div class="mem-who"><b>${esc(m.nick || "?")}${m.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${esc(m.town || "-")}</small></div>
+          ${m.admin ? ""
+            : m.banned
+              ? `<button type="button" class="mem-btn off" data-unban="${esc(m.id)}" data-after-members="1">정지 풀기</button>`
+              : `<button type="button" class="mem-btn" data-ban="${esc(m.id)}" data-ban-nick="${esc(m.nick || "")}" data-after-members="1">이용 정지</button>`}
+        </div>`).join("") : '<p class="empty">찾는 이웃이 없어요.</p>';
+    }
+
+    async function openMembers() {
+      openPanel('<b class="sheet-title">👥 가입한 사람들</b><p class="sheet-sub">불러오는 중…</p>');
+      try {
+        members = await app.admin.members();
+        const towns = {};
+        members.forEach(m => { if (m.town) towns[m.town] = (towns[m.town] || 0) + 1; });
+        const top = Object.entries(towns).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        openPanel(`
+          <b class="sheet-title">👥 가입한 사람들</b>
+          <div class="mem-stats">
+            <div><b>${members.length}</b><small>전체 이웃</small></div>
+            <div><b>${members.filter(m => m.banned).length}</b><small>이용 정지</small></div>
+            <div><b>${Object.keys(towns).length}</b><small>동네 수</small></div>
+          </div>
+          ${top.length ? `<p class="sheet-sub">많이 사는 동네: ${top.map(([k, n]) => `${esc(k)} ${n}명`).join(" · ")}</p>` : ""}
+          <input id="memQ" class="mem-q" placeholder="닉네임이나 동네로 찾기" autocomplete="off">
+          <div id="memList">${membersHTML()}</div>
+          <p class="sheet-sub" style="margin-top:14px">이메일·전화번호·가입 날짜는 Firebase 콘솔 → Authentication(사용자) 화면에서 볼 수 있어요.</p>
+          <div class="menu-list"><button type="button" class="cancel" data-sheet-close="1">닫기</button></div>`);
+      } catch (err) {
+        console.warn("가입자 목록 실패:", err);
+        openPanel('<b class="sheet-title">👥 가입한 사람들</b><p class="msg bad">목록을 불러오지 못했어요.</p>');
+      }
+    }
+
+    document.addEventListener("input", e => {
+      if (e.target.id === "memQ" && $("memList")) $("memList").innerHTML = membersHTML(e.target.value);
+    });
+
     function closeSheet() {
       $("sheet").className = "";
       $("sheet").innerHTML = "";
@@ -4228,7 +4326,7 @@
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
-        const ava = start ? `<span class="ava">${esc(x.ava || "🐾")}</span>` : '<span class="ava-sp"></span>';
+        const ava = start ? `<span class="ava">${av(x.ava, x.pic)}</span>` : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
         return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
       }).join("");
@@ -4375,7 +4473,7 @@
             <div class="swipe">
               <button type="button" class="swipe-del" data-room-del="${esc(r.id)}">삭제</button>
               <button type="button" class="room-item${isPinned(r) ? " pinned" : ""}" data-room="${esc(r.id)}">
-                <span class="ava">${esc(p.ava || "🐾")}</span>
+                <span class="ava">${av(p.ava, p.pic)}</span>
                 <span class="room-txt">
                   <span class="room-top"><b>${esc(p.nick || "이웃")}</b><span class="room-flags">${isPinned(r) ? "📌" : ""}${isMuted(r) ? "🔕" : ""}</span><small>${esc(p.town || "")}${p.town && r.at ? " · " : ""}${listTime(r.at)}</small></span>
                   <span class="room-last">${esc(last)}</span>
@@ -4410,7 +4508,7 @@
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
-        const ava = start ? `<span class="ava">${esc(x.ava || "🐾")}</span>` : '<span class="ava-sp"></span>';
+        const ava = start ? `<span class="ava">${av(x.ava, x.pic)}</span>` : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
         return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
       }).join("");
@@ -4433,7 +4531,7 @@
       $("room").innerHTML = `
         <div class="room-bar">
           <button type="button" class="back" data-room-close="1" aria-label="뒤로">${BACK_ICON}</button>
-          ${g ? '<span class="room-ico room-thumb">🏘️</span>' : `<span class="ava">${esc(p.ava || "🐾")}</span>`}
+          ${g ? '<span class="room-ico room-thumb">🏘️</span>' : `<span class="ava">${av(p.ava, p.pic)}</span>`}
           <div>
             <b>${g ? "우리 동네 수다방" : esc(p.nick || "이웃")}</b>
             <small>${g ? "이웃 누구나 함께 이야기해요" : esc(p.town || "1:1 대화")}</small>
@@ -4690,7 +4788,7 @@
           </div>
 
           <div class="pd-prof">
-            <span class="pd-ava">${esc(x.ava || "🐾")}</span>
+            <span class="pd-ava">${av(x.ava, x.pic)}</span>
             <div class="pd-who">
               <b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b>
               <small><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor" opacity=".9"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>${esc(used ? v[1] || "우리 동네" : x.town || "우리 동네")}</small>
@@ -4852,10 +4950,15 @@
     // ===== 사진 자르기 (정사각형, 인스타처럼 밀고 확대) =====
     let cr = null;
 
+    // 프로필 사진처럼 글쓰기 밖에서 자를 때
+    let cropAlt = null;   // { files, done(f or null) }
+    const cropFiles = () => cropAlt ? cropAlt.files : (w ? w.files : null);
+
     function openCrop(queue) {
-      if (!w || !queue.length) return;
+      const files = cropFiles();
+      if (!files || !queue.length) return;
       const i = queue[0];
-      const f = w.files[i];
+      const f = files[i];
       if (!f) return;
       const total = cr && cr.total ? cr.total : queue.length;
       const step = total - queue.length + 1;
@@ -4864,16 +4967,16 @@
       el.id = "crop";
       el.innerHTML = `
         <div class="cr-top">
-          <button type="button" data-crop-skip="1">${f.crop ? "취소" : "빼기"}</button>
-          <b>사진 크기 맞추기${total > 1 ? ` <em class="cr-step">${step}/${total}</em>` : ""}</b>
+          <button type="button" data-crop-skip="1">${f.crop || cropAlt ? "취소" : "빼기"}</button>
+          <b>${cropAlt ? "프로필 사진" : "사진 크기 맞추기"}${total > 1 ? ` <em class="cr-step">${step}/${total}</em>` : ""}</b>
           <button type="button" class="cr-done" data-crop-done="1">${queue.length > 1 ? "다음" : "완료"}</button>
         </div>
         <div class="cr-mid">
-          <div class="cr-stage" id="crStage"><img id="crImg" src="${f.url}" alt=""><div class="cr-grid"></div></div>
+          <div class="cr-stage${cropAlt ? " round" : ""}" id="crStage"><img id="crImg" src="${f.url}" alt=""><div class="cr-grid"></div></div>
         </div>
         <div class="cr-bot">
           <div class="cr-zoom"><span>－</span><input type="range" id="crZoom" min="1" max="4" step="0.01" value="1" aria-label="확대"><span>＋</span></div>
-          <p class="cr-hint"><b>네모 안이 목록에 보일 모양이에요.</b><br>밀어서 위치를 맞추고, 두 손가락으로 확대하세요.</p>
+          <p class="cr-hint"><b>${cropAlt ? "동그라미 안이 프로필에 보일 모양이에요." : "네모 안이 목록에 보일 모양이에요."}</b><br>밀어서 위치를 맞추고, 두 손가락으로 확대하세요.</p>
         </div>`;
       document.body.appendChild(el);
       cr = { queue, total, i, z: 1, x: 0, y: 0, W: 0, H: 0, S: 0, base: 1, pts: new Map() };
@@ -4978,8 +5081,9 @@
 
     // 자른 자리 저장 (사진 크기에 대한 비율로) + 미리보기 만들기
     function cropFinish(keep) {
-      if (!cr || !w) { closeCropView(); cr = null; return; }
-      const f = w.files[cr.i];
+      const files = cropFiles();
+      if (!cr || !files) { closeCropView(); cr = null; cropAlt = null; return; }
+      const f = files[cr.i];
       if (f && keep) {
         const sc = cr.base * cr.z;
         const side = cr.S / sc;
@@ -4991,6 +5095,14 @@
         f.prev = c.toDataURL("image/jpeg", 0.8);
       } else if (f && !f.crop) {
         f.drop = true;   // 크기를 안 맞춘 새 사진은 빼기
+      }
+      if (cropAlt) {
+        const alt = cropAlt;
+        cropAlt = null;
+        cr = null;
+        closeCropView();
+        alt.done(keep && f && f.crop ? f : null);
+        return;
       }
       const rest = cr.queue.slice(1);
       const total = cr.total;
@@ -5010,6 +5122,38 @@
       if (im && w) { cr = null; openCrop([+im.dataset.wCrop]); }
     });
 
+    // ===== 프로필 사진 =====
+    // 이모지 또는 사진으로 프로필 그리기
+    function pickAvatarPhoto() {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "image/*";
+      inp.onchange = () => {
+        const file = inp.files && inp.files[0];
+        if (!file || !file.type.startsWith("image/")) return;
+        const f = { file, url: URL.createObjectURL(file), crop: null };
+        cr = null;
+        cropAlt = {
+          files: [f],
+          done: async got => {
+            if (!got) { URL.revokeObjectURL(f.url); return; }
+            toast("프로필 사진을 올리는 중…");
+            try {
+              await app.auth.setPhoto(got.file, got.crop);
+              toast("프로필 사진을 바꿨어요! 📸");
+            } catch (err) {
+              console.warn("프로필 사진 실패:", err);
+              alert("프로필 사진을 올리지 못했어요. (" + (err.code || err.message || "") + ")");
+            } finally {
+              URL.revokeObjectURL(f.url);
+            }
+          }
+        };
+        openCrop([0]);
+      };
+      inp.click();
+    }
+
     function closeWrite() {
       closeCropView();
       cr = null;
@@ -5019,6 +5163,9 @@
       $("write").innerHTML = "";
       if (!postOpen) document.body.classList.remove("in-post");
     }
+
+    // 프로필: 사진이 있으면 사진, 없으면 이모지
+    const av = (ava, pic) => pic ? `<img class="ava-img" src="${esc(pic)}" alt="" loading="lazy">` : esc(ava || "🐾");
 
     // 하단 5개 탭 화면 정의
     const tabs = {
@@ -5080,7 +5227,7 @@
 
       $("mebox").innerHTML = !me.ready || me.loading ? ""
         : member()
-          ? `<button type="button" class="me-chip" data-my="1"><span class="ava">${esc(me.profile.ava)}</span>${esc(me.profile.nick)}</button>`
+          ? `<button type="button" class="me-chip" data-my="1"><span class="ava">${av(me.profile.ava, me.profile.photo)}</span>${esc(me.profile.nick)}</button>`
           : `<button type="button" class="me-chip login" data-gate="1">로그인</button>`;
 
       const H = () => document.documentElement.scrollHeight;
@@ -5176,6 +5323,7 @@
 
       // 관리자
       if (ds.admin) openAdmin();
+      if (ds.members && app.admin) openMembers();
       if (ds.ban && app.admin) {
         const reason = prompt(`${ds.banNick} 님을 이용 정지할까요?\n정지 이유를 적어 주세요.`, "운영 정책 위반");
         if (reason !== null) {
@@ -5183,13 +5331,13 @@
             .then(() => ds.afterReport ? app.admin.resolve(ds.afterReport) : null)
             .then(() => {
               toast(`${ds.banNick} 님을 이용 정지했어요.`);
-              if (ds.afterReport) openAdmin(); else closeSheet();
+              if (ds.afterReport) openAdmin(); else if (ds.afterMembers) openMembers(); else closeSheet();
             })
             .catch(err => { console.warn("정지 실패:", err); alert("정지에 실패했어요."); });
         }
       }
       if (ds.unban && app.admin && confirm("정지를 풀까요?")) {
-        app.admin.unban(ds.unban).then(() => { toast("정지를 풀었어요."); openAdmin(); })
+        app.admin.unban(ds.unban).then(() => { toast("정지를 풀었어요."); ds.afterMembers ? openMembers() : openAdmin(); })
           .catch(err => { console.warn("정지 풀기 실패:", err); alert("실패했어요."); });
       }
       if (ds.resolve && app.admin) {
@@ -5238,6 +5386,10 @@
         openWrite(postOpen.kind, postOpen.id);
       }
       if (btn.dataset.writeClose && (!w || !w.busy)) closeWrite();
+      if (btn.dataset.avaPhoto && me.profile) pickAvatarPhoto();
+      if (btn.dataset.avaPhotoDel && me.profile && confirm("프로필 사진을 지우고 이모지로 돌아갈까요?")) {
+        app.auth.setPhoto(null).then(() => toast("프로필 사진을 지웠어요.")).catch(err => alert("실패했어요. (" + (err.code || "") + ")"));
+      }
       if (btn.dataset.cropDone) cropFinish(true);
       if (btn.dataset.cropSkip) cropFinish(false);
       if (btn.dataset.petsCols) {
@@ -5839,7 +5991,8 @@
               uid: user.uid,
               createdAt: serverTimestamp(),
               nick: profile?.nick || "",
-              ava: profile?.ava || ""
+              ava: profile?.ava || "",
+              ...(profile?.photo ? { pic: profile.photo } : {})
             };
             shape[kind].keys.forEach((k, i) => (data[k] = values[i] || ""));
             return addDoc(collection(db, kind), data);
@@ -5873,6 +6026,7 @@
         demo: x.get("demo") === true,
         nick: x.get("nick") || "",
         ava: x.get("ava") || "",
+        pic: x.get("pic") || "",
         v: shape[kind].keys.map(k => x.get(k) || "")
       });
 
@@ -5932,7 +6086,18 @@
           return b.commit();
         },
         ban: (uid, nick, reason) => setDoc(doc(db, "bans", uid), { nick: nick.slice(0, 12), reason, createdAt: serverTimestamp() }),
-        unban: uid => deleteDoc(doc(db, "bans", uid))
+        unban: uid => deleteDoc(doc(db, "bans", uid)),
+        // 가입한 사람들 (최대 1000명, 닉네임 순)
+        members: async () => {
+          const [us, bs] = await Promise.all([
+            getDocs(query(collection(db, "users"), limit(1000))),
+            getDocs(query(collection(db, "bans"), limit(500)))
+          ]);
+          const banned = new Set(bs.docs.map(x => x.id));
+          return us.docs
+            .map(x => ({ id: x.id, ...x.data(), banned: banned.has(x.id), admin: x.id === ADMIN_UID }))
+            .sort((a, b) => (a.nick || "").localeCompare(b.nick || "", "ko"));
+        }
       };
 
       // 내가 쓴 글 (최신 30개)
@@ -6101,7 +6266,8 @@
             uid: auth.currentUser.uid,
             createdAt: serverTimestamp(),
             nick: profile?.nick || "",
-            ava: profile?.ava || ""
+            ava: profile?.ava || "",
+            ...(profile?.photo ? { pic: profile.photo } : {})
           });
         },
 
@@ -6185,7 +6351,7 @@
 
       // ===== 1:1 채팅 =====
       let roomStop = null;
-      const myInfo = () => ({ nick: profile?.nick || "", ava: profile?.ava || "🐾", town: profile?.town || "" });
+      const myInfo = () => ({ nick: profile?.nick || "", ava: profile?.ava || "🐾", town: profile?.town || "", pic: profile?.photo || "" });
 
       app.chat = {
         // 글에서 채팅하기: 글마다, 사는 사람마다 대화방 하나
@@ -6198,7 +6364,7 @@
           const v = x.v || [];
           const data = {
             members: [me0, x.u],
-            info: { [me0]: myInfo(), [x.u]: { nick: x.nick || "이웃", ava: x.ava || "🐾", town: "" } },
+            info: { [me0]: myInfo(), [x.u]: { nick: x.nick || "이웃", ava: x.ava || "🐾", town: "", pic: x.pic || "" } },
             post: { kind, id: x.id, title: String(v[0] || "").slice(0, 80), sub: String((kind === "used" ? v[2] : v[1]) || "").slice(0, 80) },
             unread: { [me0]: 0, [x.u]: 0 },
             updatedAt: serverTimestamp()
@@ -6224,6 +6390,7 @@
                 t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
                 nick: (info[u] || {}).nick || "이웃",
                 ava: (info[u] || {}).ava || "🐾",
+                pic: (info[u] || {}).pic || "",
                 admin: u === ADMIN_UID
               };
             }).reverse();
@@ -6394,13 +6561,29 @@
           return { hasProfile: snap.exists() };
         },
 
+        // 프로필 사진: 정사각형으로 잘라 작게(480px) 올리고, 예전 사진은 지우기 (null이면 사진 빼기)
+        setPhoto: async (file, crop) => {
+          const uid = auth.currentUser.uid;
+          const old = profile?.photo || "";
+          let url = "";
+          if (file) {
+            const z = await sizesSafe(file, crop);
+            const r = sref(storage, `avatars/${uid}/${Date.now()}.jpg`);
+            await uploadBytes(r, z.t, { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" });
+            url = await getDownloadURL(r);
+          }
+          const { nick, town, ava } = profile;
+          await setDoc(doc(db, "users", uid), url ? { nick, town, ava, photo: url } : { nick, town, ava });
+          if (old) deleteObject(sref(storage, old)).catch(() => {});
+        },
+
         // 프로필 저장: 닉네임 자리 차지 + 예전 닉네임 자리 비우기를 한 번에
         saveProfile: async (p, oldNick) => {
           const uid = auth.currentUser.uid;
           const key = p.nick.toLowerCase();
           const oldKey = oldNick ? oldNick.toLowerCase() : "";
           const b = writeBatch(db);
-          b.set(doc(db, "users", uid), p);
+          b.set(doc(db, "users", uid), profile?.photo ? { ...p, photo: profile.photo } : p);
           const own = await getDoc(doc(db, "nicknames", key));
           if (!own.exists()) b.set(doc(db, "nicknames", key), { uid });
           if (oldKey && oldKey !== key) {

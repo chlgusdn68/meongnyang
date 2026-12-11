@@ -20,6 +20,15 @@ service firebase.storage {
       allow delete: if request.auth != null && (request.auth.uid == uid || admin());
     }
 
+    // 프로필 사진: 누구나 보기, 내 폴더에만 올리기 (2MB까지)
+    match /avatars/{uid}/{file} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null && (request.auth.uid == uid || admin());
+    }
+
     // 관리자 예시 글 사진
     match /demo/{file} {
       allow read: if true;
