@@ -7,9 +7,9 @@ service firebase.storage {
       return request.auth != null && request.auth.uid == "ag6xAUzWiUZSmVmcquw3S2mUDoE2";
     }
 
-    // 사진만, 3MB까지
+    // 사진만, 10MB까지
     function okPhoto() {
-      return request.resource.size < 3 * 1024 * 1024
+      return request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
     }
 

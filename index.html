@@ -2253,6 +2253,90 @@
 
     .wr .msg { margin: 14px 0 0; text-align: center; }
 
+    /* 사진 전체 화면 */
+    #viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: #000000;
+      animation: fade 0.2s ease;
+    }
+
+    .vw-strip {
+      display: flex;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .vw-strip::-webkit-scrollbar { display: none; }
+
+    .vw-cell {
+      flex: 0 0 100%;
+      display: grid;
+      place-items: center;
+      scroll-snap-align: start;
+    }
+
+    .vw-cell img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .vw-x {
+      position: absolute;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 10px;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .vw-count {
+      position: absolute;
+      top: calc(20px + env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .post-photos img { cursor: zoom-in; }
+
+    /* 글쓰기: 글씨 크기 다듬기 */
+    .wr-body { padding: 4px 20px 20px; }
+    .wr-q { margin: 22px 0 8px; font-size: 13px; color: #8e8e95; letter-spacing: -0.1px; }
+    #writeForm .wr-title { padding: 4px 0 10px; font-size: 18px; font-weight: 700; letter-spacing: -0.4px; border-bottom-width: 1.5px; }
+    .wr-seg { border-radius: 14px; }
+    .wr-seg::before { border-radius: 10px; }
+    .wr-seg button { padding: 10px 0; font-size: 14px; }
+    .wr-price { margin-top: 12px; padding-bottom: 8px; border-bottom-width: 1.5px; }
+    .wr-price span { font-size: 18px; font-weight: 700; color: #8e8e95; }
+    #writeForm .wr-price input { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+    .wr-free { margin-top: 12px; padding: 13px 16px; border-radius: 14px; font-size: 14px; }
+    .wr-field { border-radius: 14px; border-width: 1.5px; padding: 0 14px; }
+    .wr-field > span { font-size: 16px; }
+    #writeForm .wr-field input, #writeForm .wr-field textarea { padding: 13px 0; font-size: 15.5px; }
+    #writeForm .wr-field textarea { min-height: 130px; line-height: 1.55; }
+    .wr .w-add, .wr .w-ph { width: 80px; height: 80px; border-radius: 18px; }
+    .wr .w-ph img { border-radius: 18px; }
+    .wr .w-ph i { border-radius: 0 0 18px 18px; }
+    .wr .w-add svg { width: 24px; height: 24px; }
+    .wr .w-add small { font-size: 11.5px; }
+    .wr .w-photos { margin: 0 -20px; padding: 6px 20px 2px; }
+    .wr-top { height: 50px; }
+    .wr-top b { font-size: 15.5px; font-weight: 600; }
+    .wr-note { font-size: 12.5px; }
+    .wr-cta { padding: 10px 20px calc(12px + env(safe-area-inset-bottom)); }
+    .wr-cta .w-done { height: 52px; border-radius: 16px; font-size: 16px; font-weight: 700; box-shadow: 0 8px 20px rgba(168, 80, 60, 0.26); }
+
     /* ===== 채팅 목록 ===== */
     .chat-list {
       overflow: hidden;
@@ -4091,7 +4175,7 @@
         <div class="post-in">
           <div class="post-head">
             <div class="post-photos" id="postPhotos">
-              ${photos.length ? photos.map(p => `<img src="${esc(p.u)}" alt="">`).join("") : `<div class="post-noimg">${emojiOf(v[0], kind)}</div>`}
+              ${photos.length ? photos.map((p, i) => `<img src="${esc(p.u)}" alt="" data-view="${i}">`).join("") : `<div class="post-noimg">${emojiOf(v[0], kind)}</div>`}
             </div>
             ${photos.length > 1 ? `<span class="post-count" id="postCount">1 / ${photos.length}</span>` : ""}
             <div class="post-top">
@@ -4123,6 +4207,37 @@
         $("postCount").textContent = `${Math.round(ph.scrollLeft / ph.clientWidth) + 1} / ${photos.length}`;
       }, { passive: true });
     }
+
+    // 사진 전체 화면 (원본 화질)
+    function openViewer(i) {
+      const x = postOpen && findRow(postOpen.kind, postOpen.id);
+      if (!x) return;
+      const photos = x.photos || [];
+      const v = document.createElement("div");
+      v.id = "viewer";
+      v.innerHTML = `
+        <div class="vw-strip">${photos.map(p => `<div class="vw-cell"><img src="${esc(p.o || p.u)}" alt="" loading="lazy"></div>`).join("")}</div>
+        <button type="button" class="vw-x" data-viewer-close="1" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        ${photos.length > 1 ? `<span class="vw-count">${i + 1} / ${photos.length}</span>` : ""}`;
+      document.body.appendChild(v);
+      const strip = v.querySelector(".vw-strip");
+      strip.scrollLeft = strip.clientWidth * i;
+      const cnt = v.querySelector(".vw-count");
+      if (cnt) strip.addEventListener("scroll", () => {
+        cnt.textContent = `${Math.round(strip.scrollLeft / strip.clientWidth) + 1} / ${photos.length}`;
+      }, { passive: true });
+    }
+
+    function closeViewer() {
+      const v = $("viewer");
+      if (v) v.remove();
+    }
+
+    // 사진(이미지)은 버튼이 아니라서 따로 클릭 처리
+    document.addEventListener("click", e => {
+      const im = e.target.closest("img[data-view]");
+      if (im) openViewer(+im.dataset.view);
+    });
 
     function closePost() {
       postOpen = null;
@@ -4416,6 +4531,7 @@
         openPost(kind, id);
       }
       if (btn.dataset.postClose) closePost();
+      if (btn.dataset.viewerClose) closeViewer();
       if (btn.dataset.postMenu) openPostMenu();
       if (btn.dataset.mqClear) {
         mq = "";
@@ -5028,7 +5144,7 @@
             const snap = await getDoc(doc(db, kind, id)).catch(() => null);
             await deleteDoc(doc(db, kind, id));
             const photos = (snap && snap.exists() && snap.get("photos")) || [];
-            photos.forEach(p => [p.u, p.t].forEach(u => u && deleteObject(sref(storage, u)).catch(() => {})));
+            photos.forEach(p => [p.u, p.t, p.o].forEach(u => u && deleteObject(sref(storage, u)).catch(() => {})));
           }
         };
       }
@@ -5122,7 +5238,7 @@
       };
 
       // ===== 사진 · 글 =====
-      // 사진을 줄여서 JPEG로 (큰 사진 1920px, 목록용 작은 사진 480px)
+      // 사진을 JPEG로 (원본 화질 4032px · 글 화면 1440px · 목록 480px)
       const shrink = (file, max, q) => new Promise((res, rej) => {
         const img = new Image();
         img.onload = () => {
@@ -5138,14 +5254,19 @@
         img.src = URL.createObjectURL(file);
       });
 
-      const putPhoto = async (folder, big, small) => {
+      // 사진 저장: u(글 화면용) · t(목록용) · o(원본 화질, 있으면)
+      const putPhoto = async (folder, big, small, orig = null) => {
         const name = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const meta = { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" };
-        const r1 = sref(storage, `${folder}/${name}.jpg`);
-        const r2 = sref(storage, `${folder}/${name}_t.jpg`);
-        await Promise.all([uploadBytes(r1, big, meta), uploadBytes(r2, small, meta)]);
-        const [u, t] = await Promise.all([getDownloadURL(r1), getDownloadURL(r2)]);
-        return { u, t };
+        const parts = [["u", big, ""], ["t", small, "_t"]];
+        if (orig) parts.push(["o", orig, "_o"]);
+        const out = {};
+        await Promise.all(parts.map(async ([k, blob, suf]) => {
+          const r = sref(storage, `${folder}/${name}${suf}.jpg`);
+          await uploadBytes(r, blob, meta);
+          out[k] = await getDownloadURL(r);
+        }));
+        return out;
       };
 
       // 검색용 조각: 한 글자 + 두 글자 (띄어쓰기 무시)
@@ -5160,7 +5281,8 @@
       };
 
       app.posts = {
-        upload: async file => putPhoto(`posts/${auth.currentUser.uid}`, await shrink(file, 1920, 0.85), await shrink(file, 480, 0.78)),
+        upload: async file => putPhoto(`posts/${auth.currentUser.uid}`,
+          await shrink(file, 1440, 0.84), await shrink(file, 480, 0.78), await shrink(file, 4032, 0.92)),
 
         // 새 글 / 내 글 고치기
         save: async (kind, id, data) => {
@@ -5245,7 +5367,7 @@
             const snap = await getDocs(query(collection(db, kind), where("demo", "==", true), limit(100)));
             for (const x of snap.docs) {
               await deleteDoc(x.ref);
-              (x.get("photos") || []).forEach(p => [p.u, p.t].forEach(u => u && deleteObject(sref(storage, u)).catch(() => {})));
+              (x.get("photos") || []).forEach(p => [p.u, p.t, p.o].forEach(u => u && deleteObject(sref(storage, u)).catch(() => {})));
             }
           }
         }
