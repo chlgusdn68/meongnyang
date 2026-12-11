@@ -5393,7 +5393,7 @@
     if (firebaseConfig.apiKey) {
       const V = "11.0.2";
       const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-      const { getStorage, ref: sref, uploadBytes, getDownloadURL, deleteObject } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-storage.js`);
+      const { getStorage, ref: sref, uploadBytes, uploadBytesResumable, getDownloadURL, deleteObject } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-storage.js`);
       const {
         getAuth, signInAnonymously, onAuthStateChanged, signOut,
         GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential,
@@ -5660,9 +5660,19 @@
         URL.revokeObjectURL(probe.src);
         probe.src = "";
         try {
-          let o = await jpeg(base, 0.9);
-          if (o.size > 9 * 1024 * 1024) o = await jpeg(base, 0.8);
-          if (o.size > 9 * 1024 * 1024) o = null;
+          // 원본 화질: 4.5MB 안으로 (화질을 조금씩 낮추고, 그래도 크면 크기를 줄이기)
+          const LIMIT = 4.5 * 1024 * 1024;
+          let o = null;
+          for (const q of [0.9, 0.84, 0.78]) {
+            o = await jpeg(base, q);
+            if (o.size <= LIMIT) break;
+          }
+          if (o.size > LIMIT) {
+            const c2 = toCanvas(base, base.width, base.height, 3024);
+            o = await jpeg(c2, 0.82);
+            free(c2);
+            if (o.size > LIMIT) o = null;
+          }
           const mid = toCanvas(base, base.width, base.height, 1440);
           const u = await jpeg(mid, 0.84);
           const small = toCanvas(mid, mid.width, mid.height, 480);
@@ -5702,14 +5712,18 @@
       const putPhoto = async (folder, big, small, orig = null) => {
         const name = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const meta = { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" };
-        const parts = [["u", big, ""], ["t", small, "_t"]];
-        if (orig) parts.push(["o", orig, "_o"]);
-        const out = {};
-        await Promise.all(parts.map(async ([k, blob, suf]) => {
+        const put = async (blob, suf) => {
           const r = sref(storage, `${folder}/${name}${suf}.jpg`);
-          await uploadBytes(r, blob, meta);
-          out[k] = await getDownloadURL(r);
-        }));
+          if (blob.size > 2 * 1024 * 1024) await uploadBytesResumable(r, blob, meta);
+          else await uploadBytes(r, blob, meta);
+          return getDownloadURL(r);
+        };
+        const [u, t] = await Promise.all([put(big, ""), put(small, "_t")]);
+        const out = { u, t };
+        if (orig) {
+          try { out.o = await put(orig, "_o"); }
+          catch (e) { console.warn("원본 화질 저장 실패(글 화면 사진으로 대신):", e); }
+        }
         return out;
       };
 
