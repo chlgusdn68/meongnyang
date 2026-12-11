@@ -29,9 +29,14 @@ service cloud.firestore {
       return request.auth != null && exists(path("users", request.auth.uid));
     }
 
+    // 이용 정지된 사람
+    function banned() {
+      return exists(path("bans", request.auth.uid));
+    }
+
     // 새 글 공통 조건: 회원만, 글쓴이 = 나, 작성 시간 = 서버 시간, 닉네임·캐릭터 포함
     function base() {
-      return member()
+      return member() && !banned()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
         && okText("nick", 12) && okText("ava", 8);
@@ -39,7 +44,7 @@ service cloud.firestore {
 
     // 내 글 고치기: 내 글만, 글쓴이·작성 시간은 못 바꿈
     function mineEdit() {
-      return request.auth != null
+      return request.auth != null && !banned()
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.createdAt == resource.data.createdAt
@@ -63,6 +68,7 @@ service cloud.firestore {
         && okText("town", 20) && okText("ava", 8)
         && request.resource.data.keys().hasOnly(["nick", "town", "ava"])
         && getAfter(path("nicknames", request.resource.data.nick.lower())).data.uid == uid;
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
     // 닉네임 자리 (중복 막기): 내 프로필의 닉네임과 같을 때만 차지, 안 쓰게 된 자리만 비우기
@@ -74,7 +80,8 @@ service cloud.firestore {
         && getAfter(path("users", request.auth.uid)).data.nick.lower() == key;
       allow delete: if request.auth != null
         && resource.data.uid == request.auth.uid
-        && getAfter(path("users", request.auth.uid)).data.nick.lower() != key;
+        && (!existsAfter(path("users", request.auth.uid))
+            || getAfter(path("users", request.auth.uid)).data.nick.lower() != key);
     }
 
     // 아이디 자리 (중복 막기): 내가 그 아이디로 가입했을 때만 차지
@@ -84,6 +91,33 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(["uid"])
         && request.resource.data.uid == request.auth.uid
         && request.auth.token.get("email", "") == id + "@meongnyang.app";
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // 신고: 회원이 한 글에 한 번 (문서 번호 = 글번호_신고자), 관리자만 보고 지움
+    match /reports/{id} {
+      allow create: if member() && !banned()
+        && id == request.resource.data.postId + "_" + request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.kind in ["used", "pets", "chat"]
+        && okText("reason", 30)
+        && request.resource.data.postId is string && request.resource.data.postId.size() <= 40
+        && request.resource.data.target is string && request.resource.data.target.size() <= 128
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 12
+        && request.resource.data.text is string && request.resource.data.text.size() <= 120
+        && request.resource.data.keys().hasOnly(["kind", "postId", "reason", "target", "nick", "text", "uid", "createdAt"]);
+      allow read, delete: if admin();
+    }
+
+    // 이용 정지: 관리자만 정하고 풂, 본인은 내가 정지됐는지만 볼 수 있음
+    match /bans/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if admin() && uid != request.auth.uid
+        && okText("nick", 12) && okText("reason", 50)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(["nick", "reason", "createdAt"]);
+      allow delete: if admin();
     }
 
     // 중고 마켓: 누구나 보기, 회원만 올리기, 내 글만 고치기·지우기
