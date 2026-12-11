@@ -2479,6 +2479,82 @@
     .wr-free { margin-top: 10px; padding: 13px 16px; border-radius: 14px; font-size: 14px; font-weight: 600; }
     .wr-top b { font-size: 16px; font-weight: 600; color: #191f28; }
 
+    /* 사진 밑 프로필 카드 */
+    .pd-prof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 16px 0;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(25, 31, 40, 0.06);
+    }
+
+    .pd-ava {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff6f1, #fbe6db);
+      font-size: 23px;
+    }
+
+    .pd-ava::before {
+      content: "";
+      position: absolute;
+      inset: -2.5px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #f4a37f, #c4654d 55%, #f2c46d);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .pd-who { flex: 1; min-width: 0; }
+
+    .pd-who b {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #191f28;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .pd-who small {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 2px;
+      overflow: hidden;
+      color: #8b95a1;
+      font-size: 12.5px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .pd-who small svg { color: #c4654d; flex-shrink: 0; }
+
+    .pd-tag {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 99px;
+      background: #f9f3ef;
+      color: #a8503c;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pd-tag.me { background: #f2f4f6; color: #4e5968; }
+
+    .pd-main { padding-top: 20px; }
+
     /* 사진 전체 화면 */
     #viewer {
       position: fixed;
@@ -4413,6 +4489,17 @@
             ${photos.length > 1 ? `<div class="pd-dots" id="postDots">${photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
           </div>
 
+          <div class="pd-prof">
+            <span class="pd-ava">${esc(x.ava || "🐾")}</span>
+            <div class="pd-who">
+              <b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b>
+              <small><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor" opacity=".9"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>${esc(used ? v[1] || "우리 동네" : x.town || "우리 동네")}</small>
+            </div>
+            ${x.mine
+              ? `<span class="pd-tag me">내 글</span>`
+              : `<span class="pd-tag">${used ? "🐾 멍냥 이웃" : "🏠 보호자"}</span>`}
+          </div>
+
           <div class="pd-main">
             <span class="pd-chip">${used ? "중고거래" : "입양 기다려요"}</span>
             <h1 class="pd-title">${esc(v[0] || "")}</h1>
@@ -4427,10 +4514,6 @@
 
             ${x.body ? `<p class="pd-text">${esc(x.body)}</p>` : ""}
 
-            <div class="pd-seller">
-              <span class="ava">${esc(x.ava || "🐾")}</span>
-              <div><b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${used ? "판매자" : "보호자"}</small></div>
-            </div>
           </div>
 
           <div class="pd-bar">
