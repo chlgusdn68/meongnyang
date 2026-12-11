@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // 관리자 계정
+    function admin() {
+      return request.auth != null && request.auth.uid == "ag6xAUzWiUZSmVmcquw3S2mUDoE2";
+    }
+
+    // 사진만, 3MB까지
+    function okPhoto() {
+      return request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // 글 사진: 누구나 보기, 내 폴더에만 올리기, 내 사진만 지우기 (관리자는 모두)
+    match /posts/{uid}/{file} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid && okPhoto();
+      allow delete: if request.auth != null && (request.auth.uid == uid || admin());
+    }
+
+    // 관리자 예시 글 사진
+    match /demo/{file} {
+      allow read: if true;
+      allow create: if admin() && okPhoto();
+      allow delete: if admin();
+    }
+  }
+}

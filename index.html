@@ -1559,6 +1559,462 @@
 
     .chat-empty b { display: block; font-size: 34px; margin-bottom: 6px; }
 
+    /* ===== 마켓 · 유기펫 (사진 글) ===== */
+    .search {
+      position: sticky;
+      top: calc(6px + env(safe-area-inset-top));
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 0 14px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    .search span { font-size: 17px; }
+
+    .search input {
+      flex: 1;
+      margin: 0;
+      padding: 13px 0;
+      background: none;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .search .clear {
+      width: 26px;
+      height: 26px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      background: #e5e1da;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .m-list {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .m-item {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+      margin: 0;
+      padding: 14px;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-weight: 400;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .m-item:last-child { border-bottom: 0; }
+    .m-item:active { transform: none; background: #faf7f3; }
+
+    .m-thumb {
+      width: 104px;
+      height: 104px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f6ece4, #efe4d9);
+      font-size: 40px;
+      font-style: normal;
+    }
+
+    .m-thumb img, .p-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .m-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-top: 2px;
+    }
+
+    .m-info b {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .m-info small {
+      margin-top: 4px;
+      color: var(--sub);
+      font-size: 12.5px;
+    }
+
+    .m-info strong {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .free { color: var(--main); }
+
+    .p-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .p-card {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 400;
+      text-align: left;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .p-photo {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f6ece4, #efe4d9);
+      font-size: 54px;
+    }
+
+    .p-txt { display: block; padding: 10px 12px 13px; }
+
+    .p-txt b {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 14.5px;
+    }
+
+    .p-txt small {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--sub);
+      font-size: 12px;
+    }
+
+    .h-scroll {
+      display: flex;
+      gap: 12px;
+      margin: 0 -16px;
+      padding: 2px 16px 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .h-scroll::-webkit-scrollbar { display: none; }
+    .h-scroll .p-card { flex: 0 0 42%; scroll-snap-align: start; }
+
+    .link {
+      width: auto;
+      margin: 0;
+      padding: 6px 4px;
+      background: none;
+      color: var(--sub);
+      font-size: 13.5px;
+    }
+
+    /* 글쓰기 버튼 (오른쪽 아래) */
+    .fab {
+      position: fixed;
+      right: max(18px, calc(50% - 212px));
+      bottom: calc(90px + env(safe-area-inset-bottom));
+      z-index: 99;
+      width: auto;
+      margin: 0;
+      padding: 14px 20px;
+      border-radius: 99px;
+      font-size: 15.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(168, 80, 60, 0.4);
+    }
+
+    /* ===== 글 자세히 보기 · 글쓰기 (전체 화면) ===== */
+    #post, #write {
+      position: fixed;
+      inset: 0;
+      display: none;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    #post { z-index: 112; }
+    #write { z-index: 115; background: #ffffff; }
+    #post.show, #write.show { display: block; }
+    body.in-post nav, body.in-post .fab { display: none; }
+
+    .post-in { max-width: 460px; margin: 0 auto; padding-bottom: calc(96px + env(safe-area-inset-bottom)); animation: slide 0.25s ease; }
+
+    .post-photos {
+      display: flex;
+      aspect-ratio: 1;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      background: #efe7de;
+      scrollbar-width: none;
+    }
+
+    .post-photos::-webkit-scrollbar { display: none; }
+
+    .post-photos img, .post-noimg {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scroll-snap-align: start;
+    }
+
+    .post-noimg {
+      display: grid;
+      place-items: center;
+      font-size: 110px;
+      background: linear-gradient(135deg, #f6ece4, #efe4d9);
+    }
+
+    .post-head { position: relative; }
+
+    .post-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: calc(8px + env(safe-area-inset-top)) 10px 0;
+    }
+
+    .post-top button {
+      width: 40px;
+      height: 40px;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.32);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .post-count {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .post-body { padding: 16px 18px; }
+
+    .seller {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .seller .ava { width: 44px; height: 44px; font-size: 23px; border-width: 0; }
+    .seller b { display: block; font-size: 15.5px; }
+    .seller small { color: var(--sub); font-size: 12.5px; }
+
+    .post-body h1 { margin: 18px 0 4px; font-size: 21px; letter-spacing: -0.4px; }
+    .post-meta { color: var(--sub); font-size: 12.5px; }
+
+    .post-text {
+      margin: 16px 0 0;
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 113;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      background: #ffffff;
+      box-shadow: 0 -1px 0 var(--line);
+    }
+
+    .post-bar strong { flex: 1; font-size: 18px; font-weight: 800; }
+
+    .post-bar button {
+      width: auto;
+      margin: 0;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .post-bar .ghost2 { background: #f3efe9; color: var(--ink); }
+
+    .write-in { max-width: 460px; margin: 0 auto; padding: 0 18px calc(40px + env(safe-area-inset-bottom)); }
+
+    .w-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 -18px 10px;
+      padding: calc(6px + env(safe-area-inset-top)) 10px 6px 6px;
+      background: #ffffff;
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .w-top b { flex: 1; font-size: 17px; }
+
+    .w-done {
+      width: auto;
+      margin: 0;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .w-photos {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0 6px;
+      overflow-x: auto;
+    }
+
+    .w-add, .w-ph {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 14px;
+    }
+
+    .w-add {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 2px;
+      border: 1.5px solid var(--line);
+      color: var(--sub);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .w-add small { font-size: 12px; }
+
+    .w-ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .w-ph button {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      background: #2b2b2e;
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .w-ph i {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2px 0;
+      border-radius: 0 0 14px 14px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-style: normal;
+      text-align: center;
+    }
+
+    #writeForm .lbl { display: block; margin: 18px 0 6px; font-size: 14.5px; color: var(--ink); }
+
+    #writeForm input, #writeForm textarea {
+      width: 100%;
+      margin: 0;
+      padding: 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    #writeForm input:focus, #writeForm textarea:focus { border-color: var(--ink); }
+    #writeForm textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+
+    .w-price { display: flex; gap: 8px; }
+
+    .chip {
+      width: auto;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      color: var(--sub);
+      font-size: 15px;
+    }
+
+    .chip.on { border-color: var(--main); background: var(--soft); color: var(--main); font-weight: 800; }
+
     /* ===== 채팅 목록 ===== */
     .chat-list {
       overflow: hidden;
@@ -1658,6 +2114,43 @@
 
     .pin { color: var(--main); font-size: 11px; font-weight: 800; }
 
+    /* 밀어서 삭제 */
+    .swipe {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .swipe:last-child { border-bottom: 0; }
+
+    .swipe-del {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 84px;
+      margin: 0;
+      border-radius: 0;
+      background: #ff3b30;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .swipe .room-item {
+      position: relative;
+      background: var(--card);
+      border-bottom: 0;
+      transition: transform 0.22s ease;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .swipe .room-item.open { transform: translateX(-84px); }
+    .room-item.pinned { background: #fbf8f4; }
+    .room-flags { color: #a3a3aa; font-size: 12px; }
+
     .list-title {
       margin: 18px 4px 8px;
       font-size: 13px;
@@ -1724,7 +2217,7 @@
     }
 
     #room.show { display: flex; }
-    body.in-room nav { display: none; }
+    body.in-room nav, body.in-room .fab { display: none; }
 
     .room-bar {
       display: flex;
@@ -1828,6 +2321,8 @@
 
   <main id="m"></main>
   <nav id="n"></nav>
+  <div id="post"></div>
+  <div id="write"></div>
   <div id="room"></div>
   <div id="my"></div>
   <div id="gate"></div>
@@ -2699,6 +3194,8 @@
           <div class="my-card">
             <h3>설정</h3>
             ${me.admin ? `<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
+              <button type="button" class="my-row" data-posts-make="1">🧪 예시 글 올리기 (마켓·유기펫)</button>
+              <button type="button" class="my-row warn" data-posts-clear="1">🧪 예시 글 지우기</button>
               <button type="button" class="my-row" data-demo-make="1">🧪 시험용 대화방 만들기</button>
               <button type="button" class="my-row warn" data-demo-clear="1">🧪 시험용 대화방 지우기</button>` : ""}
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
@@ -2739,7 +3236,7 @@
       $("sheet").className = "show";
     }
 
-    const findRow = (kind, id) => (d[kind] || []).find(x => x.id === id);
+    const findRow = (kind, id) => (d[kind] || []).find(x => x.id === id) || seen[kind + ":" + id];
     const REASONS = ["스팸·광고", "사기가 의심돼요", "욕설·비방", "동물을 사고팔아요", "동물 학대", "기타 부적절한 글"];
 
     // ⋯ 메뉴
@@ -2956,7 +3453,82 @@
       return { id, ...((r.info || {})[id] || {}) };
     };
     const unreadOf = r => ((r.unread || {})[myUid()] || 0);
-    const totalUnread = () => rooms.filter(r => !blocked[peerOf(r).id]).reduce((n, r) => n + unreadOf(r), 0);
+    const hideAt = r => ((r.hide || {})[myUid()] || 0);
+    const isMuted = r => !!(r.mute || {})[myUid()];
+    const isPinned = r => ((r.pin || {})[myUid()] ? 1 : 0);
+    // 지운 대화방은 새 메시지가 오기 전까지 안 보임
+    const visibleRooms = () => rooms.filter(r => !blocked[peerOf(r).id] && !(hideAt(r) && (r.at || 0) <= hideAt(r)));
+    const totalUnread = () => visibleRooms().filter(r => !isMuted(r)).reduce((n, r) => n + unreadOf(r), 0);
+
+    // 꾹 눌렀을 때 메뉴
+    function openRoomOptions(id) {
+      const r = rooms.find(x => x.id === id);
+      if (!r) return;
+      const p = peerOf(r);
+      openPanel(`
+        <b class="sheet-title">${esc(p.nick || "이웃")}</b>
+        <div class="menu-list">
+          <button type="button" data-room-pin="${esc(id)}">${isPinned(r) ? "📌 고정 해제" : "📌 채팅방 맨 위에 고정"}</button>
+          <button type="button" data-room-mute="${esc(id)}">${isMuted(r) ? "🔔 알림 켜기" : "🔕 알림 끄기"}</button>
+          <button type="button" class="warn" data-room-del="${esc(id)}">🗑️ 채팅방 삭제</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    // 밀어서 삭제 · 꾹 누르기
+    let sw = null;
+    let swallowClick = false;
+    const closeSwipes = keep => document.querySelectorAll(".swipe .room-item.open").forEach(el => { if (el !== keep) { el.classList.remove("open"); el.style.transform = ""; } });
+    document.addEventListener("touchstart", e => {
+      const it = e.target.closest(".swipe .room-item");
+      closeSwipes(it);
+      if (!it) return;
+      const t = e.touches[0];
+      sw = { el: it, x0: t.clientX, y0: t.clientY, dx: 0, base: it.classList.contains("open") ? -84 : 0, moved: false };
+      sw.timer = setTimeout(() => {
+        if (sw && !sw.moved) {
+          swallowClick = true;
+          if (navigator.vibrate) navigator.vibrate(15);
+          openRoomOptions(it.dataset.room);
+          sw = null;
+        }
+      }, 500);
+    }, { passive: true });
+    document.addEventListener("touchmove", e => {
+      if (!sw) return;
+      const t = e.touches[0];
+      const dx = t.clientX - sw.x0;
+      const dy = t.clientY - sw.y0;
+      if (!sw.moved) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { clearTimeout(sw.timer); sw = null; return; }
+        if (Math.abs(dx) > 8) { sw.moved = true; clearTimeout(sw.timer); }
+      }
+      if (sw.moved) {
+        sw.dx = dx;
+        sw.el.style.transition = "none";
+        sw.el.style.transform = `translateX(${Math.max(-110, Math.min(0, sw.base + dx))}px)`;
+      }
+    }, { passive: true });
+    document.addEventListener("touchend", () => {
+      if (!sw) return;
+      clearTimeout(sw.timer);
+      if (sw.moved) {
+        const open = sw.base + sw.dx < -42;
+        sw.el.style.transition = "";
+        sw.el.style.transform = "";
+        sw.el.classList.toggle("open", open);
+        swallowClick = true;
+        setTimeout(() => (swallowClick = false), 350);
+      }
+      sw = null;
+    });
+    // 컴퓨터에서는 오른쪽 클릭으로 메뉴
+    document.addEventListener("contextmenu", e => {
+      const it = e.target.closest(".swipe .room-item");
+      if (!it) return;
+      e.preventDefault();
+      openRoomOptions(it.dataset.room);
+    });
 
     function chatList() {
       need("chat");   // 수다방 마지막 메시지
@@ -2977,29 +3549,31 @@
             <br><button type="button" data-gate="1">로그인 · 회원가입</button></div>`;
       }
 
-      const list = rooms
-        .filter(r => !blocked[peerOf(r).id])
-        .sort((a, b) => (b.at || 0) - (a.at || 0))
+      const list = visibleRooms()
+        .sort((a, b) => (isPinned(b) - isPinned(a)) || ((b.at || 0) - (a.at || 0)))
         .map(r => {
           const p = peerOf(r);
           const n = unreadOf(r);
-          const last = r.last ? (r.last.uid === myUid() ? r.last.text : r.last.text) : "대화를 시작해 보세요";
+          const last = r.last ? r.last.text : "대화를 시작해 보세요";
           return `
-            <button type="button" class="room-item" data-room="${esc(r.id)}">
-              <span class="ava">${esc(p.ava || "🐾")}</span>
-              <span class="room-txt">
-                <span class="room-top"><b>${esc(p.nick || "이웃")}</b><small>${esc(p.town || "")}${p.town && r.at ? " · " : ""}${listTime(r.at)}</small></span>
-                <span class="room-last">${esc(last)}</span>
-              </span>
-              <span class="room-side">
-                ${r.post ? `<span class="room-thumb">${POST_ICON[r.post.kind] || "💬"}</span>` : ""}
-                ${n ? `<span class="unread">${n > 99 ? "99+" : n}</span>` : ""}
-              </span>
-            </button>`;
+            <div class="swipe">
+              <button type="button" class="swipe-del" data-room-del="${esc(r.id)}">삭제</button>
+              <button type="button" class="room-item${isPinned(r) ? " pinned" : ""}" data-room="${esc(r.id)}">
+                <span class="ava">${esc(p.ava || "🐾")}</span>
+                <span class="room-txt">
+                  <span class="room-top"><b>${esc(p.nick || "이웃")}</b><span class="room-flags">${isPinned(r) ? "📌" : ""}${isMuted(r) ? "🔕" : ""}</span><small>${esc(p.town || "")}${p.town && r.at ? " · " : ""}${listTime(r.at)}</small></span>
+                  <span class="room-last">${esc(last)}</span>
+                </span>
+                <span class="room-side">
+                  ${r.post ? `<span class="room-thumb">${POST_ICON[r.post.kind] || "💬"}</span>` : ""}
+                  ${n ? `<span class="unread"${isMuted(r) ? ' style="background:#b5b5bb"' : ""}>${n > 99 ? "99+" : n}</span>` : ""}
+                </span>
+              </button>
+            </div>`;
         }).join("");
 
       return `<div class="chat-list">${group}</div>
-        <p class="list-title">1:1 대화</p>
+        <p class="list-title">1:1 대화 <span style="font-weight:500">· 꾹 누르면 메뉴, 왼쪽으로 밀면 삭제</span></p>
         ${list ? `<div class="chat-list">${list}</div>`
           : `<div class="chat-guest">아직 1:1 대화가 없어요.<br>중고 글이나 유기펫 글에서 <b>💬 채팅하기</b>를 눌러 보세요.</div>`}`;
     }
@@ -3081,7 +3655,7 @@
       const g = room.id === "group";
       const rows = g
         ? d.chat.map(x => typeof x === "string" ? { v: [x], t: 0, u: "local", mine: true } : x).filter(x => !x.u || !blocked[x.u])
-        : roomRows;
+        : roomRows.filter(m => !hideAt(room) || m.t > hideAt(room));
       const fromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
       const loaded = g ? (!app.loaded || app.loaded("chat")) : room.loaded;
       box.innerHTML = (g ? moreBtn("chat", "이전 대화 더 보기") : "") +
@@ -3129,6 +3703,7 @@
       if (!x || !app.chat) return;
       try {
         const r = await app.chat.start(kind, x);
+        if (postOpen) closePost();
         if (!rooms.find(y => y.id === r.id)) rooms.push(r);
         openRoom(r.id);
       } catch (err) {
@@ -3165,6 +3740,232 @@
       i.setSelectionRange(i.value.length, i.value.length);
     }
 
+    // ===== 마켓 · 유기펫 (사진 글) =====
+    const seen = {};              // 화면에 그린 글 (검색 결과 포함) "종류:번호" → 글
+    let mq = "";                  // 마켓 검색어
+    let searchRes = null;         // 검색 결과
+    let searchTimer = null;
+    let postOpen = null;          // 열린 글 { kind, id }
+    let w = null;                 // 글쓰기 상태
+
+    const ago = t => {
+      if (!t) return "";
+      const sec = (Date.now() - t) / 1000;
+      if (sec < 60) return "방금 전";
+      if (sec < 3600) return Math.floor(sec / 60) + "분 전";
+      if (sec < 86400) return Math.floor(sec / 3600) + "시간 전";
+      if (sec < 86400 * 7) return Math.floor(sec / 86400) + "일 전";
+      return listTime(t);
+    };
+    const priceText = p => /나눔/.test(p || "") ? '<span class="free">나눔 🧡</span>' : esc(p || "");
+    const emojiOf = (t, kind) => {
+      const m = String(t || "").match(/^\p{Extended_Pictographic}/u);
+      return m ? m[0] : kind === "pets" ? "🐾" : "📦";
+    };
+    const photoOf = x => ((x.photos || [])[0]) || null;
+    const remember = (kind, x) => { if (x.id) seen[kind + ":" + x.id] = x; return x; };
+
+    const marketItem = x => {
+      remember("used", x);
+      const v = vals(x);
+      const ph = photoOf(x);
+      return `
+        <button type="button" class="m-item" ${x.id ? `data-post="used:${esc(x.id)}"` : ""}>
+          <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}</span>
+          <span class="m-info">
+            <b>${esc(v[0] || "")}</b>
+            <small>${esc(v[1] || "")}${x.t ? " · " + ago(x.t) : ""}</small>
+            <strong>${priceText(v[2])}</strong>
+          </span>
+        </button>`;
+    };
+
+    const petCard = x => {
+      remember("pets", x);
+      const v = vals(x);
+      const ph = photoOf(x);
+      return `
+        <button type="button" class="p-card" ${x.id ? `data-post="pets:${esc(x.id)}"` : ""}>
+          <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0], "pets")}</span>
+          <span class="p-txt"><b>${esc(v[0] || "")}</b><small>${esc(v[1] || "")}</small></span>
+        </button>`;
+    };
+
+    const fab = kind => `<button type="button" class="fab" data-write="${kind}">＋ ${kind === "used" ? "글쓰기" : "보호 동물 등록"}</button>`;
+
+    function marketView() {
+      need("used");
+      const q = mq.trim();
+      const top = `
+        <form class="search" id="searchForm" role="search">
+          <span>🔍</span>
+          <input id="mq" name="q" value="${esc(mq)}" placeholder="우리 동네에서 찾아보기" autocomplete="off" enterkeyhint="search">
+          ${q ? '<button type="button" class="clear" data-mq-clear="1" aria-label="지우기">✕</button>' : ""}
+        </form>`;
+      if (q) {
+        const rows = (searchRes || []).filter(x => !x.u || !blocked[x.u]);
+        return top + `<p class="list-title">'${esc(q)}' 검색 결과 ${searchRes ? rows.length + "개" : "찾는 중…"}</p>` +
+          (rows.length ? `<div class="m-list">${rows.map(marketItem).join("")}</div>`
+            : searchRes ? '<p class="empty">찾는 물건이 없어요. 다른 말로 찾아보세요.</p>' : "") + fab("used");
+      }
+      const items = list("used", d.used, marketItem);
+      return top + (items && !items.startsWith("<p") ? `<div class="m-list">${items}</div>` : items) + moreBtn("used") + fab("used");
+    }
+
+    function petsView() {
+      const items = list("pets", d.pets, petCard);
+      return `<div class="row"><h2 style="margin-top:4px">가족을 기다리는 아이들</h2></div>
+        ${items && !items.startsWith("<p") ? `<div class="p-grid">${items}</div>` : items}
+        ${moreBtn("pets")}${fab("pets")}`;
+    }
+
+    // 검색 (입력이 멈추면 찾기)
+    function runSearch() {
+      const q = mq.trim();
+      if (!q) { searchRes = null; draw(); return; }
+      const t = q.toLowerCase().replace(/\s+/g, "");
+      const local = d.used.filter(x => typeof x === "object" && !Array.isArray(x) &&
+        ((vals(x)[0] || "") + (x.body || "")).toLowerCase().replace(/\s+/g, "").includes(t));
+      searchRes = null;
+      draw();
+      (app.posts ? app.posts.search(q) : Promise.resolve([]))
+        .catch(err => { console.warn("검색 실패:", err); return []; })
+        .then(found => {
+          if (mq.trim() !== q) return;
+          const all = {};
+          [...local, ...found].forEach(x => (all[x.id] = x));
+          searchRes = Object.values(all).sort((a, b) => (b.t || 0) - (a.t || 0));
+          draw();
+        });
+    }
+
+    // ===== 글 자세히 보기 =====
+    function openPost(kind, id) {
+      const x = findRow(kind, id);
+      if (!x) return;
+      postOpen = { kind, id };
+      const v = vals(x);
+      const photos = x.photos || [];
+      const used = kind === "used";
+      document.body.classList.add("in-post");
+      $("post").innerHTML = `
+        <div class="post-in">
+          <div class="post-head">
+            <div class="post-photos" id="postPhotos">
+              ${photos.length ? photos.map(p => `<img src="${esc(p.u)}" alt="">`).join("") : `<div class="post-noimg">${emojiOf(v[0], kind)}</div>`}
+            </div>
+            ${photos.length > 1 ? `<span class="post-count" id="postCount">1 / ${photos.length}</span>` : ""}
+            <div class="post-top">
+              <button type="button" data-post-close="1" aria-label="뒤로">${BACK_ICON}</button>
+              ${x.id ? `<button type="button" data-post-menu="1" aria-label="메뉴">⋯</button>` : ""}
+            </div>
+          </div>
+          <div class="post-body">
+            <div class="seller">
+              <span class="ava">${esc(x.ava || "🐾")}</span>
+              <div><b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${esc(used ? v[1] || "" : "")}</small></div>
+            </div>
+            <h1>${esc(v[0] || "")}</h1>
+            <span class="post-meta">${used ? "중고거래" : "유기동물 입양"}${x.t ? " · " + ago(x.t) : ""}${x.edited ? " · 수정됨" : ""}</span>
+            ${!used && v[1] ? `<p class="post-text" style="font-weight:600">${esc(v[1])}</p>` : ""}
+            <p class="post-text">${esc(x.body || (used ? "" : ""))}</p>
+          </div>
+          <div class="post-bar">
+            <strong>${used ? priceText(v[2]) : '<span class="free">무료 입양 🧡</span>'}</strong>
+            ${x.mine
+              ? `<button type="button" class="ghost2" data-edit-post="1">수정하기</button>`
+              : x.u ? `<button type="button" data-dm-start="${kind}:${esc(x.id)}">💬 채팅하기</button>` : ""}
+          </div>
+        </div>`;
+      $("post").className = "show";
+      $("post").scrollTop = 0;
+      const ph = $("postPhotos");
+      if (ph && $("postCount")) ph.addEventListener("scroll", () => {
+        $("postCount").textContent = `${Math.round(ph.scrollLeft / ph.clientWidth) + 1} / ${photos.length}`;
+      }, { passive: true });
+    }
+
+    function closePost() {
+      postOpen = null;
+      document.body.classList.remove("in-post");
+      $("post").className = "";
+      $("post").innerHTML = "";
+    }
+
+    function openPostMenu() {
+      const { kind, id } = postOpen;
+      const x = findRow(kind, id);
+      if (!x) return;
+      if (!x.mine) return openActions(kind, id);
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-edit-post="1">✏️ 글 수정</button>
+          <button type="button" class="warn" data-del="${kind}:${esc(id)}">🗑️ 삭제</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    // ===== 글쓰기 · 수정 =====
+    const CAMERA = "📷";
+    function openWrite(kind, id = null) {
+      const x = id ? findRow(kind, id) : null;
+      const v = x ? vals(x) : [];
+      const used = kind === "used";
+      const price = x && used ? String(v[2] || "") : "";
+      w = { kind, id, photos: x ? [...(x.photos || [])] : [], files: [], free: /나눔/.test(price), busy: false };
+      $("write").innerHTML = `
+        <div class="write-in">
+          <div class="w-top">
+            <button type="button" class="back" data-write-close="1" aria-label="닫기">${BACK_ICON}</button>
+            <b>${id ? "글 수정하기" : used ? "내 물건 팔기" : "보호 동물 등록"}</b>
+            <button type="submit" class="w-done" form="writeForm">${id ? "저장" : "완료"}</button>
+          </div>
+          <form id="writeForm">
+            <div class="w-photos" id="wPhotos"></div>
+            <label class="lbl" for="wTitle">${used ? "제목" : "이름 · 품종 · 나이"}</label>
+            <input id="wTitle" name="title" maxlength="80" value="${esc(v[0] || "")}" placeholder="${used ? "예) 강아지 유모차 (거의 새것)" : "예) 콩이 · 믹스견 · 약 1살"}">
+            ${used ? `
+              <label class="lbl" for="wPrice">가격</label>
+              <div class="w-price">
+                <input id="wPrice" name="price" inputmode="numeric" value="${esc(w.free ? "" : price.replace(/[^0-9]/g, ""))}" placeholder="₩ 가격을 입력해 주세요" ${w.free ? "disabled" : ""}>
+                <button type="button" class="chip${w.free ? " on" : ""}" data-w-free="1">나눔</button>
+              </div>
+              <label class="lbl" for="wTown">거래 희망 동네</label>
+              <input id="wTown" name="town" maxlength="40" value="${esc(v[1] || (me.profile && me.profile.town) || "")}" placeholder="예) 해운대구 우동">`
+            : `
+              <label class="lbl" for="wDesc">보호소 · 지역 · 특징</label>
+              <input id="wDesc" name="desc" maxlength="80" value="${esc(v[1] || "")}" placeholder="예) 부산 · 중성화 완료 · 사람 좋아함">`}
+            <label class="lbl" for="wBody">자세한 설명</label>
+            <textarea id="wBody" name="body" maxlength="2000" placeholder="${used
+              ? "브랜드, 사용 기간, 상태 등을 적어 주세요.\n믿을 수 있는 거래를 위해 자세히 적을수록 좋아요."
+              : "성격, 건강 상태, 접종·중성화 여부, 입양 조건 등을 적어 주세요."}">${esc(x ? x.body || "" : "")}</textarea>
+            <div class="msg bad" id="wMsg"></div>
+          </form>
+        </div>`;
+      $("write").className = "show";
+      document.body.classList.add("in-post");
+      renderWPhotos();
+    }
+
+    function renderWPhotos() {
+      if (!w || !$("wPhotos")) return;
+      const n = w.photos.length + w.files.length;
+      $("wPhotos").innerHTML = `
+        <label class="w-add">${CAMERA}<small>${n}/5</small>
+          <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        </label>
+        ${w.photos.map((p, i) => `<div class="w-ph"><img src="${esc(p.t || p.u)}" alt="">${i === 0 ? "<i>대표 사진</i>" : ""}<button type="button" data-w-rm="p${i}" aria-label="사진 빼기">✕</button></div>`).join("")}
+        ${w.files.map((f, i) => `<div class="w-ph"><img src="${f.url}" alt="">${!w.photos.length && i === 0 ? "<i>대표 사진</i>" : ""}<button type="button" data-w-rm="f${i}" aria-label="사진 빼기">✕</button></div>`).join("")}`;
+    }
+
+    function closeWrite() {
+      if (w) w.files.forEach(f => URL.revokeObjectURL(f.url));
+      w = null;
+      $("write").className = "";
+      $("write").innerHTML = "";
+      if (!postOpen) document.body.classList.remove("in-post");
+    }
+
     // 하단 5개 탭 화면 정의
     const tabs = {
       "🏠 홈": () => view === "펫스타" ? star() : `
@@ -3187,16 +3988,15 @@
             ["💧", "자동 급수기", "32,500원"]
           ].map((x, i) => pic(x[0], x[1], "예시 상품", x[2], i)).join("")}
         </div>
-        <h2>가족을 기다려요</h2>
-      ` + list("pets", d.pets.slice(0, 5), x => card(...vals(x))),
+        <div class="row"><h2>가족을 기다려요</h2><button type="button" class="link" data-t="🐾 유기펫">더 보기 ›</button></div>
+        <div class="h-scroll">${list("pets", d.pets.slice(0, 8), petCard)}</div>
+        <div class="row"><h2>우리 동네 새 물건</h2><button type="button" class="link" data-t="🛍️ 마켓">더 보기 ›</button></div>
+        <div class="m-list">${list("used", d.used.slice(0, 4), marketItem)}</div>
+      `,
 
-      "🛍️ 마켓": () =>
-        form("물건 이름", "동네", "가격 또는 나눔", "중고 물건 올리기") +
-        list("used", d.used, x => item("used", x)) + moreBtn("used"),
+      "🛍️ 마켓": () => marketView(),
 
-      "🐾 유기펫": () =>
-        form("이름 · 품종 · 나이", "보호소 · 지역 · 특징", "", "보호 동물 무료 등록") +
-        list("pets", d.pets, x => item("pets", x)) + moreBtn("pets"),
+      "🐾 유기펫": () => petsView(),
 
       "💬 채팅": () => chatList(),
 
@@ -3359,7 +4159,78 @@
             });
         }
       }
-      if (btn.dataset.room) openRoom(btn.dataset.room);
+      // 마켓 · 유기펫
+      if (btn.dataset.post) {
+        const [kind, id] = btn.dataset.post.split(":");
+        openPost(kind, id);
+      }
+      if (btn.dataset.postClose) closePost();
+      if (btn.dataset.postMenu) openPostMenu();
+      if (btn.dataset.mqClear) {
+        mq = "";
+        searchRes = null;
+        draw();
+      }
+      if (btn.dataset.write) {
+        if (!member()) {
+          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          else openGate("welcome", "글을 올리려면 회원가입이나 로그인을 해 주세요 🐾");
+        } else if (me.banned) toast("이용이 정지된 계정이라 글을 쓸 수 없어요.");
+        else openWrite(btn.dataset.write);
+      }
+      if (btn.dataset.editPost && postOpen) {
+        closeSheet();
+        openWrite(postOpen.kind, postOpen.id);
+      }
+      if (btn.dataset.writeClose && (!w || !w.busy)) closeWrite();
+      if (btn.dataset.wFree && w) {
+        w.free = !w.free;
+        btn.classList.toggle("on", w.free);
+        const pi = $("wPrice");
+        pi.disabled = w.free;
+        if (w.free) pi.value = "";
+      }
+      if (btn.dataset.wRm && w) {
+        const i = +btn.dataset.wRm.slice(1);
+        if (btn.dataset.wRm[0] === "p") w.photos.splice(i, 1);
+        else { URL.revokeObjectURL(w.files[i].url); w.files.splice(i, 1); }
+        renderWPhotos();
+      }
+      if (btn.dataset.postsMake && app.posts) {
+        btn.disabled = true;
+        toast("예시 글을 올리는 중이에요… (30초쯤 걸려요)");
+        app.posts.seedDemo()
+          .then(() => toast("예시 글을 올렸어요! 마켓을 열어 보세요 🛍️"))
+          .catch(err => { console.warn("예시 글 실패:", err); toast("올리지 못했어요. 규칙과 사진 저장소 설정을 확인해 주세요."); })
+          .finally(() => { btn.disabled = false; });
+      }
+      if (btn.dataset.postsClear && app.posts && confirm("예시 글을 모두 지울까요?")) {
+        app.posts.clearDemo().then(() => toast("예시 글을 지웠어요."))
+          .catch(err => { console.warn("예시 글 지우기 실패:", err); toast("지우지 못했어요."); });
+      }
+
+      if (btn.dataset.room) {
+        if (swallowClick) { swallowClick = false; return; }
+        if (btn.classList.contains("open")) { btn.classList.remove("open"); return; }
+        openRoom(btn.dataset.room);
+      }
+      if (btn.dataset.roomPin && app.chat) {
+        const r = rooms.find(x => x.id === btn.dataset.roomPin);
+        closeSheet();
+        if (r) app.chat.setPref(r.id, "pin", !isPinned(r)).then(() => toast(isPinned(r) ? "고정을 풀었어요." : "맨 위에 고정했어요. 📌")).catch(() => toast("바꾸지 못했어요."));
+      }
+      if (btn.dataset.roomMute && app.chat) {
+        const r = rooms.find(x => x.id === btn.dataset.roomMute);
+        closeSheet();
+        if (r) app.chat.setPref(r.id, "mute", !isMuted(r)).then(() => toast(isMuted(r) ? "알림을 켰어요. 🔔" : "알림을 껐어요. 🔕")).catch(() => toast("바꾸지 못했어요."));
+      }
+      if (btn.dataset.roomDel && app.chat) {
+        const id = btn.dataset.roomDel;
+        closeSheet();
+        if (confirm("채팅방을 삭제할까요?\n대화 내용이 내 목록에서 사라져요. 상대가 새 메시지를 보내면 다시 나타나요.")) {
+          app.chat.setPref(id, "hide", Date.now()).then(() => toast("채팅방을 삭제했어요.")).catch(() => toast("삭제하지 못했어요."));
+        } else closeSwipes(null);
+      }
       if (btn.dataset.roomClose) closeRoom();
       if (btn.dataset.roomMenu) openRoomMenu();
       if (btn.dataset.dmStart) {
@@ -3441,6 +4312,7 @@
         const [kind, id] = del.split(":");
         const after = btn.dataset.afterReport;
         if (!after) closeSheet();
+        if (postOpen && postOpen.id === id) closePost();
         app.remote.remove(kind, id).then(() => {
           if (btn.dataset.myDel && myPosts[kind]) {
             myPosts[kind] = myPosts[kind].filter(x => x.id !== id);
@@ -3532,6 +4404,24 @@
       }
     };
 
+    // 마켓 검색: 입력이 멈추면 찾기
+    document.addEventListener("input", e => {
+      if (e.target.id !== "mq") return;
+      mq = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(runSearch, 350);
+    });
+
+    // 사진 고르기
+    document.addEventListener("change", e => {
+      if (e.target.id !== "photoInput" || !w) return;
+      const room0 = 5 - w.photos.length - w.files.length;
+      const picked = [...e.target.files].filter(f => f.type.startsWith("image/"));
+      if (picked.length > room0) toast("사진은 5장까지 올릴 수 있어요.");
+      picked.slice(0, Math.max(0, room0)).forEach(file => w.files.push({ file, url: URL.createObjectURL(file) }));
+      renderWPhotos();
+    });
+
     // 폼 제출 이벤트 위임 (중고 등록, 유기펫 등록, 채팅 전송)
     document.addEventListener("submit", async e => {
       e.preventDefault();
@@ -3539,6 +4429,54 @@
       const f = new FormData(form);
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
+
+      if (form.id === "searchForm") {
+        clearTimeout(searchTimer);
+        runSearch();
+        document.activeElement && document.activeElement.blur();
+        return;
+      }
+
+      if (form.id === "writeForm") {
+        if (!w || w.busy || !app.posts) return;
+        const used = w.kind === "used";
+        const title = String(f.get("title") || "").trim();
+        const town = String(f.get("town") || "").trim();
+        const desc = String(f.get("desc") || "").trim();
+        const body = String(f.get("body") || "").trim();
+        const num = String(f.get("price") || "").replace(/[^0-9]/g, "");
+        const msg = t => { $("wMsg").textContent = t; };
+        if (!title) return msg(used ? "제목을 입력해 주세요." : "이름 · 품종 · 나이를 입력해 주세요.");
+        if (used && !w.free && !num) return msg("가격을 입력하거나 나눔을 골라 주세요.");
+        if (used && !town) return msg("거래 희망 동네를 입력해 주세요.");
+        if (!used && !desc) return msg("보호소 · 지역 · 특징을 입력해 주세요.");
+        w.busy = true;
+        const done = $("write").querySelector(".w-done");
+        done.disabled = true;
+        try {
+          const photos = [...w.photos];
+          for (let i = 0; i < w.files.length; i++) {
+            msg(`사진 올리는 중… (${i + 1}/${w.files.length})`);
+            photos.push(await app.posts.upload(w.files[i].file));
+          }
+          msg("저장하는 중…");
+          const data = used
+            ? { name: title, town, price: w.free ? "나눔" : Number(num).toLocaleString("ko-KR") + "원", body, photos }
+            : { title, desc, body, photos };
+          const editId = w.id;
+          await app.posts.save(w.kind, editId, data);
+          closeWrite();
+          if (editId && postOpen) closePost();
+          toast(editId ? "글을 고쳤어요." : "글을 올렸어요! 🎉");
+        } catch (err) {
+          console.warn("글 올리기 실패:", err);
+          msg(err.code === "storage/unauthorized" || err.code === "permission-denied"
+            ? "올리지 못했어요. 사진 저장소 설정이나 보안 규칙을 확인해 주세요."
+            : "올리지 못했어요. 잠시 후 다시 시도해 주세요.");
+          if (w) { w.busy = false; done.disabled = false; }
+        }
+        return;
+      }
 
       if (form.id === "roomForm") {
         const input = form.querySelector("input");
@@ -3687,6 +4625,7 @@
     if (firebaseConfig.apiKey) {
       const V = "11.0.2";
       const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+      const { getStorage, ref: sref, uploadBytes, getDownloadURL, deleteObject } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-storage.js`);
       const {
         getAuth, signInAnonymously, onAuthStateChanged, signOut,
         GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential,
@@ -3704,6 +4643,7 @@
       const auth = getAuth(fb);
       auth.languageCode = "ko";   // 인증문자·구글 창을 한국어로
       const db = getFirestore(fb);
+      const storage = getStorage(fb);
 
       // 아이디는 Firebase 안에서 "아이디@meongnyang.app" 형태로 저장 (메일은 보내지 않음)
       const ID_DOMAIN = "@meongnyang.app";
@@ -3808,7 +4748,13 @@
             shape[kind].keys.forEach((k, i) => (data[k] = values[i] || ""));
             return updateDoc(doc(db, kind, id), data);
           },
-          remove: (kind, id) => deleteDoc(doc(db, kind, id))
+          // 글 지우기 (사진도 함께)
+          remove: async (kind, id) => {
+            const snap = await getDoc(doc(db, kind, id)).catch(() => null);
+            await deleteDoc(doc(db, kind, id));
+            const photos = (snap && snap.exists() && snap.get("photos")) || [];
+            photos.forEach(p => [p.u, p.t].forEach(u => u && deleteObject(sref(storage, u)).catch(() => {})));
+          }
         };
       }
 
@@ -3820,6 +4766,9 @@
         u: x.get("uid") || "",                // 글쓴이 (차단·신고용)
         t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
         edited: !!x.get("updatedAt"),
+        body: x.get("body") || "",
+        photos: x.get("photos") || [],
+        demo: x.get("demo") === true,
         nick: x.get("nick") || "",
         ava: x.get("ava") || "",
         v: shape[kind].keys.map(k => x.get(k) || "")
@@ -3897,6 +4846,136 @@
           .sort((a, b) => b.t - a.t);
       };
 
+      // ===== 사진 · 글 =====
+      // 사진을 줄여서 JPEG로 (큰 사진 1280px, 목록용 작은 사진 400px)
+      const shrink = (file, max, q) => new Promise((res, rej) => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(img.src);
+          c.toBlob(b => b ? res(b) : rej(new Error("사진 변환 실패")), "image/jpeg", q);
+        };
+        img.onerror = () => rej(new Error("사진을 읽지 못했어요"));
+        img.src = URL.createObjectURL(file);
+      });
+
+      const putPhoto = async (folder, big, small) => {
+        const name = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const meta = { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" };
+        const r1 = sref(storage, `${folder}/${name}.jpg`);
+        const r2 = sref(storage, `${folder}/${name}_t.jpg`);
+        await Promise.all([uploadBytes(r1, big, meta), uploadBytes(r2, small, meta)]);
+        const [u, t] = await Promise.all([getDownloadURL(r1), getDownloadURL(r2)]);
+        return { u, t };
+      };
+
+      // 검색용 조각: 한 글자 + 두 글자 (띄어쓰기 무시)
+      const grams = str => {
+        const t = String(str).toLowerCase().replace(/\s+/g, "").slice(0, 40);
+        const g = new Set();
+        for (let i = 0; i < t.length; i++) {
+          g.add(t[i]);
+          if (i + 1 < t.length) g.add(t.slice(i, i + 2));
+        }
+        return [...g].slice(0, 100);
+      };
+
+      app.posts = {
+        upload: async file => putPhoto(`posts/${auth.currentUser.uid}`, await shrink(file, 1280, 0.82), await shrink(file, 400, 0.75)),
+
+        // 새 글 / 내 글 고치기
+        save: async (kind, id, data) => {
+          const full = { ...data };
+          if (kind === "used") full.kw = grams(data.name + " " + data.town);
+          if (id) return updateDoc(doc(db, kind, id), { ...full, updatedAt: serverTimestamp() });
+          return addDoc(collection(db, kind), {
+            ...full,
+            uid: auth.currentUser.uid,
+            createdAt: serverTimestamp(),
+            nick: profile?.nick || "",
+            ava: profile?.ava || ""
+          });
+        },
+
+        // 마켓 검색: 검색어 앞 두 글자로 서버에서 찾고, 전체 검색어로 한 번 더 거르기
+        search: async q => {
+          const t = q.toLowerCase().replace(/\s+/g, "");
+          if (!t) return [];
+          const snap = await getDocs(query(collection(db, "used"), where("kw", "array-contains", t.slice(0, 2)), limit(60)));
+          return snap.docs.map(x => toRow("used", x))
+            .filter(r => (r.v.join(" ") + " " + r.body).toLowerCase().replace(/\s+/g, "").includes(t))
+            .sort((a, b) => b.t - a.t);
+        },
+
+        // 관리자: 예시 글 (가짜 이웃 이름으로, 그림 사진 포함)
+        seedDemo: async () => {
+          const art = async (emoji, c1, c2) => {
+            const c = document.createElement("canvas");
+            c.width = c.height = 900;
+            const g = c.getContext("2d");
+            const grd = g.createLinearGradient(0, 0, 900, 900);
+            grd.addColorStop(0, c1);
+            grd.addColorStop(1, c2);
+            g.fillStyle = grd;
+            g.fillRect(0, 0, 900, 900);
+            g.font = "440px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText(emoji, 450, 490);
+            const blob = q => new Promise(r => c.toBlob(r, "image/jpeg", q));
+            const big = await blob(0.85);
+            const s = document.createElement("canvas");
+            s.width = s.height = 400;
+            s.getContext("2d").drawImage(c, 0, 0, 400, 400);
+            const small = await new Promise(r => s.toBlob(r, "image/jpeg", 0.8));
+            return putPhoto("demo", big, small);
+          };
+          const sellers = {
+            demo1: { nick: "초코맘", ava: "🐶" },
+            demo2: { nick: "냥집사", ava: "🐱" },
+            demo3: { nick: "산책왕", ava: "🐕" },
+            demo4: { nick: "해운대댕댕", ava: "🦮" }
+          };
+          const used = [
+            ["demo4", "🛒", "#fde2cf", "#f7c6a3", "강아지 유모차 (거의 새것)", "해운대구 우동", "65,000원", "3번 정도 썼어요. 접이식이라 차에 쏙 들어가요.\n바퀴 상태 아주 좋고, 15kg까지 태울 수 있어요.\n직거래 원해요!"],
+            ["demo2", "🐈", "#e3ecff", "#c2d3fa", "고양이 캣타워 150cm", "수영구 광안동", "40,000원", "이사 가면서 정리해요. 스크래처 부분만 살짝 사용감 있어요.\n분해해서 드릴 수 있어요."],
+            ["demo3", "🦺", "#e2f4e6", "#bfe5c8", "대형견 하네스 L사이즈", "부산진구 전포동", "15,000원", "리트리버가 쓰던 하네스예요. 사이즈가 안 맞아서 두 번 쓰고 보관만 했어요."],
+            ["demo1", "🧶", "#fff1c9", "#fbe08f", "고양이 장난감 묶음", "남구 대연동", "나눔", "깃털 낚싯대, 공, 쥐돌이 등 10개 정도예요.\n필요하신 분께 나눔해요 🧡"],
+            ["demo1", "🍽️", "#ffe0e6", "#f9bfcb", "자동 급식기 5L (앱 연동)", "동래구 온천동", "28,000원", "정해진 시간에 사료 나와요. 앱 연동 잘 되고, 박스도 있어요."],
+            ["demo4", "🧳", "#ede4ff", "#d4c2fb", "강아지 이동장 (기내용)", "해운대구 좌동", "22,000원", "비행기 기내 반입 가능한 크기예요. 7kg 이하 아이에게 맞아요."]
+          ];
+          const pets = [
+            ["demo1", "🐕", "#fde9d9", "#f6cba8", "🐕 콩이 · 믹스견 · 약 1살", "부산 · 중성화 완료 · 사람 좋아함", "사람을 정말 좋아하는 애교쟁이예요. 산책도 잘하고 배변도 가려요.\n평생 함께해 주실 가족을 찾아요."],
+            ["demo2", "🐈", "#e6eefc", "#c9d8f6", "🐈 모찌 · 코숏 · 약 6개월", "해운대 보호소 · 접종 2차 · 순둥이", "처음엔 조금 낯을 가리지만 금방 골골송을 불러요. 다른 고양이와도 잘 지내요."],
+            ["demo3", "🐶", "#e5f3e4", "#c4e3c1", "🐶 보리 · 진돗개 믹스 · 약 3살", "사하구 · 산책 좋아함 · 건강함", "씩씩하고 충성스러운 아이예요. 마당 있는 집이면 더 좋아요."]
+          ];
+          const add = async (kind, data, seller) => addDoc(collection(db, kind), {
+            ...data, uid: seller, nick: sellers[seller].nick, ava: sellers[seller].ava, demo: true, createdAt: serverTimestamp()
+          });
+          for (const [seller, e, c1, c2, title, desc, body] of pets) {
+            const ph = await art(e, c1, c2);
+            await add("pets", { title, desc, body, photos: [ph] }, seller);
+          }
+          for (const [seller, e, c1, c2, name, town, price, body] of used) {
+            const ph = await art(e, c1, c2);
+            await add("used", { name, town, price, body, photos: [ph], kw: grams(name + " " + town) }, seller);
+          }
+        },
+        clearDemo: async () => {
+          for (const kind of ["used", "pets"]) {
+            const snap = await getDocs(query(collection(db, kind), where("demo", "==", true), limit(100)));
+            for (const x of snap.docs) {
+              await deleteDoc(x.ref);
+              (x.get("photos") || []).forEach(p => [p.u, p.t].forEach(u => u && deleteObject(sref(storage, u)).catch(() => {})));
+            }
+          }
+        }
+      };
+
       // ===== 1:1 채팅 =====
       let roomStop = null;
       const myInfo = () => ({ nick: profile?.nick || "", ava: profile?.ava || "🐾", town: profile?.town || "" });
@@ -3966,6 +5045,13 @@
           await b.commit();
         },
         remove: (roomId, msgId) => deleteDoc(doc(db, "rooms", roomId, "msgs", msgId)),
+        // 나만의 설정: hide(지운 시각) · mute(알림 끄기) · pin(고정)
+        setPref: (roomId, key, value) => {
+          const uid = auth.currentUser.uid;
+          const data = { [`${key}.${uid}`]: value };
+          if (key === "hide") data[`unread.${uid}`] = 0;
+          return updateDoc(doc(db, "rooms", roomId), data);
+        },
 
         // 관리자: 가짜 이웃과 시험용 대화방 만들기
         seedDemo: async () => {
