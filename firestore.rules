@@ -92,7 +92,8 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(["uid"])
         && request.resource.data.uid == request.auth.uid
-        && request.auth.token.get("email", "") == id + "@meongnyang.app";
+        && (request.auth.token.get("email", "") == id + "@meongnyang.app"
+            || (id + "@meongnyang.app") in request.auth.token.firebase.identities.get("email", []));
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
 
@@ -113,6 +114,15 @@ service cloud.firestore {
     }
 
     // 이용 정지: 관리자만 정하고 풂, 본인은 내가 정지됐는지만 볼 수 있음
+    // 찜: 내 것만 읽고 쓰기 (300개까지)
+    match /wish/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["items"])
+        && request.resource.data.items is map
+        && request.resource.data.items.size() <= 300;
+    }
+
     match /bans/{uid} {
       allow read: if admin() || (request.auth != null && request.auth.uid == uid);
       allow create, update: if admin() && uid != request.auth.uid

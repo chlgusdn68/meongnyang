@@ -806,6 +806,8 @@
       box-shadow: inset 0 0 0 1px #dadce0, 0 3px 10px rgba(0, 0, 0, 0.05);
     }
 
+    .soon { opacity: 0.55; }
+    .k-btn.soon small { margin-left: 4px; font-size: 11.5px; font-weight: 600; opacity: 0.8; }
     .k-btn {
       background: #fee500;
       color: rgba(0, 0, 0, 0.85);
@@ -1101,6 +1103,14 @@
       box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
       pointer-events: none;
     }
+
+    .my-wish { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--ink); font-weight: 400; }
+    .my-wish span { color: #f04452; font-size: 20px; }
+    .my-wish b { flex: 1; font-size: 15.5px; }
+    .my-wish em { font-style: normal; color: var(--sub); font-size: 13.5px; }
+    .sub-line { margin: -6px 0 10px; color: var(--sub); font-size: 12.5px; }
+    .home-cats { margin-top: 2px; margin-bottom: 6px; }
+    .home-cats .chip { background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06); }
 
     .my-edit {
       margin: 16px 0 0;
@@ -2794,6 +2804,236 @@
 
     .pd-main { padding-top: 20px; }
 
+    /* ===== 멍냥스토어 ===== */
+    #shop {
+      position: fixed;
+      inset: 0;
+      z-index: 114;
+      display: none;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    #shop.show { display: block; }
+    .shop-in { max-width: 520px; margin: 0 auto; padding-bottom: calc(100px + env(safe-area-inset-bottom)); animation: rise 0.28s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .sh-in { padding: 6px 16px 0; }
+
+    .sh-note {
+      margin: 4px 0 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #fdf3ee;
+      color: #8a4a35;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      margin: 12px -16px 0;
+      padding: 0 16px 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      width: auto;
+      margin: 0;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: #f2f4f6;
+      color: #4e5968;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .chip.on { background: #191f28; color: #ffffff; }
+    .chip.mini { padding: 7px 11px; font-size: 12.5px; }
+
+    .sh-filter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 0;
+    }
+
+    .seg3 {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      padding: 3px;
+      border-radius: 12px;
+      background: #f2f4f6;
+    }
+
+    .seg3 button {
+      flex: 1;
+      width: auto;
+      margin: 0;
+      padding: 7px 4px;
+      border-radius: 9px;
+      background: none;
+      color: #8b95a1;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .seg3 button.on { background: #ffffff; color: #191f28; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+
+    .sh-filter select {
+      width: auto;
+      margin: 0;
+      padding: 8px 26px 8px 10px;
+      border: 0;
+      border-radius: 12px;
+      background: #f2f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b95a1' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;
+      color: #4e5968;
+      font-size: 12.5px;
+      font-weight: 600;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+
+    .sp-card {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: none;
+      color: var(--ink);
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .sp-img { position: relative; display: block; }
+
+    .sp-art {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border-radius: 18px;
+      font-size: 58px;
+    }
+
+    .sp-art.big { aspect-ratio: 1; border-radius: 24px; font-size: 130px; }
+
+    .sp-txt { display: block; padding: 9px 2px 0; }
+    .sp-txt small { display: block; color: #8b95a1; font-size: 11.5px; }
+
+    .sp-txt b {
+      display: -webkit-box;
+      margin-top: 2px;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      color: #191f28;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .sp-price { display: block; margin-top: 4px; color: #191f28; font-size: 15px; font-weight: 800; }
+    .sp-price em, .sp-off { margin-right: 4px; font-style: normal; color: #f04452; }
+    .sp-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin-top: 4px; color: #4e5968; font-size: 11.5px; }
+    .sp-meta i { font-style: normal; color: #8b95a1; }
+    .stars { color: #ffb400; }
+
+    .sp-free {
+      margin-left: 2px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #e8f3ff;
+      color: #1b64da;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .sp-seller { width: auto; text-align: left; font-weight: 400; color: inherit; }
+    .sp-rate { margin: 8px 0 0; color: #4e5968; font-size: 13.5px; }
+    .sp-rvlink { margin-left: 4px; color: #8b95a1; text-decoration: underline; }
+    .sp-was { margin-left: 4px; color: #b0b8c1; font-size: 14px; font-weight: 500; }
+    .sp-h { margin: 28px 0 0; padding-top: 22px; border-top: 8px solid #f9fafb; margin-left: -22px; margin-right: -22px; padding-left: 22px; font-size: 17px; }
+    .sp-h span { color: var(--main); }
+
+    .sp-rvsum { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; }
+    .sp-rvsum b { font-size: 26px; }
+    .sp-rvsum small { margin-left: auto; color: #b0b8c1; font-size: 11.5px; }
+
+    .sp-rv { padding: 14px 0; border-bottom: 1px solid #f2f4f6; }
+    .sp-rv div { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .sp-rv small { margin-left: auto; color: #b0b8c1; }
+    .sp-rv p { margin: 6px 0 0; color: #333d4b; font-size: 14.5px; line-height: 1.55; }
+
+    .sp-bar { display: flex; align-items: center; gap: 10px; }
+    .sp-bar .pd-btn { flex: 1; }
+
+    .sl-head { margin: 4px 0 6px; padding: 22px 18px 18px; border-radius: 24px; text-align: center; }
+    .sl-ico { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.75); font-size: 32px; }
+    .sl-head > b { display: block; font-size: 19px; }
+    .sl-head p { margin: 4px 0 14px; color: #4e5968; font-size: 13px; }
+    .sl-stats { display: flex; justify-content: center; gap: 8px; }
+    .sl-stats span { flex: 1; padding: 10px 4px; border-radius: 14px; background: rgba(255, 255, 255, 0.7); color: #6b7684; font-size: 11.5px; }
+    .sl-stats b { display: block; color: #191f28; font-size: 16px; }
+
+    /* 홈: 스토어 줄 */
+    .h-scroll .sp-card { flex: 0 0 38%; scroll-snap-align: start; }
+    .h-scroll .sp-art { font-size: 50px; }
+    .store-tag { margin-left: 6px; padding: 3px 7px; border-radius: 7px; background: #f04452; color: #ffffff; font-size: 11px; font-weight: 700; vertical-align: 3px; }
+
+    /* 찜 하트 */
+    .heart {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: #6b7684;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .heart:active { transform: scale(0.85); }
+    .heart.on { color: #f04452; }
+    .heart svg { width: 19px; height: 19px; }
+
+    .heart.big {
+      position: static;
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #f2f4f6;
+    }
+
+    .heart.big svg { width: 24px; height: 24px; }
+    .m-thumb, .p-photo { position: relative; }
+    .m-thumb .heart { right: 5px; bottom: 5px; width: 28px; height: 28px; }
+    .m-thumb .heart svg { width: 16px; height: 16px; }
+
+    /* 찜 목록 */
+    .wl { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .wl .heart { position: static; background: #f2f4f6; }
+    .wl-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; width: auto; margin: 0; padding: 0; background: none; color: var(--ink); font-weight: 400; text-align: left; }
+    .wl-img { width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden; border-radius: 14px; background: #f7efe9; font-size: 28px; }
+    .wl-img img { width: 100%; height: 100%; object-fit: cover; }
+    .wl-txt { min-width: 0; }
+    .wl-txt small { display: block; color: #8b95a1; font-size: 11.5px; }
+    .wl-txt b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14.5px; }
+    .wl-txt em { font-style: normal; color: var(--main); font-size: 13px; font-weight: 700; }
+
     /* 사진 전체 화면 */
     #viewer {
       position: fixed;
@@ -3186,6 +3426,7 @@
   <main id="m"></main>
   <nav id="n"></nav>
   <div id="post"></div>
+  <div id="shop"></div>
   <div id="write"></div>
   <div id="room"></div>
   <div id="my"></div>
@@ -3413,7 +3654,7 @@
           </div>
           <div class="or">간편 로그인</div>
           <div class="easy">
-            <div><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인">${K_ICON}</button>카카오</div>
+            <div class="soon"><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인 (준비 중)">${K_ICON}</button>준비 중</div>
             <div><button type="button" class="gg" data-social="google" aria-label="Google로 로그인">${G_ICON}</button>Google</div>
           </div>
           <p class="foot" style="margin-top:auto;padding-top:28px">아직 회원이 아니신가요?<button type="button" data-go="join">회원가입</button></p>
@@ -3493,7 +3734,7 @@
           <h2 class="screen-title">멍냥마을 회원가입</h2>
           <p class="screen-sub">간편 가입으로 빠르게 시작하거나,<br>아이디를 만들어 가입할 수 있어요.</p>
           ${agreeBox()}
-          <button type="button" class="k-btn" data-social="kakao">${K_ICON}카카오로 가입하기</button>
+          <button type="button" class="k-btn soon" data-social="kakao">${K_ICON}카카오로 가입하기 <small>준비 중</small></button>
           <button type="button" class="g-btn" data-social="google">${G_ICON}Google로 가입하기</button>
           <div class="or">또는</div>
           <button type="button" class="line-btn" data-go="join-id">아이디로 가입하기</button>
@@ -3799,7 +4040,7 @@
           $("findCodeForm").hidden = false;
           btn.textContent = "다시 받기";
           say("phoneMsg0", "");
-          say("phoneMsg", "인증문자를 보냈어요. 3분 안에 입력해 주세요.", "ok");
+          say("phoneMsg", "인증문자를 보냈어요. 3분 안에 입력해 주세요. (문자는 '국제발신'으로 와요)", "ok");
           startTimer();
           $("findCodeForm").querySelector("input").focus();
         } catch (err) {
@@ -3868,7 +4109,7 @@
           $("codeForm").hidden = false;
           btn.textContent = "다시 받기";
           say("phoneMsg0", "");
-          say("phoneMsg", "인증문자를 보냈어요. 3분 안에 입력해 주세요.", "ok");
+          say("phoneMsg", "인증문자를 보냈어요. 3분 안에 입력해 주세요. (문자는 '국제발신'으로 와요)", "ok");
           startTimer();
           $("codeForm").querySelector("input").focus();
         } catch (err) {
@@ -3914,7 +4155,9 @@
           nextStep();
         } catch (err) {
           console.warn("아이디 만들기 실패:", err);
-          say(err.code === "auth/email-already-in-use" ? "idMsg" : "pwMsg", authMsg(err), "bad");
+          say(err.code === "auth/email-already-in-use" ? "idMsg" : "pwMsg",
+            err.code === "auth/other-id" ? `이 계정에는 이미 아이디 '${err.id}'가 있어요. 그 아이디로 로그인해 주세요.`
+              : authMsg(err) + (AUTH_MSG[err.code] ? "" : ` (${String(err.code || err.message || "").replace(/^auth\//, "")})`), "bad");
           btn.disabled = false;
         }
         return;
@@ -4059,14 +4302,13 @@
                 </div>`).join("")}
           </div>
 
+          <button type="button" class="my-card my-wish" data-wishlist="1"><span>♥</span><b>찜한 목록</b><em>${Object.keys(wish).length}개 ›</em></button>
+
           <div class="my-card">
             <h3>설정</h3>
             ${me.admin ? `<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
               <button type="button" class="my-row" data-members="1">👥 가입한 사람들</button>
-              <button type="button" class="my-row" data-posts-make="1">🧪 예시 글 올리기 (마켓·유기펫)</button>
-              <button type="button" class="my-row warn" data-posts-clear="1">🧪 예시 글 지우기</button>
-              <button type="button" class="my-row" data-demo-make="1">🧪 시험용 대화방 만들기</button>
-              <button type="button" class="my-row warn" data-demo-clear="1">🧪 시험용 대화방 지우기</button>` : ""}
+              ${localStorage.getItem("demoCleaned") ? "" : '<button type="button" class="my-row warn" data-demo-all-clear="1">🧹 예시 글 · 시험용 대화방 모두 지우기 (한 번만)</button>'}` : ""}
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
             <a class="my-row" href="terms.html" target="_blank" rel="noopener">📄 이용약관</a>
             <a class="my-row" href="privacy.html" target="_blank" rel="noopener">🔐 개인정보처리방침</a>
@@ -4685,7 +4927,7 @@
       const ph = photoOf(x);
       return `
         <button type="button" class="m-item" ${x.id ? `data-post="used:${esc(x.id)}"` : ""}>
-          <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}</span>
+          <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}${x.id ? heart("used", x.id) : ""}</span>
           <span class="m-info">
             <b>${esc(v[0] || "")}</b>
             <small>${esc(v[1] || "")}${x.t ? " · " + ago(x.t) : ""}</small>
@@ -4700,7 +4942,7 @@
       const ph = photoOf(x);
       return `
         <button type="button" class="p-card" ${x.id ? `data-post="pets:${esc(x.id)}"` : ""}>
-          <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0], "pets")}</span>
+          <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0], "pets")}${x.id ? heart("pets", x.id) : ""}</span>
           <span class="p-txt"><b>${esc(v[0] || "")}</b><small>${esc(v[1] || "")}</small>
             <span class="p-more">${x.body ? `<span class="p-body">${esc(x.body)}</span>` : ""}<span class="p-by">${esc(x.nick || "이웃")}${x.t ? " · " + ago(x.t) : ""}</span></span>
           </span>
@@ -4724,12 +4966,13 @@
           (rows.length ? `<div class="m-list">${rows.map(marketItem).join("")}</div>`
             : searchRes ? '<p class="empty">찾는 물건이 없어요. 다른 말로 찾아보세요.</p>' : "") + fab("used");
       }
-      const items = list("used", d.used, marketItem);
-      return top + (items && !items.startsWith("<p") ? `<div class="m-list">${items}</div>` : items) + moreBtn("used") + fab("used");
+      const items = list("used", filterUsed(d.used), marketItem);
+      return top + usedFilterBar() + (items && !items.startsWith("<p") ? `<div class="m-list">${items}</div>` : items) + moreBtn("used") + fab("used");
     }
 
     function petsView() {
-      const items = list("pets", d.pets, petCard);
+      const shown = filterPets(d.pets);
+      const items = d.pets.length && !shown.length ? '<p class="empty">조건에 맞는 아이가 없어요.</p>' : list("pets", shown, petCard);
       const one = localStorage.getItem("petsCols") === "1";
       const G2 = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></svg>`;
       const G1 = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="7" rx="2" fill="currentColor"/><rect x="3.5" y="13.5" width="17" height="7" rx="2" fill="currentColor"/></svg>`;
@@ -4738,6 +4981,7 @@
             <button type="button" class="${one ? "" : "on"}" data-pets-cols="2" aria-label="두 개씩 보기">${G2}</button>
             <button type="button" class="${one ? "on" : ""}" data-pets-cols="1" aria-label="한 개씩 보기">${G1}</button>
           </div></div>
+        ${petsFilterBar()}
         ${items && !items.startsWith("<p") ? `<div class="p-grid${one ? " one" : ""}">${items}</div>` : items}
         ${moreBtn("pets")}${fab("pets")}`;
     }
@@ -4814,7 +5058,8 @@
 
           </div>
 
-          <div class="pd-bar">
+          <div class="pd-bar sp-bar">
+            ${x.id ? heart(kind, x.id, true) : ""}
             ${x.mine
               ? `<button type="button" class="pd-btn soft" data-edit-post="1">수정하기</button>`
               : x.u ? `<button type="button" class="pd-btn" data-dm-start="${kind}:${esc(x.id)}">${used ? "채팅으로 거래하기" : "입양 문의하기"}</button>` : ""}
@@ -5164,6 +5409,325 @@
       if (!postOpen) document.body.classList.remove("in-post");
     }
 
+    // ===== 멍냥스토어 (새상품) =====
+    // 지금은 예시 상품이에요. 업체가 입점하면 이 자리에 실제 상품이 들어와요.
+    const SELLERS = {
+      s1: { name: "도담펫키친", ico: "🥩", c: ["#fff1e6", "#ffd9c2"], about: "사람이 먹는 재료로 만든 수제 간식과 자연식" },
+      s2: { name: "냥이공방 무늬", ico: "🧶", c: ["#f3ecff", "#dccff7"], about: "고양이를 위한 원목 가구와 장난감" },
+      s3: { name: "산책연구소 걸음", ico: "🦮", c: ["#e9f6ee", "#cbe9d6"], about: "편안한 하네스와 산책용품" },
+      s4: { name: "보송보송 위생", ico: "🧼", c: ["#e8f3fb", "#cde3f4"], about: "배변패드·모래·위생용품" },
+      s5: { name: "포근하우스", ico: "🛏️", c: ["#fff6e3", "#f8e3b8"], about: "푹신한 방석과 하우스, 담요" },
+      s6: { name: "튼튼펫랩", ico: "💊", c: ["#eef4ff", "#d6e2fb"], about: "수의사와 함께 만든 영양제" }
+    };
+    const CATS = ["사료", "간식", "장난감", "산책", "위생·배변", "하우스·방석", "미용·목욕", "건강·영양"];
+    // [번호, 업체, 분류, 대상(dog/cat/all), 그림, 이름, 정가, 할인%, 별점, 리뷰 수, 무료배송, 설명]
+    const P = [
+      ["p1", "s1", "간식", "dog", "🍗", "국내산 닭가슴살 육포 300g", 18900, 15, 4.8, 1284, 1, "국내산 닭가슴살만 저온에서 천천히 말렸어요. 첨가물 없이 한 가지 재료로 만들어 알러지가 있는 아이도 안심하고 먹을 수 있어요."],
+      ["p2", "s1", "간식", "dog", "🦴", "오리목뼈 덴탈껌 20개입", 15900, 10, 4.7, 862, 0, "자연스럽게 씹으면서 치석 관리를 돕는 오리목뼈예요. 하루 1~2개를 추천해요."],
+      ["p3", "s1", "사료", "dog", "🥣", "그레인프리 연어 사료 2kg", 42000, 20, 4.6, 2103, 1, "곡물을 넣지 않은 연어 사료예요. 피부와 털 건강에 좋은 오메가3가 풍부해요."],
+      ["p4", "s1", "사료", "cat", "🐟", "참치 습식 파우치 12개입", 21600, 12, 4.8, 1712, 1, "촉촉한 참치 살코기 파우치예요. 수분 섭취가 부족한 고양이에게 좋아요."],
+      ["p5", "s1", "간식", "cat", "🧀", "동결건조 북어 트릿 100g", 12900, 0, 4.9, 945, 0, "북어를 통째로 동결건조해 바삭해요. 기호성이 아주 좋아요."],
+      ["p6", "s1", "간식", "all", "🍠", "고구마 말랭이 무첨가 200g", 9900, 0, 4.5, 433, 0, "국내산 고구마를 그대로 말렸어요. 강아지·고양이 모두 먹을 수 있어요."],
+      ["p7", "s2", "장난감", "cat", "🪶", "깃털 낚싯대 장난감 3종", 11900, 20, 4.7, 1530, 0, "길이가 다른 낚싯대 3개와 바꿔 끼우는 깃털이 들어 있어요."],
+      ["p8", "s2", "하우스·방석", "cat", "🪵", "원목 캣타워 4단", 129000, 25, 4.8, 612, 1, "튼튼한 원목으로 만든 4단 캣타워예요. 스크래처와 해먹이 함께 있어요."],
+      ["p9", "s2", "장난감", "cat", "🐭", "캣닢 쥐돌이 5개 세트", 8900, 0, 4.6, 2210, 0, "캣닢을 듬뿍 넣은 쥐돌이 인형이에요."],
+      ["p10", "s2", "하우스·방석", "cat", "📦", "골판지 스크래처 하우스", 24900, 10, 4.7, 803, 1, "숨숨집과 스크래처가 하나로! 골판지는 갈아 끼울 수 있어요."],
+      ["p11", "s2", "장난감", "cat", "🎾", "자동 레이저 장난감", 19800, 15, 4.3, 377, 0, "혼자 있을 때도 놀 수 있게 레이저가 자동으로 움직여요."],
+      ["p12", "s3", "산책", "dog", "🦺", "에어메쉬 하네스 S~XL", 26000, 10, 4.8, 3021, 1, "통기성 좋은 에어메쉬 하네스예요. 목에 부담 없이 가슴으로 감싸요."],
+      ["p13", "s3", "산책", "dog", "🪢", "자동 리드줄 5m", 21900, 0, 4.6, 1188, 0, "버튼 하나로 길이를 조절하는 자동 리드줄이에요."],
+      ["p14", "s3", "산책", "dog", "💧", "휴대용 물병 겸 물그릇", 12800, 20, 4.7, 954, 0, "물병을 눌러 그릇에 물을 따라 줄 수 있어요. 산책 필수품!"],
+      ["p15", "s3", "산책", "dog", "👜", "산책 배변봉투 + 케이스", 6900, 0, 4.5, 1652, 0, "생분해 배변봉투 120매와 리드줄에 거는 케이스예요."],
+      ["p16", "s3", "산책", "all", "🎒", "반려동물 이동 가방", 39000, 15, 4.6, 488, 1, "통풍창이 넓은 이동 가방이에요. 병원 갈 때 좋아요."],
+      ["p17", "s4", "위생·배변", "dog", "🧻", "초흡수 배변패드 100매", 19900, 18, 4.7, 4120, 1, "한 장으로 여러 번 흡수해요. 새지 않는 4중 구조예요."],
+      ["p18", "s4", "위생·배변", "cat", "🪨", "두부 모래 7L 3개", 29700, 10, 4.8, 2876, 1, "먼지가 적고 변기에 버릴 수 있는 두부 모래예요."],
+      ["p19", "s4", "위생·배변", "all", "🧴", "눈물자국 클렌저 150ml", 13500, 0, 4.4, 517, 0, "순한 성분으로 눈가를 깨끗하게 닦아 줘요."],
+      ["p20", "s4", "위생·배변", "all", "🌿", "탈취 스프레이 500ml", 11900, 12, 4.6, 1094, 0, "천연 유래 성분으로 냄새를 없애 줘요."],
+      ["p21", "s4", "미용·목욕", "dog", "🫧", "저자극 강아지 샴푸 500ml", 16800, 10, 4.7, 1408, 0, "약산성 저자극 샴푸예요. 피부가 예민한 아이에게 좋아요."],
+      ["p22", "s4", "미용·목욕", "cat", "🪮", "죽은 털 제거 빗", 9800, 0, 4.8, 2633, 0, "버튼을 누르면 빗에 붙은 털이 쏙 빠져요."],
+      ["p23", "s5", "하우스·방석", "dog", "🛏️", "구름 방석 M", 34900, 20, 4.8, 1907, 1, "푹 꺼지지 않는 고밀도 솜으로 만든 방석이에요. 커버는 빨 수 있어요."],
+      ["p24", "s5", "하우스·방석", "cat", "⛺", "숨숨집 텐트", 27900, 15, 4.6, 702, 1, "조용히 숨을 수 있는 텐트형 하우스예요."],
+      ["p25", "s5", "하우스·방석", "all", "🧣", "극세사 담요 2장", 15800, 0, 4.7, 1366, 0, "부드러운 극세사 담요 두 장 세트예요."],
+      ["p26", "s5", "하우스·방석", "dog", "🏠", "실내용 원목 하우스", 89000, 18, 4.5, 248, 1, "지붕이 있는 원목 하우스예요. 조립이 쉬워요."],
+      ["p27", "s6", "건강·영양", "dog", "🦴", "관절 영양제 60정", 32000, 15, 4.7, 1180, 1, "글루코사민과 초록입홍합으로 관절 건강을 도와요."],
+      ["p28", "s6", "건강·영양", "cat", "💧", "고양이 신장 케어 파우더", 28000, 10, 4.6, 634, 1, "물에 타 먹이는 신장 건강 파우더예요."],
+      ["p29", "s6", "건강·영양", "all", "🦠", "반려동물 유산균 30포", 24900, 20, 4.8, 2045, 1, "장 건강을 돕는 유산균이에요. 사료 위에 뿌려 주세요."],
+      ["p30", "s6", "건강·영양", "all", "👁️", "눈 건강 영양제 60정", 26900, 0, 4.4, 391, 0, "루테인과 빌베리로 눈 건강을 도와요."]
+    ];
+    const PRODS = P.map(([id, s, cat, pet, ico, name, price, off, star, rev, free, desc]) =>
+      ({ id, s, cat, pet, ico, name, price, off, star, rev, free: !!free, desc, sale: Math.round(price * (1 - off / 100) / 100) * 100 }));
+    const prodOf = id => PRODS.find(x => x.id === id);
+    const won = n => n.toLocaleString("ko-KR") + "원";
+
+    // 예시 리뷰 (상품마다 똑같이 나오게)
+    const REVIEW_TXT = {
+      간식: ["포장 뜯자마자 달려와요 😂", "알러지 있는 아이인데 괜찮았어요.", "크기가 적당해서 훈련용으로 좋아요.", "재구매만 세 번째예요!"],
+      사료: ["변 상태가 좋아졌어요.", "기호성이 좋아서 잘 먹어요.", "털이 윤기 나는 것 같아요.", "배송이 빨랐어요."],
+      장난감: ["하루 종일 가지고 놀아요.", "생각보다 튼튼해요.", "금방 질릴 줄 알았는데 계속 놀아요.", "가격 대비 만족해요."],
+      산책: ["사이즈가 딱 맞아요.", "착용이 쉬워서 좋아요.", "가볍고 튼튼해요.", "산책할 때마다 써요."],
+      "위생·배변": ["냄새가 확실히 덜 나요.", "흡수력이 좋아요.", "가성비 최고예요.", "향이 은은해서 좋아요."],
+      "하우스·방석": ["들어가서 안 나와요 🥰", "푹신하고 빨기 쉬워요.", "인테리어에도 잘 어울려요.", "조립이 쉬웠어요."],
+      "미용·목욕": ["목욕 후 냄새가 좋아요.", "피부가 덜 빨개졌어요.", "털이 엄청 많이 빠져요.", "순해서 좋아요."],
+      "건강·영양": ["잘 먹어서 다행이에요.", "꾸준히 먹이는 중이에요.", "병원에서 추천받았어요.", "효과가 있는 것 같아요."]
+    };
+    const NAMES = ["콩이맘", "모찌집사", "보리아빠", "초코네", "두부언니", "망고네", "쿠키집사", "호두맘"];
+    const reviewsOf = p => {
+      const n = p.id.slice(1) * 1;
+      const t = REVIEW_TXT[p.cat] || REVIEW_TXT["간식"];
+      return [0, 1, 2, 3].map(i => ({
+        who: NAMES[(n + i * 3) % NAMES.length],
+        star: i === 2 && p.star < 4.7 ? 4 : 5,
+        text: t[(n + i) % t.length],
+        when: `${(n % 9) + i * 4 + 1}일 전`
+      }));
+    };
+
+    const stars = v => `<span class="stars">★</span> ${v.toFixed(1)}`;
+    const prodArt = (p, big) => {
+      const c = SELLERS[p.s].c;
+      return `<span class="sp-art${big ? " big" : ""}" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${p.ico}</span>`;
+    };
+    const prodCard = p => `
+      <button type="button" class="sp-card" data-prod="${p.id}">
+        <span class="sp-img">${prodArt(p)}${heart("store", p.id)}</span>
+        <span class="sp-txt">
+          <small>${esc(SELLERS[p.s].name)}</small>
+          <b>${esc(p.name)}</b>
+          <span class="sp-price">${p.off ? `<em>${p.off}%</em>` : ""}${won(p.sale)}</span>
+          <span class="sp-meta">${stars(p.star)} <i>(${p.rev.toLocaleString("ko-KR")})</i>${p.free ? '<span class="sp-free">무료배송</span>' : ""}</span>
+        </span>
+      </button>`;
+
+    // 스토어 화면 상태
+    let shop = null;   // { stack: [{v:"list"}|{v:"prod",id}|{v:"seller",id}], q, cat, pet, sort, free }
+    const SORTS = [["추천순", "rec"], ["낮은 가격순", "low"], ["높은 가격순", "high"], ["리뷰 많은순", "rev"], ["별점 높은순", "star"]];
+
+    function shopRows() {
+      const q = (shop.q || "").trim().toLowerCase().replace(/\s+/g, "");
+      let rows = PRODS.filter(p =>
+        (!shop.cat || p.cat === shop.cat) &&
+        (!shop.pet || p.pet === shop.pet || p.pet === "all") &&
+        (!shop.free || p.free) &&
+        (!q || (p.name + SELLERS[p.s].name + p.cat).toLowerCase().replace(/\s+/g, "").includes(q)));
+      const by = {
+        rec: (a, b) => b.rev * b.star - a.rev * a.star,
+        low: (a, b) => a.sale - b.sale,
+        high: (a, b) => b.sale - a.sale,
+        rev: (a, b) => b.rev - a.rev,
+        star: (a, b) => b.star - a.star || b.rev - a.rev
+      };
+      return rows.sort(by[shop.sort] || by.rec);
+    }
+
+    function openShop(view) {
+      shop = shop || { stack: [], q: "", cat: "", pet: "", sort: "rec", free: false };
+      shop.stack.push(view || { v: "list" });
+      document.body.classList.add("in-post");
+      renderShop(true);
+    }
+
+    function shopBack() {
+      if (!shop) return;
+      shop.stack.pop();
+      if (!shop.stack.length) return closeShop();
+      renderShop(true);
+    }
+
+    function closeShop() {
+      shop = null;
+      $("shop").className = "";
+      $("shop").innerHTML = "";
+      if (!postOpen && !w) document.body.classList.remove("in-post");
+    }
+
+    const BACK_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    function renderShop(top) {
+      if (!shop) return;
+      const cur0 = shop.stack[shop.stack.length - 1];
+      let html = "";
+      if (cur0.v === "list") {
+        const rows = shopRows();
+        html = `
+          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">멍냥스토어</span><span class="pd-ic"></span></div>
+          <div class="sh-in">
+            <p class="sh-note">🛒 업체가 직접 파는 <b>새 상품</b>이에요 · 지금은 입점 준비 중이라 <b>예시 상품</b>이 보여요</p>
+            <form class="search" id="shopSearch" role="search"><span>🔍</span>
+              <input id="sq" value="${esc(shop.q)}" placeholder="사료, 간식, 하네스 찾기" autocomplete="off" enterkeyhint="search">
+              ${shop.q ? '<button type="button" class="clear" data-sq-clear="1" aria-label="지우기">✕</button>' : ""}
+            </form>
+            <div class="chips">${["", ...CATS].map(c => `<button type="button" class="chip${shop.cat === c ? " on" : ""}" data-sf-cat="${c}">${c || "전체"}</button>`).join("")}</div>
+            <div class="sh-filter">
+              <div class="seg3">${[["", "전체"], ["dog", "🐶 강아지"], ["cat", "🐱 고양이"]].map(([k, t]) => `<button type="button" class="${shop.pet === k ? "on" : ""}" data-sf-pet="${k}">${t}</button>`).join("")}</div>
+              <button type="button" class="chip mini${shop.free ? " on" : ""}" data-sf-free="1">무료배송</button>
+              <select id="sSort" aria-label="정렬">${SORTS.map(([t, k]) => `<option value="${k}" ${shop.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+            </div>
+            <p class="list-title">상품 ${rows.length}개</p>
+            ${rows.length ? `<div class="sp-grid">${rows.map(prodCard).join("")}</div>` : '<p class="empty">찾는 상품이 없어요. 다른 말로 찾아보세요.</p>'}
+          </div>`;
+      } else if (cur0.v === "prod") {
+        const p = prodOf(cur0.id);
+        const s = SELLERS[p.s];
+        const rv = reviewsOf(p);
+        html = `
+          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">${esc(p.name)}</span><span class="pd-ic"></span></div>
+          <div class="pd-photo">${prodArt(p, true)}</div>
+          <button type="button" class="pd-prof sp-seller" data-seller="${p.s}">
+            <span class="pd-ava" style="background:linear-gradient(145deg,${s.c[0]},${s.c[1]})">${s.ico}</span>
+            <span class="pd-who"><b>${esc(s.name)}</b><small>${esc(s.about)}</small></span>
+            <span class="pd-tag">상품 보기 ›</span>
+          </button>
+          <div class="pd-main">
+            <span class="pd-chip">${esc(p.cat)} · ${p.pet === "dog" ? "강아지" : p.pet === "cat" ? "고양이" : "강아지·고양이"}</span>
+            <h1 class="pd-title">${esc(p.name)}</h1>
+            <p class="sp-rate">${stars(p.star)} <a href="#rv" class="sp-rvlink">리뷰 ${p.rev.toLocaleString("ko-KR")}개</a></p>
+            <p class="pd-price">${p.off ? `<em class="sp-off">${p.off}%</em> ` : ""}${won(p.sale)}${p.off ? ` <s class="sp-was">${won(p.price)}</s>` : ""}</p>
+            <div class="pd-info">
+              <div><span>배송</span><b>${p.free ? "무료배송" : "3,000원 (3만원 이상 무료)"}</b></div>
+              <div><span>도착 예정</span><b>주문 후 1~2일</b></div>
+              <div><span>판매</span><b>${esc(s.name)}</b></div>
+            </div>
+            <h3 class="sp-h">상품 설명</h3>
+            <p class="pd-text" style="margin-top:8px">${esc(p.desc)}</p>
+            <h3 class="sp-h" id="rv">리뷰 <span>${p.rev.toLocaleString("ko-KR")}</span></h3>
+            <div class="sp-rvsum"><b>${p.star.toFixed(1)}</b><span class="stars">${"★".repeat(Math.round(p.star))}</span><small>예시 리뷰예요</small></div>
+            ${rv.map(r => `<div class="sp-rv"><div><b>${esc(r.who)}</b><span class="stars">${"★".repeat(r.star)}</span><small>${r.when}</small></div><p>${esc(r.text)}</p></div>`).join("")}
+          </div>
+          <div class="pd-bar sp-bar">
+            ${heart("store", p.id, true)}
+            <button type="button" class="pd-btn" data-buy="${p.id}">구매하기</button>
+          </div>`;
+      } else if (cur0.v === "seller") {
+        const s = SELLERS[cur0.id];
+        const rows = PRODS.filter(p => p.s === cur0.id);
+        const avg = rows.reduce((a, p) => a + p.star, 0) / rows.length;
+        const rev = rows.reduce((a, p) => a + p.rev, 0);
+        html = `
+          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">${esc(s.name)}</span><span class="pd-ic"></span></div>
+          <div class="sh-in">
+            <div class="sl-head" style="background:linear-gradient(145deg,${s.c[0]},${s.c[1]})">
+              <span class="sl-ico">${s.ico}</span>
+              <b>${esc(s.name)}</b>
+              <p>${esc(s.about)}</p>
+              <div class="sl-stats"><span><b>${rows.length}</b>상품</span><span><b>${avg.toFixed(1)}</b>평균 별점</span><span><b>${rev.toLocaleString("ko-KR")}</b>리뷰</span></div>
+            </div>
+            <p class="list-title">이 업체의 상품</p>
+            <div class="sp-grid">${rows.map(prodCard).join("")}</div>
+          </div>`;
+      }
+      $("shop").innerHTML = `<div class="shop-in">${html}</div>`;
+      $("shop").className = "show";
+      if (top) $("shop").scrollTop = 0;
+    }
+
+    // 홈에 보일 스토어 상품 (추천순 앞쪽)
+    const homeProds = () => [...PRODS].sort((a, b) => b.rev * b.star - a.rev * a.star).slice(0, 8);
+
+    // ===== 찜 =====
+    // 회원은 서버에 (어느 기기에서나), 둘러보기는 이 기기에만
+    let wish = {};
+    try { wish = JSON.parse(localStorage.getItem("wish") || "{}"); } catch (e) { wish = {}; }
+    const wkey = (kind, id) => `${kind}_${id}`;
+    const isWished = (kind, id) => !!wish[wkey(kind, id)];
+    const HEART = on => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9"/></svg>`;
+    function heart(kind, id, big) {
+      const on = isWished(kind, id);
+      return `<span class="heart${big ? " big" : ""}${on ? " on" : ""}" role="button" tabindex="0" aria-label="${on ? "찜 빼기" : "찜하기"}" data-wish="${kind}:${esc(id)}">${HEART(on)}</span>`;
+    }
+
+    function wishSnap(kind, id) {
+      if (kind === "store") {
+        const p = prodOf(id);
+        return { kind, id, title: p.name, price: won(p.sale), ico: p.ico, t: Date.now() };
+      }
+      const x = findRow(kind, id);
+      if (!x) return null;
+      const v = vals(x);
+      const ph = photoOf(x);
+      return { kind, id, title: v[0] || "", price: kind === "used" ? (v[2] || "") : (v[1] || ""), img: ph ? (ph.t || ph.u) : "", t: Date.now() };
+    }
+
+    function toggleWish(kind, id) {
+      const k = wkey(kind, id);
+      const on = !wish[k];
+      const snap = on ? wishSnap(kind, id) : null;
+      if (on && !snap) return;
+      if (on) wish[k] = snap; else delete wish[k];
+      if (member() && app.wish) {
+        app.wish.set(k, snap).catch(err => { console.warn("찜 저장 실패:", err); toast("찜을 저장하지 못했어요."); });
+      } else {
+        localStorage.setItem("wish", JSON.stringify(wish));
+      }
+      toast(on ? "찜했어요 ♥ 나의 멍냥에서 볼 수 있어요" : "찜을 뺐어요");
+      document.querySelectorAll(`[data-wish="${kind}:${CSS.escape(id)}"]`).forEach(el => {
+        el.classList.toggle("on", on);
+        el.innerHTML = HEART(on);
+        el.setAttribute("aria-label", on ? "찜 빼기" : "찜하기");
+      });
+      if ($("wishList")) openWishlist();
+    }
+
+    // 찜 목록
+    function openWishlist() {
+      const items = Object.values(wish).sort((a, b) => (b.t || 0) - (a.t || 0));
+      const label = { store: "스토어", used: "마켓", pets: "유기펫" };
+      openPanel(`
+        <b class="sheet-title">♥ 찜한 목록 (${items.length})</b>
+        <div id="wishList">${items.length ? items.map(x => `
+          <div class="wl">
+            <button type="button" class="wl-main" data-wish-open="${x.kind}:${esc(x.id)}">
+              <span class="wl-img">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : esc(x.ico || (x.kind === "pets" ? "🐾" : "📦"))}</span>
+              <span class="wl-txt"><small>${label[x.kind] || ""}</small><b>${esc(x.title || "")}</b><em>${esc(x.price || "")}</em></span>
+            </button>
+            ${heart(x.kind, x.id)}
+          </div>`).join("") : '<p class="empty">아직 찜한 게 없어요. 마음에 드는 상품이나 아이에게 ♡를 눌러 보세요.</p>'}</div>
+        <div class="menu-list"><button type="button" class="cancel" data-sheet-close="1">닫기</button></div>`);
+    }
+
+    // 찜 버튼은 카드 안에 있어서, 카드보다 먼저 처리
+    document.addEventListener("click", e => {
+      const h = e.target.closest("[data-wish]");
+      if (!h) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const [kind, ...rest] = h.dataset.wish.split(":");
+      toggleWish(kind, rest.join(":"));
+    }, true);
+
+    // ===== 마켓·유기펫 필터 =====
+    let mf = { st: "", sort: "new" };          // 마켓: 판매/나눔, 정렬
+    let pf = { sp: "", q: "" };                // 유기펫: 종류, 찾기
+    const isFree = v => /나눔|무료/.test(v || "") || v === "0원";
+    const priceNum = v => Number(String(v || "").replace(/[^0-9]/g, "")) || 0;
+    const DOG_RE = /강아지|견|푸들|말티즈|시바|진돗|리트리버|포메|비숑|치와와|웰시|댕|멍/;
+    const CAT_RE = /고양이|냥|묘|코숏|페르시안|러시안|먼치킨|샴|랙돌|스코티시|아비시니안/;
+    const petKind = x => {
+      const t = vals(x).join(" ") + " " + (x.body || "");
+      return CAT_RE.test(t) ? "cat" : DOG_RE.test(t) ? "dog" : "etc";
+    };
+    function filterUsed(rows) {
+      let r = rows.filter(x => !mf.st || (mf.st === "free" ? isFree(vals(x)[2]) : !isFree(vals(x)[2])));
+      if (mf.sort === "low") r = [...r].sort((a, b) => priceNum(vals(a)[2]) - priceNum(vals(b)[2]));
+      if (mf.sort === "high") r = [...r].sort((a, b) => priceNum(vals(b)[2]) - priceNum(vals(a)[2]));
+      return r;
+    }
+    function filterPets(rows) {
+      const q = pf.q.trim().toLowerCase().replace(/\s+/g, "");
+      return rows.filter(x => (!pf.sp || petKind(x) === pf.sp) &&
+        (!q || (vals(x).join("") + (x.body || "")).toLowerCase().replace(/\s+/g, "").includes(q)));
+    }
+    const usedFilterBar = () => `
+      <div class="sh-filter">
+        <div class="seg3">${[["", "전체"], ["sell", "판매"], ["free", "나눔"]].map(([k, t]) => `<button type="button" class="${mf.st === k ? "on" : ""}" data-mf-st="${k}">${t}</button>`).join("")}</div>
+        <select id="mSort" aria-label="정렬">${[["new", "최신순"], ["low", "낮은 가격순"], ["high", "높은 가격순"]].map(([k, t]) => `<option value="${k}" ${mf.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+      </div>`;
+    const petsFilterBar = () => `
+      <form class="search" id="petSearch" role="search"><span>🔍</span>
+        <input id="pq" value="${esc(pf.q)}" placeholder="이름 · 품종 · 지역으로 찾기" autocomplete="off" enterkeyhint="search">
+      </form>
+      <div class="sh-filter">
+        <div class="seg3">${[["", "전체"], ["dog", "🐶 강아지"], ["cat", "🐱 고양이"], ["etc", "기타"]].map(([k, t]) => `<button type="button" class="${pf.sp === k ? "on" : ""}" data-pf-sp="${k}">${t}</button>`).join("")}</div>
+      </div>`;
+
     // 프로필: 사진이 있으면 사진, 없으면 이모지
     const av = (ava, pic) => pic ? `<img class="ava-img" src="${esc(pic)}" alt="" loading="lazy">` : esc(ava || "🐾");
 
@@ -5174,21 +5738,10 @@
           <b>우리 동네 반려생활</b>
           <p>용품부터 가족을 기다리는 아이들까지</p>
         </div>
-        <div class="row">
-          <h2>추천 용품</h2>
-          <div class="views">
-            <button type="button" class="${cols === "2" ? "on" : ""}" data-g="2" aria-label="두 칸으로 보기">▦</button>
-            <button type="button" class="${cols === "1" ? "on" : ""}" data-g="1" aria-label="한 칸으로 보기">☰</button>
-          </div>
-        </div>
-        <div class="grid ${cols === "1" ? "one" : ""}">
-          ${[
-            ["🦴", "오리트릿 200g", "14,900원"],
-            ["🦺", "산책 하네스", "26,000원"],
-            ["🐟", "원목 스크래처", "39,000원"],
-            ["💧", "자동 급수기", "32,500원"]
-          ].map((x, i) => pic(x[0], x[1], "예시 상품", x[2], i)).join("")}
-        </div>
+        <div class="row"><h2>멍냥스토어<span class="store-tag">새상품</span></h2><button type="button" class="link" data-shop-open="1">전체 보기 ›</button></div>
+        <p class="sub-line">업체가 직접 파는 새 반려용품이에요</p>
+        <div class="h-scroll">${homeProds().map(prodCard).join("")}</div>
+        <div class="chips home-cats">${CATS.map(c => `<button type="button" class="chip" data-shop-cat="${c}">${c}</button>`).join("")}</div>
         <div class="row"><h2>가족을 기다려요</h2><button type="button" class="link" data-t="🐾 유기펫">더 보기 ›</button></div>
         <div class="h-scroll">${list("pets", d.pets.slice(0, 8), petCard)}</div>
         <div class="row"><h2>우리 동네 새 물건</h2><button type="button" class="link" data-t="🛍️ 마켓">더 보기 ›</button></div>
@@ -5276,6 +5829,31 @@
 
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
+
+      // 스토어
+      if (ds.shopOpen) openShop({ v: "list" });
+      if (ds.shopCat !== undefined) { openShop({ v: "list" }); shop.cat = ds.shopCat; renderShop(true); }
+      if (ds.prod) openShop({ v: "prod", id: ds.prod });
+      if (ds.seller) openShop({ v: "seller", id: ds.seller });
+      if (ds.shopBack) shopBack();
+      if (ds.sfCat !== undefined && shop) { shop.cat = ds.sfCat; renderShop(false); }
+      if (ds.sfPet !== undefined && shop) { shop.pet = ds.sfPet; renderShop(false); }
+      if (ds.sfFree && shop) { shop.free = !shop.free; renderShop(false); }
+      if (ds.sqClear && shop) { shop.q = ""; renderShop(false); }
+      if (ds.buy) toast("지금은 업체 입점을 준비 중이라 구매할 수 없어요. 곧 열려요! 🛒");
+      // 마켓·유기펫 필터
+      if (ds.mfSt !== undefined) { mf.st = ds.mfSt; draw(); }
+      if (ds.pfSp !== undefined) { pf.sp = ds.pfSp; draw(); }
+      // 찜
+      if (ds.wishlist) openWishlist();
+      if (ds.wishOpen) {
+        const [k, ...r] = ds.wishOpen.split(":");
+        const id = r.join(":");
+        closeSheet();
+        if (k === "store") openShop({ v: "prod", id });
+        else if (findRow(k, id)) openPost(k, id);
+        else toast("글을 찾을 수 없어요. 지워졌거나 아직 불러오지 않았어요.");
+      }
       if (ds.act) {
         const [kind, id] = ds.act.split(":");
         openActions(kind, id);
@@ -5484,6 +6062,11 @@
           .catch(err => { console.warn("시험 대화방 실패:", err); toast("만들지 못했어요. 보안 규칙을 게시했는지 확인해 주세요."); })
           .finally(() => { btn.disabled = false; });
       }
+      if (btn.dataset.demoAllClear && app.chat && app.posts && confirm("예시 글과 시험용 대화방을 모두 지울까요?\n지운 뒤에는 이 버튼도 사라져요.")) {
+        Promise.all([app.posts.clearDemo(), app.chat.clearDemo()])
+          .then(() => { localStorage.setItem("demoCleaned", "1"); toast("예시 글과 시험용 대화방을 지웠어요."); renderMy(); })
+          .catch(err => { console.warn("예시 정리 실패:", err); toast("지우지 못했어요. (" + (err.code || "") + ")"); });
+      }
       if (btn.dataset.demoClear && app.chat && confirm("시험용 대화방을 모두 지울까요?")) {
         app.chat.clearDemo().then(() => toast("시험용 대화방을 지웠어요."))
           .catch(err => { console.warn("시험 대화방 지우기 실패:", err); toast("지우지 못했어요."); });
@@ -5574,6 +6157,14 @@
       auth: null,
       d: () => d,
       setData: (k, v) => { d[k] = v; draw(); },
+      // 찜: 서버 목록 (null이면 이 기기 목록으로)
+      setWish: items => {
+        if (items === null) {
+          try { wish = JSON.parse(localStorage.getItem("wish") || "{}"); } catch (e) { wish = {}; }
+        } else wish = items || {};
+        draw();
+        if (shop) renderShop(false);
+      },
       // 서버에 연결되면 예시 글을 지우고 서버 글만 보여 줌
       reset: () => { d = { pets: [], used: [], chat: [] }; },
       isWanted: k => wanted.has(k),
@@ -5625,6 +6216,22 @@
       }
     };
 
+    // 스토어·마켓 정렬, 스토어·유기펫 찾기
+    document.addEventListener("change", e => {
+      if (e.target.id === "sSort" && shop) { shop.sort = e.target.value; renderShop(false); }
+      if (e.target.id === "mSort") { mf.sort = e.target.value; draw(); }
+    });
+    const refocus = id => {
+      const i = $(id);
+      if (!i) return;
+      i.focus();
+      i.setSelectionRange(i.value.length, i.value.length);
+    };
+    document.addEventListener("input", e => {
+      if (e.target.id === "sq" && shop) { shop.q = e.target.value; renderShop(false); refocus("sq"); }
+      if (e.target.id === "pq") { pf.q = e.target.value; draw(); refocus("pq"); }
+    });
+
     // 가격: 치는 동안 쉼표 넣기 (65000 → 65,000)
     document.addEventListener("input", e => {
       if (e.target.id !== "wPrice") return;
@@ -5671,6 +6278,11 @@
       const f = new FormData(form);
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
+
+      if (form.id === "shopSearch" || form.id === "petSearch") {
+        document.activeElement && document.activeElement.blur();
+        return;
+      }
 
       if (form.id === "searchForm") {
         clearTimeout(searchTimer);
@@ -5890,7 +6502,7 @@
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
       const {
         getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, getDoc, getDocs, doc, writeBatch,
-        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment
+        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment, deleteField
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
       const fb = initializeApp(firebaseConfig);
@@ -5958,6 +6570,14 @@
           profileReady = true;
           tell();
         }));
+
+        // 찜 (회원은 서버, 손님은 이 기기)
+        app.setWish(null);
+        if (!user.isAnonymous) {
+          stops.push(onSnapshot(doc(db, "wish", user.uid), snap => {
+            app.setWish(snap.exists() ? (snap.get("items") || {}) : {});
+          }, err => console.warn("찜 불러오기 실패:", err)));
+        }
 
         // 내 1:1 대화방 목록 (회원만)
         app.setRooms([]);
@@ -6098,6 +6718,13 @@
             .map(x => ({ id: x.id, ...x.data(), banned: banned.has(x.id), admin: x.id === ADMIN_UID }))
             .sort((a, b) => (a.nick || "").localeCompare(b.nick || "", "ko"));
         }
+      };
+
+      // 찜 저장 / 빼기
+      app.wish = {
+        set: (k, snap) => snap
+          ? setDoc(doc(db, "wish", auth.currentUser.uid), { items: { [k]: snap } }, { merge: true })
+          : updateDoc(doc(db, "wish", auth.currentUser.uid), { [`items.${k}`]: deleteField() })
       };
 
       // 내가 쓴 글 (최신 30개)
@@ -6528,7 +7155,10 @@
         // 아이디·비밀번호를 지금 계정에 이어 붙이고, 아이디 자리를 차지
         linkId: async (id, pw) => {
           const u = auth.currentUser;
-          await linkWithCredential(u, EmailAuthProvider.credential(id + ID_DOMAIN, pw));
+          const email = id + ID_DOMAIN;
+          const had = (u.providerData || []).find(p => p.providerId === "password");
+          if (had && had.email !== email) throw Object.assign(new Error("다른 아이디가 이미 있어요"), { code: "auth/other-id", id: had.email.replace(ID_DOMAIN, "") });
+          if (!had) await linkWithCredential(u, EmailAuthProvider.credential(email, pw));
           await u.getIdToken(true);
           await setDoc(doc(db, "usernames", id), { uid: u.uid });
           tell();
