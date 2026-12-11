@@ -2013,7 +2013,8 @@
           <p>📍 ${esc(p.town)}</p>
           <p style="font-size:12.5px">${me.idName ? "아이디 " + esc(me.idName) : esc(me.email || "")}</p>
           ${me.banned ? '<p class="msg bad" style="text-align:center">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
-          <button type="button" data-edit-profile="1" style="margin-top:18px">프로필 수정</button>
+          ${me.phone ? "" : '<button type="button" data-verify-phone="1" style="margin-top:18px">📱 휴대폰 인증하기</button>'}
+          <button type="button" data-edit-profile="1" style="margin-top:${me.phone ? 18 : 0}px">프로필 수정</button>
           ${me.admin ? '<button type="button" data-admin="1">🛡️ 관리자 · 신고 목록</button>' : ""}
           ${Object.keys(blocked).length ? `<button type="button" class="out" data-blocklist="1">차단한 이웃 ${Object.keys(blocked).length}명</button>` : ""}
           <button type="button" class="out" data-logout="1">로그아웃</button>
@@ -2366,6 +2367,11 @@
                 : "탈퇴에 실패했어요. 잠시 후 다시 시도해 주세요.");
             });
         }
+      }
+      if (btn.dataset.verifyPhone) {
+        closeSheet();
+        agree = { age: true, terms: true, privacy: true };   // 이미 가입한 회원
+        startJoin(me.hasGoogle ? "google" : "id");
       }
       if (editProfile) {
         closeSheet();
