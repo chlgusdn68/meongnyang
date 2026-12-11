@@ -996,6 +996,184 @@
 
     .sheet-panel { max-height: 86vh; overflow-y: auto; }
 
+    /* ===== 나의 멍냥 (마이페이지) ===== */
+    #my {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    #my.show { display: block; }
+
+    .my-in {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: calc(8px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+      animation: slide 0.25s ease;
+    }
+
+    .my-top {
+      display: flex;
+      align-items: center;
+      height: 50px;
+      margin: 0 -6px 4px;
+    }
+
+    .my-top b { font-size: 18px; }
+
+    .my-card {
+      margin-bottom: 12px;
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .my-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .my-head .ava {
+      width: 64px;
+      height: 64px;
+      font-size: 34px;
+    }
+
+    .my-head b {
+      display: block;
+      font-size: 20px;
+    }
+
+    .my-head p {
+      margin: 2px 0 0;
+      font-size: 13.5px;
+    }
+
+    .my-edit {
+      margin: 16px 0 0;
+      padding: 11px;
+      background: #f3efe9;
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+
+    .my-card h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    .my-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+    }
+
+    .my-row:last-child { border-bottom: 0; }
+    .my-row span { color: var(--sub); }
+
+    .my-row em {
+      margin-left: auto;
+      font-style: normal;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .my-row em.ok { color: #2f8f5b; }
+
+    button.my-row, a.my-row {
+      width: 100%;
+      margin: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-weight: 600;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    button.my-row::after, a.my-row::after {
+      content: "›";
+      margin-left: auto;
+      color: #b5b5bb;
+      font-size: 20px;
+    }
+
+    button.my-row.warn { color: #d1453b; }
+
+    .my-seg {
+      display: flex;
+      gap: 6px;
+      margin: 4px 0 10px;
+    }
+
+    .my-seg button {
+      margin: 0;
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: #f3efe9;
+      color: var(--sub);
+      font-size: 13.5px;
+    }
+
+    .my-seg button.on {
+      background: var(--main);
+      color: #ffffff;
+    }
+
+    .my-post {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .my-post:last-child { border-bottom: 0; }
+    .my-post div { flex: 1; min-width: 0; }
+
+    .my-post b {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 14.5px;
+    }
+
+    .my-post small { color: var(--sub); font-size: 12px; }
+
+    .my-post button {
+      width: auto;
+      margin: 0;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #fde8e6;
+      color: #c4382e;
+      font-size: 12.5px;
+    }
+
+    .my-ver {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .pw-form input {
+      width: 100%;
+      margin: 0 0 8px;
+    }
+
     /* 관리자 표시 */
     .badge {
       margin-left: 5px;
@@ -1239,6 +1417,192 @@
       color: var(--main);
       font-weight: 800;
     }
+
+    /* ===== 동네 채팅 (메신저 모양) ===== */
+    body.chatting main { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
+
+    .room-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 6px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .room-head .room-ico {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--soft);
+      font-size: 22px;
+    }
+
+    .room-head b { display: block; font-size: 15.5px; }
+    .room-head small { color: var(--sub); font-size: 12.5px; }
+
+    .day {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0 8px;
+    }
+
+    .day span {
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.06);
+      color: #6c6c73;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .msg-row.start { margin-top: 12px; }
+    .msg-row.me { justify-content: flex-end; }
+
+    .msg-row .ava {
+      width: 36px;
+      height: 36px;
+      font-size: 19px;
+      border-width: 0;
+      align-self: flex-start;
+    }
+
+    .msg-row .ava-sp { width: 36px; flex-shrink: 0; }
+
+    .msg-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 74%;
+      min-width: 0;
+    }
+
+    .msg-row.me .msg-col { align-items: flex-end; }
+
+    .who {
+      margin: 0 0 4px 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #55555c;
+    }
+
+    .msg-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .msg-row.me .msg-line { flex-direction: row-reverse; }
+
+    .bubble {
+      width: auto;
+      max-width: 100%;
+      margin: 0;
+      padding: 9px 13px;
+      border-radius: 18px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .bubble:active { transform: scale(0.98); }
+    .msg-row.start:not(.me) .bubble { border-top-left-radius: 5px; }
+
+    .msg-row.me .bubble {
+      background: var(--main);
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .msg-row.me.start .bubble { border-top-right-radius: 5px; }
+
+    .bubble small {
+      margin-left: 4px;
+      opacity: 0.65;
+      font-size: 11px;
+    }
+
+    .msg-time {
+      flex-shrink: 0;
+      color: #9a9aa1;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .chat-empty {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .chat-empty b { display: block; font-size: 34px; margin-bottom: 6px; }
+
+    /* 아래 입력창 */
+    .composer {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      z-index: 99;
+      max-width: 440px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 5px 5px 16px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 10px 0;
+      background: none;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .composer .send {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .composer .send:disabled { opacity: 0.4; }
+
+    .chat-edit input { margin: 0 0 8px; }
   </style>
 </head>
 <body>
@@ -1251,6 +1615,7 @@
 
   <main id="m"></main>
   <nav id="n"></nav>
+  <div id="my"></div>
   <div id="gate"></div>
   <div id="sheet"></div>
   <div id="toast" role="status"></div>
@@ -2027,6 +2392,126 @@
       $("sheet").className = "show";
     }
 
+    // ===== 나의 멍냥 (마이페이지) =====
+    let myOpen = false;
+    let myTab = "used";
+    let myPosts = {};   // 종류별 내가 쓴 글 (열 때 불러옴)
+    const KIND_NAME = { used: "중고", pets: "유기펫", chat: "채팅" };
+
+    // +821012345678 → 010-****-5678
+    const maskPhone = p => {
+      const d = String(p || "").replace(/^\+82/, "0").replace(/\D/g, "");
+      return d.length >= 10 ? `${d.slice(0, 3)}-****-${d.slice(-4)}` : "";
+    };
+
+    function openMy() {
+      myOpen = true;
+      myPosts = {};
+      renderMy();
+      loadMyPosts(myTab);
+    }
+
+    function closeMy() {
+      myOpen = false;
+      $("my").className = "";
+      $("my").innerHTML = "";
+    }
+
+    function loadMyPosts(kind) {
+      if (!app.mine || myPosts[kind]) return;
+      app.mine(kind)
+        .then(rows => { myPosts[kind] = rows; if (myOpen) renderMy(); })
+        .catch(err => { console.warn("내 글 불러오기 실패:", err); myPosts[kind] = []; if (myOpen) renderMy(); });
+    }
+
+    function renderMy() {
+      if (!myOpen) return;
+      if (!member()) return closeMy();
+      const p = me.profile;
+      const posts = myPosts[myTab];
+      const login = [
+        me.hasGoogle ? `Google (${esc(me.email)})` : "",
+        me.idName ? `아이디 ${esc(me.idName)}` : ""
+      ].filter(Boolean).join("<br>");
+      const blockedN = Object.keys(blocked).length;
+      const top = $("my").scrollTop;
+
+      $("my").innerHTML = `
+        <div class="my-in">
+          <div class="my-top">
+            <button type="button" class="back" data-my-close="1" aria-label="뒤로">${BACK_ICON}</button>
+            <b>나의 멍냥</b>
+          </div>
+
+          <div class="my-card">
+            <div class="my-head">
+              <span class="ava">${esc(p.ava)}</span>
+              <div>
+                <b>${esc(p.nick)}${me.admin ? '<span class="badge">관리자</span>' : ""}</b>
+                <p>📍 ${esc(p.town)}</p>
+              </div>
+            </div>
+            ${me.banned ? '<p class="msg bad" style="margin:12px 0 0">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
+            <button type="button" class="my-edit" data-edit-profile="1">프로필 수정 (닉네임 · 동네 · 캐릭터)</button>
+          </div>
+
+          <div class="my-card">
+            <h3>내 정보</h3>
+            <div class="my-row"><span>로그인</span><em>${login || "-"}</em></div>
+            ${me.phone
+              ? `<div class="my-row"><span>휴대폰</span><em class="ok">${esc(maskPhone(me.phoneNumber))} 인증됨</em></div>`
+              : '<button type="button" class="my-row" data-verify-phone="1">📱 휴대폰 인증하기</button>'}
+            ${me.created ? `<div class="my-row"><span>가입일</span><em>${esc(me.created)}</em></div>` : ""}
+            ${me.hasPw ? '<button type="button" class="my-row" data-pw-change="1">🔒 비밀번호 바꾸기</button>' : ""}
+          </div>
+
+          <div class="my-card">
+            <h3>내가 쓴 글</h3>
+            <div class="my-seg">
+              ${["used", "pets", "chat"].map(k => `<button type="button" class="${k === myTab ? "on" : ""}" data-my-tab="${k}">${KIND_NAME[k]}</button>`).join("")}
+            </div>
+            ${!posts ? '<p class="empty" style="padding:14px 0">불러오는 중…</p>'
+              : !posts.length ? '<p class="empty" style="padding:14px 0">아직 쓴 글이 없어요.</p>'
+              : posts.map(x => `
+                <div class="my-post">
+                  <div><b>${esc(x.title)}</b><small>${esc(x.when)}</small></div>
+                  <button type="button" data-del="${myTab}:${esc(x.id)}" data-my-del="1">삭제</button>
+                </div>`).join("")}
+          </div>
+
+          <div class="my-card">
+            <h3>설정</h3>
+            ${me.admin ? '<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>' : ""}
+            <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
+            <a class="my-row" href="terms.html" target="_blank" rel="noopener">📄 이용약관</a>
+            <a class="my-row" href="privacy.html" target="_blank" rel="noopener">🔐 개인정보처리방침</a>
+          </div>
+
+          <div class="my-card">
+            <button type="button" class="my-row" data-logout="1">로그아웃</button>
+            <button type="button" class="my-row warn" data-withdraw="1">회원 탈퇴</button>
+          </div>
+
+          <p class="my-ver">멍냥마을 시험판</p>
+        </div>`;
+      $("my").className = "show";
+      $("my").scrollTop = top;
+    }
+
+    // 비밀번호 바꾸기 (지금 비밀번호 확인 후)
+    function openPwChange() {
+      openPanel(`
+        <b class="sheet-title">비밀번호 바꾸기</b>
+        <p class="sheet-sub">안전을 위해 지금 비밀번호를 한 번 더 확인해요.</p>
+        <form id="pwChange" class="pw-form">
+          <input name="old" type="password" placeholder="지금 비밀번호" autocomplete="current-password">
+          <input name="pw" type="password" placeholder="새 비밀번호 (영문·숫자 포함 8자 이상)" autocomplete="new-password">
+          <input name="pw2" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
+          <div class="msg bad" id="pwChangeMsg"></div>
+          <button type="submit">바꾸기</button>
+        </form>`);
+    }
+
     // 아래에서 올라오는 메뉴 (내용만 바꿔 끼움)
     function openPanel(html) {
       $("sheet").innerHTML = `
@@ -2039,12 +2524,13 @@
     const REASONS = ["스팸·광고", "사기가 의심돼요", "욕설·비방", "동물을 사고팔아요", "동물 학대", "기타 부적절한 글"];
 
     // ⋯ 메뉴
-    function openActions(kind, id) {
+    function openActions(kind, id, copy = false) {
       const x = findRow(kind, id);
       if (!x) return;
       const nick = esc(x.nick || "이웃");
       openPanel(`
         <div class="menu-list">
+          ${copy ? `<button type="button" data-copy="${esc(id)}">📋 복사</button>` : ""}
           <button type="button" data-report-start="${kind}:${esc(id)}">🚨 신고하기</button>
           ${x.u ? `<button type="button" data-block="${esc(x.u)}" data-block-nick="${nick}">🙈 ${nick} 님 차단하기</button>` : ""}
           ${me.admin ? `<button type="button" class="warn" data-del="${kind}:${esc(id)}">🗑️ 글 삭제 (관리자)</button>` : ""}
@@ -2183,6 +2669,79 @@
       return rows.map(html).join("");
     };
 
+    // ===== 동네 채팅 (메신저 모양) =====
+    const SEND_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+    const hm = t => new Date(t).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+    const dayLabel = t => new Date(t).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" });
+    let stickBottom = false;   // 보낸 직후 맨 아래로
+
+    function chatView() {
+      need("chat");
+      const rows = d.chat
+        .map(x => typeof x === "string" ? { v: [x], t: 0, u: "local", mine: true } : x)
+        .filter(x => !x.u || !blocked[x.u]);
+      const loaded = !app.loaded || app.loaded("chat");
+      const near = (a, b) => a && b && a.u === b.u && Math.abs(b.t - a.t) < 60000 && sameDay(a.t, b.t);
+
+      const msgs = rows.map((x, i) => {
+        const prev = rows[i - 1];
+        const next = rows[i + 1];
+        const start = !near(prev, x);
+        const end = !near(x, next);
+        const text = esc(vals(x)[0] || "");
+        const time = end && x.t ? `<span class="msg-time">${hm(x.t)}</span>` : "";
+        const day = x.t && (!prev || !prev.t || !sameDay(prev.t, x.t)) ? `<div class="day"><span>${dayLabel(x.t)}</span></div>` : "";
+        const bubble = `<button type="button" class="bubble" ${x.id ? `data-chat="${esc(x.id)}"` : ""}>${text}${x.edited ? "<small>수정됨</small>" : ""}</button>`;
+        if (x.mine) {
+          return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
+        }
+        const ava = start ? `<span class="ava">${esc(x.ava || "🐾")}</span>` : '<span class="ava-sp"></span>';
+        const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
+        return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
+      }).join("");
+
+      return `
+        <div class="room-head">
+          <span class="room-ico">🏘️</span>
+          <div><b>우리 동네 수다방</b><small>이웃 누구나 함께 이야기해요 · 말풍선을 누르면 메뉴가 나와요</small></div>
+        </div>
+        ${moreBtn("chat", "이전 대화 더 보기")}
+        ${msgs || (loaded ? '<div class="chat-empty"><b>👋</b>아직 대화가 없어요.<br>이웃에게 먼저 인사해 보세요!</div>' : "")}
+        <form class="composer">
+          <input name="a" placeholder="${member() ? "메시지 보내기" : "로그인하고 이웃과 이야기해요"}" maxlength="80" autocomplete="off" enterkeyhint="send" required>
+          <button type="submit" class="send" aria-label="보내기">${SEND_ICON}</button>
+        </form>`;
+    }
+
+    // 말풍선을 눌렀을 때
+    function openChatMenu(id) {
+      const x = findRow("chat", id);
+      if (!x) return;
+      if (!x.mine) return openActions("chat", id, true);
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-copy="${esc(id)}">📋 복사</button>
+          <button type="button" data-chat-edit="${esc(id)}">✏️ 수정</button>
+          <button type="button" class="warn" data-del="chat:${esc(id)}">🗑️ 삭제</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    function openChatEdit(id) {
+      const x = findRow("chat", id);
+      if (!x) return;
+      openPanel(`
+        <b class="sheet-title">메시지 수정</b>
+        <form id="chatEdit" class="chat-edit" data-chat-id="${esc(id)}">
+          <input name="a" value="${esc(vals(x)[0] || "")}" maxlength="80" required>
+          <button type="submit">저장</button>
+        </form>`);
+      const i = $("sheet").querySelector("input");
+      i.focus();
+      i.setSelectionRange(i.value.length, i.value.length);
+    }
+
     // 하단 5개 탭 화면 정의
     const tabs = {
       "🏠 홈": () => view === "펫스타" ? star() : `
@@ -2216,10 +2775,7 @@
         form("이름 · 품종 · 나이", "보호소 · 지역 · 특징", "", "보호 동물 무료 등록") +
         list("pets", d.pets, x => item("pets", x)) + moreBtn("pets"),
 
-      "💬 채팅": () =>
-        moreBtn("chat", "이전 메시지 더 보기") +
-        list("chat", d.chat, x => item("chat", x)) +
-        `<form><input name="a" placeholder="메시지 입력" required><button type="submit">전송</button></form>`,
+      "💬 채팅": () => chatView(),
 
       "☰ 카테고리": () =>
         Object.keys(info).map(k => `<button type="button" data-k="${k}">${k}</button>`).join("") +
@@ -2247,11 +2803,23 @@
 
       $("mebox").innerHTML = !me.ready || me.loading ? ""
         : member()
-          ? `<button type="button" class="me-chip" data-sheet="1"><span class="ava">${esc(me.profile.ava)}</span>${esc(me.profile.nick)}</button>`
+          ? `<button type="button" class="me-chip" data-my="1"><span class="ava">${esc(me.profile.ava)}</span>${esc(me.profile.nick)}</button>`
           : `<button type="button" class="me-chip login" data-gate="1">로그인</button>`;
+
+      const H = () => document.documentElement.scrollHeight;
+      const fromBottom = H() - scrollY - innerHeight;
+      const wasTab = drawnTab;
+      document.body.classList.toggle("chatting", cur === "💬 채팅");
 
       $("m").innerHTML = tabs[cur]();
       drawnTab = cur;
+
+      // 채팅: 처음 열 때·맨 아래 보고 있을 때·보낸 직후엔 맨 아래로, 아니면 보던 자리 그대로
+      if (cur === "💬 채팅") {
+        if (wasTab !== cur || fromBottom < 140 || stickBottom) scrollTo(0, H());
+        else scrollTo(0, H() - innerHeight - fromBottom);
+        stickBottom = false;
+      }
       $("m").querySelectorAll("form input").forEach(i => {
         const key = inputKey(i);
         if (key in keep) i.value = keep[key];
@@ -2326,6 +2894,7 @@
         delete blocked[ds.unblock];
         saveBlocked();
         draw();
+        renderMy();
         openBlocklist();
         toast("차단을 풀었어요.");
       }
@@ -2357,6 +2926,7 @@
       if (ds.withdraw && app.auth) {
         if (confirm("정말 탈퇴할까요?\n\n프로필, 아이디, 닉네임과 내가 쓴 글이 모두 지워지고 되살릴 수 없어요.")) {
           closeSheet();
+          closeMy();
           toast("탈퇴하는 중이에요…");
           app.auth.withdraw()
             .then(() => { store.set("member", null); toast("탈퇴했어요. 그동안 고마웠어요. 🐾"); })
@@ -2368,6 +2938,21 @@
             });
         }
       }
+      if (btn.dataset.chat) openChatMenu(btn.dataset.chat);
+      if (btn.dataset.chatEdit) openChatEdit(btn.dataset.chatEdit);
+      if (btn.dataset.copy) {
+        const x = findRow("chat", btn.dataset.copy);
+        closeSheet();
+        if (x && navigator.clipboard) navigator.clipboard.writeText(vals(x)[0] || "").then(() => toast("복사했어요."), () => {});
+      }
+      if (btn.dataset.my) openMy();
+      if (btn.dataset.myClose) closeMy();
+      if (btn.dataset.myTab) {
+        myTab = btn.dataset.myTab;
+        renderMy();
+        loadMyPosts(myTab);
+      }
+      if (btn.dataset.pwChange) openPwChange();
       if (btn.dataset.verifyPhone) {
         closeSheet();
         agree = { age: true, terms: true, privacy: true };   // 이미 가입한 회원
@@ -2379,6 +2964,7 @@
       }
       if (logout && app.auth) {
         closeSheet();
+        closeMy();
         app.auth.logout()
           .then(() => toast("로그아웃했어요."))
           .catch(err => console.warn("로그아웃 실패:", err));
@@ -2397,6 +2983,10 @@
         const after = btn.dataset.afterReport;
         if (!after) closeSheet();
         app.remote.remove(kind, id).then(() => {
+          if (btn.dataset.myDel && myPosts[kind]) {
+            myPosts[kind] = myPosts[kind].filter(x => x.id !== id);
+            renderMy();
+          }
           if (after && app.admin) return app.admin.resolve(after).then(openAdmin);
         }).catch(err => {
           console.warn("삭제 실패:", err);
@@ -2464,6 +3054,7 @@
         }
         renderGate();
         draw();
+        renderMy();
       }
     };
 
@@ -2474,6 +3065,43 @@
       const f = new FormData(form);
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
+
+      if (form.id === "chatEdit") {
+        const text = String(f.get("a") || "").trim().slice(0, 80);
+        if (!text || !app.remote) return;
+        form.querySelector("button").disabled = true;
+        try {
+          await app.remote.update("chat", form.dataset.chatId, [text]);
+          closeSheet();
+        } catch (err) {
+          console.warn("수정 실패:", err);
+          alert("수정에 실패했어요. 잠시 후 다시 시도해 주세요.");
+          form.querySelector("button").disabled = false;
+        }
+        return;
+      }
+
+      if (form.id === "pwChange") {
+        const old = String(f.get("old") || "");
+        const pw = String(f.get("pw") || "");
+        const pw2 = String(f.get("pw2") || "");
+        const say2 = t => { $("pwChangeMsg").textContent = t; };
+        if (!old) return say2("지금 비밀번호를 입력해 주세요.");
+        if (pw.length < 8 || !/[a-zA-Z]/.test(pw) || !/\d/.test(pw)) return say2("새 비밀번호는 영문과 숫자를 넣어 8자 이상으로 해 주세요.");
+        if (pw !== pw2) return say2("새 비밀번호가 서로 달라요.");
+        const btn = form.querySelector("button");
+        btn.disabled = true;
+        try {
+          await app.auth.changePassword(old, pw);
+          closeSheet();
+          toast("비밀번호를 바꿨어요. 🔒");
+        } catch (err) {
+          console.warn("비밀번호 변경 실패:", err);
+          say2(["auth/invalid-credential", "auth/wrong-password"].includes(err.code) ? "지금 비밀번호가 맞지 않아요." : authMsg(err));
+          btn.disabled = false;
+        }
+        return;
+      }
 
       // 글쓰기는 회원만
       if (!form.dataset.id && app.remote && !member()) {
@@ -2509,6 +3137,7 @@
       if (!a) return;
 
       const kind = cur === "🛍️ 마켓" ? "used" : cur === "🐾 유기펫" ? "pets" : "chat";
+      if (kind === "chat") stickBottom = true;
       const btn = form.querySelector("button");
       if (btn) btn.disabled = true;
 
@@ -2566,6 +3195,7 @@
         GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential,
         EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword,
         RecaptchaVerifier, linkWithPhoneNumber, signInWithPhoneNumber, getAdditionalUserInfo, updatePassword,
+        reauthenticateWithCredential,
         setPersistence, browserLocalPersistence, browserSessionPersistence
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
       const {
@@ -2610,7 +3240,11 @@
           hasGoogle: ps.includes("google.com"),
           idName: pwEmail.endsWith(ID_DOMAIN) ? pwEmail.slice(0, -ID_DOMAIN.length) : "",
           email: ps.includes("google.com") ? (u?.email || "") : "",
-          admin: u?.uid === ADMIN_UID
+          admin: u?.uid === ADMIN_UID,
+          phoneNumber: u?.phoneNumber || "",
+          created: u?.metadata?.creationTime
+            ? new Date(u.metadata.creationTime).toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })
+            : ""
         };
       }
       const tell = () => app.setMe({ ...info(), loading: !profileReady, profile, banned });
@@ -2675,6 +3309,8 @@
         mine: x.get("uid") === curUser.uid,   // 내가 쓴 글인지
         admin: x.get("uid") === ADMIN_UID,    // 관리자가 쓴 글인지
         u: x.get("uid") || "",                // 글쓴이 (차단·신고용)
+        t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
+        edited: !!x.get("updatedAt"),
         nick: x.get("nick") || "",
         ava: x.get("ava") || "",
         v: shape[kind].keys.map(k => x.get(k) || "")
@@ -2737,6 +3373,19 @@
         },
         ban: (uid, nick, reason) => setDoc(doc(db, "bans", uid), { nick: nick.slice(0, 12), reason, createdAt: serverTimestamp() }),
         unban: uid => deleteDoc(doc(db, "bans", uid))
+      };
+
+      // 내가 쓴 글 (최신 30개)
+      app.mine = async kind => {
+        const snap = await getDocs(query(collection(db, kind), where("uid", "==", auth.currentUser.uid), limit(30)));
+        return snap.docs
+          .map(x => ({
+            id: x.id,
+            t: x.get("createdAt")?.toMillis?.() || 0,
+            title: shape[kind].keys.map(k => x.get(k)).filter(Boolean).join(" · "),
+            when: when(x.get("createdAt"))
+          }))
+          .sort((a, b) => b.t - a.t);
       };
 
       app.start = start;
@@ -2856,6 +3505,12 @@
           return info();
         },
         setPassword: pw => updatePassword(auth.currentUser, pw),
+        changePassword: async (oldPw, pw) => {
+          const u = auth.currentUser;
+          const email = (u.providerData.find(x => x.providerId === "password") || {}).email;
+          await reauthenticateWithCredential(u, EmailAuthProvider.credential(email, oldPw));
+          await updatePassword(u, pw);
+        },
 
         // 회원 탈퇴: 내 글 → 아이디·닉네임 자리 → 프로필 → 로그인 계정 순서로 지움
         withdraw: async () => {
