@@ -1895,6 +1895,21 @@
     .cr-hint { margin: 12px 0 0; color: #8a8a8a; font-size: 12.5px; text-align: center; }
 
     .w-ph img[data-w-crop] { cursor: pointer; }
+    .cr-step { margin-left: 6px; font-style: normal; color: #ffb38f; font-size: 14px; }
+    .cr-hint b { color: #ffffff; font-weight: 600; }
+    .cr-hint { line-height: 1.6; }
+    .w-need {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border-radius: inherit;
+      background: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+    }
     .w-ph .w-edit {
       position: absolute;
       left: 6px;
@@ -4831,7 +4846,7 @@
           <input type="file" id="photoInput" accept="image/*" multiple hidden>
         </label>
         ${w.photos.map((p, i) => `<div class="w-ph"><img src="${esc(p.t || p.u)}" alt="">${i === 0 ? "<i>대표 사진</i>" : ""}<button type="button" data-w-rm="p${i}" aria-label="사진 빼기">✕</button></div>`).join("")}
-        ${w.files.map((f, i) => `<div class="w-ph"><img src="${f.prev || f.url}" alt="" data-w-crop="${i}"><span class="w-edit"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>${!w.photos.length && i === 0 ? "<i>대표 사진</i>" : ""}<button type="button" data-w-rm="f${i}" aria-label="사진 빼기">✕</button></div>`).join("")}`;
+        ${w.files.map((f, i) => `<div class="w-ph"><img src="${f.prev || f.url}" alt="" data-w-crop="${i}">${f.crop ? "" : `<b class="w-need">크기 맞추기</b>`}<span class="w-edit"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>${!w.photos.length && i === 0 ? "<i>대표 사진</i>" : ""}<button type="button" data-w-rm="f${i}" aria-label="사진 빼기">✕</button></div>`).join("")}`;
     }
 
     // ===== 사진 자르기 (정사각형, 인스타처럼 밀고 확대) =====
@@ -4849,16 +4864,16 @@
       el.id = "crop";
       el.innerHTML = `
         <div class="cr-top">
-          <button type="button" data-crop-skip="1">원본 그대로</button>
-          <b>사진 자르기${total > 1 ? ` (${step}/${total})` : ""}</b>
-          <button type="button" class="cr-done" data-crop-done="1">완료</button>
+          <button type="button" data-crop-skip="1">${f.crop ? "취소" : "빼기"}</button>
+          <b>사진 크기 맞추기${total > 1 ? ` <em class="cr-step">${step}/${total}</em>` : ""}</b>
+          <button type="button" class="cr-done" data-crop-done="1">${queue.length > 1 ? "다음" : "완료"}</button>
         </div>
         <div class="cr-mid">
           <div class="cr-stage" id="crStage"><img id="crImg" src="${f.url}" alt=""><div class="cr-grid"></div></div>
         </div>
         <div class="cr-bot">
           <div class="cr-zoom"><span>－</span><input type="range" id="crZoom" min="1" max="4" step="0.01" value="1" aria-label="확대"><span>＋</span></div>
-          <p class="cr-hint">밀어서 위치를 옮기고, 두 손가락으로 확대할 수 있어요</p>
+          <p class="cr-hint"><b>네모 안이 목록에 보일 모양이에요.</b><br>밀어서 위치를 맞추고, 두 손가락으로 확대하세요.</p>
         </div>`;
       document.body.appendChild(el);
       cr = { queue, total, i, z: 1, x: 0, y: 0, W: 0, H: 0, S: 0, base: 1, pts: new Map() };
@@ -4969,21 +4984,24 @@
         const sc = cr.base * cr.z;
         const side = cr.S / sc;
         f.crop = { x: -cr.x / sc / cr.W, y: -cr.y / sc / cr.H, w: side / cr.W, h: side / cr.H };
+        f.drop = false;
         const c = document.createElement("canvas");
         c.width = c.height = 240;
         c.getContext("2d").drawImage($("crImg"), -cr.x / sc, -cr.y / sc, side, side, 0, 0, 240, 240);
         f.prev = c.toDataURL("image/jpeg", 0.8);
-      } else if (f) {
-        f.crop = null;
-        f.prev = null;
+      } else if (f && !f.crop) {
+        f.drop = true;   // 크기를 안 맞춘 새 사진은 빼기
       }
       const rest = cr.queue.slice(1);
       const total = cr.total;
       closeCropView();
       cr = rest.length ? { total } : null;
+      if (rest.length) { renderWPhotos(); openCrop(rest); return; }
+      cr = null;
+      // 다 끝나면 뺀 사진 정리
+      w.files.filter(x => x.drop).forEach(x => URL.revokeObjectURL(x.url));
+      w.files = w.files.filter(x => !x.drop);
       renderWPhotos();
-      if (rest.length) openCrop(rest);
-      else cr = null;
     }
 
     // 사진 미리보기를 누르면 다시 자르기
@@ -5522,6 +5540,15 @@
         if (used && !w.free && !num) return msg("가격을 입력하거나 나눔을 골라 주세요.");
         if (used && !town) return msg("거래 희망 동네를 입력해 주세요.");
         if (!used && !desc) return msg("보호소 · 지역 · 특징을 입력해 주세요.");
+        w.files = w.files.filter(x => !x.drop);
+        renderWPhotos();
+        const notYet = w.files.map((x, i) => x.crop ? -1 : i).filter(i => i >= 0);
+        if (notYet.length) {
+          msg("사진 크기를 먼저 맞춰 주세요.");
+          cr = null;
+          openCrop(notYet);
+          return;
+        }
         w.busy = true;
         const done = $("write").querySelector(".w-done");
         done.disabled = true;
