@@ -100,7 +100,7 @@ service cloud.firestore {
         && id == request.resource.data.postId + "_" + request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
-        && request.resource.data.kind in ["used", "pets", "chat"]
+        && request.resource.data.kind in ["used", "pets", "chat", "dm"]
         && okText("reason", 30)
         && request.resource.data.postId is string && request.resource.data.postId.size() <= 40
         && request.resource.data.target is string && request.resource.data.target.size() <= 128
@@ -118,6 +118,47 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasOnly(["nick", "reason", "createdAt"]);
       allow delete: if admin();
+    }
+
+    // 1:1 대화방: 두 사람만 보기
+    // 만들기: 글에서 채팅하기 (문서 번호 = 종류_글번호_나), 관리자는 시험용 대화방
+    // 고치기: 마지막 메시지·시간·안 읽은 수·내 닉네임만, 마지막 메시지는 내가 보낸 것만
+    match /rooms/{roomId} {
+      allow read: if request.auth != null
+        && (resource == null || request.auth.uid in resource.data.members);
+      allow create: if request.auth != null
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.keys().hasOnly(["members", "info", "post", "unread", "updatedAt", "last", "demo"])
+        && ((member() && !banned()
+              && !("demo" in request.resource.data)
+              && roomId == request.resource.data.post.kind + "_" + request.resource.data.post.id + "_" + request.auth.uid)
+            || (admin() && request.resource.data.demo == true));
+      allow update: if request.auth != null
+        && ((request.auth.uid in resource.data.members && !banned()
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["last", "updatedAt", "unread", "info"])
+              && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["last"])
+                  || request.resource.data.last.uid == request.auth.uid))
+            || (admin() && resource.data.demo == true));
+      allow delete: if admin();
+
+      // 메시지: 대화방 두 사람만 보고 쓰기, 내 메시지만 지우기
+      match /msgs/{msgId} {
+        allow read: if request.auth != null
+          && request.auth.uid in get(path("rooms", roomId)).data.members;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(["uid", "text", "createdAt"])
+          && okText("text", 500)
+          && request.resource.data.createdAt == request.time
+          && ((request.resource.data.uid == request.auth.uid && !banned()
+                && request.auth.uid in getAfter(path("rooms", roomId)).data.members)
+              || (admin() && getAfter(path("rooms", roomId)).data.demo == true
+                && request.resource.data.uid in getAfter(path("rooms", roomId)).data.members));
+        allow delete: if request.auth != null
+          && (resource.data.uid == request.auth.uid || admin());
+      }
     }
 
     // 중고 마켓: 누구나 보기, 회원만 올리기, 내 글만 고치기·지우기

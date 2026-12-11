@@ -1387,7 +1387,7 @@
       max-width: 440px;
       margin: auto;
       display: flex;
-      padding: 6px;
+      padding: 5px;
       border-radius: 30px;
       background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(20px);
@@ -1400,15 +1400,15 @@
       background: none;
       color: var(--sub);
       margin: 0;
-      font-size: 12px;
-      padding: 9px 0;
+      font-size: 11.5px;
+      padding: 7px 0;
       border-radius: 24px;
       line-height: 1.4;
     }
 
     nav button span {
       display: block;
-      font-size: 27px;
+      font-size: 22px;
       pointer-events: none;
     }
 
@@ -1559,6 +1559,212 @@
 
     .chat-empty b { display: block; font-size: 34px; margin-bottom: 6px; }
 
+    /* ===== 채팅 목록 ===== */
+    .chat-list {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .room-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 0;
+      padding: 13px 16px;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-weight: 400;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .room-item:last-child { border-bottom: 0; }
+    .room-item:active { transform: none; background: #faf7f3; }
+
+    .room-item .ava {
+      width: 50px;
+      height: 50px;
+      font-size: 26px;
+      border-width: 0;
+    }
+
+    .room-item .room-ico { width: 50px; height: 50px; border-radius: 50%; font-size: 26px; }
+
+    .room-txt { flex: 1; min-width: 0; }
+
+    .room-top {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .room-top b {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 15.5px;
+    }
+
+    .room-top small {
+      flex-shrink: 0;
+      color: var(--sub);
+      font-size: 12px;
+    }
+
+    .room-last {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: #5f5f66;
+      font-size: 14px;
+    }
+
+    .room-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .room-thumb {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #f3efe9;
+      font-size: 20px;
+    }
+
+    .unread {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      display: grid;
+      place-items: center;
+      border-radius: 99px;
+      background: #ff6b35;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .pin { color: var(--main); font-size: 11px; font-weight: 800; }
+
+    .list-title {
+      margin: 18px 4px 8px;
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    .chat-guest {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .chat-guest button {
+      width: auto;
+      margin-top: 12px;
+      padding: 11px 22px;
+      border-radius: 99px;
+    }
+
+    /* 하단 탭 바: 안 읽은 메시지 수 */
+    nav button { position: relative; }
+
+    .nbadge {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      margin-left: 8px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      display: grid;
+      place-items: center;
+      border-radius: 99px;
+      background: #ff6b35;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    /* 글의 채팅하기 버튼 */
+    .chat-btn {
+      width: auto;
+      margin: 12px 0 0;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--main);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ===== 대화방 (전체 화면, 하단 탭 바 숨김) ===== */
+    #room {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      background: #f3eee8;
+    }
+
+    #room.show { display: flex; }
+    body.in-room nav { display: none; }
+
+    .room-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(6px + env(safe-area-inset-top)) 10px 8px 4px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .room-bar .ava { width: 36px; height: 36px; font-size: 19px; border-width: 0; }
+    .room-bar .room-ico { width: 36px; height: 36px; border-radius: 50%; font-size: 19px; }
+    .room-bar b { display: block; font-size: 16px; }
+    .room-bar small { display: block; color: var(--sub); font-size: 12px; }
+    .room-bar > div { min-width: 0; flex: 1; }
+
+    .room-post {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    .room-post .room-thumb { width: 38px; height: 38px; font-size: 18px; }
+    .room-post b { display: block; font-size: 14px; }
+    .room-post span { color: var(--sub); }
+
+    #roomMsgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 14px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #roomMsgs > * { max-width: 460px; margin-left: auto; margin-right: auto; }
+    #roomMsgs .msg-row { max-width: 460px; }
+
     /* 아래 입력창 */
     .composer {
       position: fixed;
@@ -1602,6 +1808,13 @@
 
     .composer .send:disabled { opacity: 0.4; }
 
+    #room .composer {
+      position: static;
+      flex-shrink: 0;
+      width: calc(100% - 20px);
+      margin: 6px auto calc(10px + env(safe-area-inset-bottom));
+    }
+
     .chat-edit input { margin: 0 0 8px; }
   </style>
 </head>
@@ -1615,6 +1828,7 @@
 
   <main id="m"></main>
   <nav id="n"></nav>
+  <div id="room"></div>
   <div id="my"></div>
   <div id="gate"></div>
   <div id="sheet"></div>
@@ -1700,8 +1914,11 @@
           : "";
       const badge = x.admin ? '<span class="badge">관리자</span>' : "";
       const by = x.nick ? `<div class="by"><span class="ava">${esc(x.ava || "🐾")}</span>${esc(x.nick)}${badge}</div>` : "";
+      const talk = !x.mine && x.u && kind !== "chat"
+        ? `<button type="button" class="chat-btn" data-dm-start="${kind}:${esc(x.id)}">💬 채팅하기</button>`
+        : "";
       return card(v[0], v[1] || "", v[2] || "")
-        .replace(/<\/div>$/, tools + "</div>")
+        .replace(/<\/div>$/, talk + tools + "</div>")
         .replace('<div class="card ">', '<div class="card ">' + by);
     };
 
@@ -2481,7 +2698,9 @@
 
           <div class="my-card">
             <h3>설정</h3>
-            ${me.admin ? '<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>' : ""}
+            ${me.admin ? `<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
+              <button type="button" class="my-row" data-demo-make="1">🧪 시험용 대화방 만들기</button>
+              <button type="button" class="my-row warn" data-demo-clear="1">🧪 시험용 대화방 지우기</button>` : ""}
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
             <a class="my-row" href="terms.html" target="_blank" rel="noopener">📄 이용약관</a>
             <a class="my-row" href="privacy.html" target="_blank" rel="noopener">🔐 개인정보처리방침</a>
@@ -2565,7 +2784,7 @@
       openPanel('<b class="sheet-title">🛡️ 관리자</b><p class="sheet-sub">불러오는 중…</p>');
       try {
         const { reports, bans } = await app.admin.load();
-        const kindName = { used: "중고", pets: "유기펫", chat: "채팅" };
+        const kindName = { used: "중고", pets: "유기펫", chat: "수다방", dm: "1:1 채팅" };
         openPanel(`
           <b class="sheet-title">🛡️ 신고 목록 (${reports.length})</b>
           ${reports.length ? reports.map(r => `
@@ -2573,7 +2792,7 @@
               <b>[${kindName[r.kind] || r.kind}] ${esc(r.reason)}</b>
               <p>${esc(r.nick || "?")} 님의 글: "${esc(r.text || "")}"<br>신고 ${r.count || 1}건 · ${esc(r.when)}</p>
               <div class="row-btns">
-                <button type="button" class="warn" data-del="${r.kind}:${esc(r.postId)}" data-after-report="${esc(r.id)}">글 삭제</button>
+                ${r.kind === "dm" ? "" : `<button type="button" class="warn" data-del="${r.kind}:${esc(r.postId)}" data-after-report="${esc(r.id)}">글 삭제</button>`}
                 ${r.target ? `<button type="button" class="warn" data-ban="${esc(r.target)}" data-ban-nick="${esc(r.nick || "")}" data-after-report="${esc(r.id)}">이용 정지</button>` : ""}
                 <button type="button" data-resolve="${esc(r.id)}">문제없음 · 지우기</button>
               </div>
@@ -2714,6 +2933,210 @@
         </form>`;
     }
 
+    // ===== 채팅 목록 (당근 채팅처럼) =====
+    let rooms = [];        // 내가 들어간 1:1 대화방
+    let room = null;       // 지금 열려 있는 대화방 ({ id: "group" } 이면 수다방)
+    let roomRows = [];     // 열린 1:1 대화방의 메시지
+    const POST_ICON = { used: "🛍️", pets: "🐾" };
+
+    // 목록 시간: 오늘은 시각, 어제는 "어제", 그 전은 날짜
+    const listTime = t => {
+      if (!t) return "";
+      const d0 = new Date(t);
+      const now = new Date();
+      if (sameDay(t, now)) return hm(t);
+      const y = new Date(now); y.setDate(now.getDate() - 1);
+      if (sameDay(t, y)) return "어제";
+      return `${d0.getMonth() + 1}월 ${d0.getDate()}일`;
+    };
+
+    const myUid = () => (app.auth && app.auth.uid ? app.auth.uid() : "");
+    const peerOf = r => {
+      const id = (r.members || []).find(u => u !== myUid()) || "";
+      return { id, ...((r.info || {})[id] || {}) };
+    };
+    const unreadOf = r => ((r.unread || {})[myUid()] || 0);
+    const totalUnread = () => rooms.filter(r => !blocked[peerOf(r).id]).reduce((n, r) => n + unreadOf(r), 0);
+
+    function chatList() {
+      need("chat");   // 수다방 마지막 메시지
+      const g = d.chat.length ? d.chat[d.chat.length - 1] : null;
+      const gLast = g ? (typeof g === "string" ? g : `${g.nick ? g.nick + ": " : ""}${vals(g)[0] || ""}`) : "이웃 누구나 함께 이야기해요";
+      const group = `
+        <button type="button" class="room-item" data-room="group">
+          <span class="room-ico room-thumb">🏘️</span>
+          <span class="room-txt">
+            <span class="room-top"><b>우리 동네 수다방</b><span class="pin">📌 고정</span><small>${g && g.t ? listTime(g.t) : ""}</small></span>
+            <span class="room-last">${esc(gLast)}</span>
+          </span>
+        </button>`;
+
+      if (!member()) {
+        return `<div class="chat-list">${group}</div>
+          <div class="chat-guest">💬 로그인하면 이웃과 1:1로 대화할 수 있어요.<br>중고 글이나 유기펫 글에서 <b>채팅하기</b>를 눌러 보세요.
+            <br><button type="button" data-gate="1">로그인 · 회원가입</button></div>`;
+      }
+
+      const list = rooms
+        .filter(r => !blocked[peerOf(r).id])
+        .sort((a, b) => (b.at || 0) - (a.at || 0))
+        .map(r => {
+          const p = peerOf(r);
+          const n = unreadOf(r);
+          const last = r.last ? (r.last.uid === myUid() ? r.last.text : r.last.text) : "대화를 시작해 보세요";
+          return `
+            <button type="button" class="room-item" data-room="${esc(r.id)}">
+              <span class="ava">${esc(p.ava || "🐾")}</span>
+              <span class="room-txt">
+                <span class="room-top"><b>${esc(p.nick || "이웃")}</b><small>${esc(p.town || "")}${p.town && r.at ? " · " : ""}${listTime(r.at)}</small></span>
+                <span class="room-last">${esc(last)}</span>
+              </span>
+              <span class="room-side">
+                ${r.post ? `<span class="room-thumb">${POST_ICON[r.post.kind] || "💬"}</span>` : ""}
+                ${n ? `<span class="unread">${n > 99 ? "99+" : n}</span>` : ""}
+              </span>
+            </button>`;
+        }).join("");
+
+      return `<div class="chat-list">${group}</div>
+        <p class="list-title">1:1 대화</p>
+        ${list ? `<div class="chat-list">${list}</div>`
+          : `<div class="chat-guest">아직 1:1 대화가 없어요.<br>중고 글이나 유기펫 글에서 <b>💬 채팅하기</b>를 눌러 보세요.</div>`}`;
+    }
+
+    // ===== 대화방 =====
+    function msgsHTML(rows, kind) {
+      const near = (a, b) => a && b && a.u === b.u && Math.abs(b.t - a.t) < 60000 && sameDay(a.t, b.t);
+      return rows.map((x, i) => {
+        const prev = rows[i - 1];
+        const next = rows[i + 1];
+        const start = !near(prev, x);
+        const end = !near(x, next);
+        const text = esc(x.text != null ? x.text : (vals(x)[0] || ""));
+        const time = end && x.t ? `<span class="msg-time">${hm(x.t)}</span>` : "";
+        const day = x.t && (!prev || !prev.t || !sameDay(prev.t, x.t)) ? `<div class="day"><span>${dayLabel(x.t)}</span></div>` : "";
+        const attr = x.id ? (kind === "group" ? `data-chat="${esc(x.id)}"` : `data-dm="${esc(x.id)}"`) : "";
+        const bubble = `<button type="button" class="bubble" ${attr}>${text}${x.edited ? "<small>수정됨</small>" : ""}</button>`;
+        if (x.mine) {
+          return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
+        }
+        const ava = start ? `<span class="ava">${esc(x.ava || "🐾")}</span>` : '<span class="ava-sp"></span>';
+        const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
+        return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
+      }).join("");
+    }
+
+    function openRoom(id) {
+      if (id === "group") {
+        need("chat");
+        room = { id: "group" };
+      } else {
+        const r = rooms.find(x => x.id === id);
+        if (!r) return;
+        room = r;
+        roomRows = [];
+        if (app.chat) app.chat.listen(id);
+      }
+      document.body.classList.add("in-room");
+      const g = room.id === "group";
+      const p = g ? null : peerOf(room);
+      $("room").innerHTML = `
+        <div class="room-bar">
+          <button type="button" class="back" data-room-close="1" aria-label="뒤로">${BACK_ICON}</button>
+          ${g ? '<span class="room-ico room-thumb">🏘️</span>' : `<span class="ava">${esc(p.ava || "🐾")}</span>`}
+          <div>
+            <b>${g ? "우리 동네 수다방" : esc(p.nick || "이웃")}</b>
+            <small>${g ? "이웃 누구나 함께 이야기해요" : esc(p.town || "1:1 대화")}</small>
+          </div>
+          ${g || !p.id ? "" : `<button type="button" class="dots-btn" style="position:static" data-room-menu="1" aria-label="대화방 메뉴">⋯</button>`}
+        </div>
+        ${!g && room.post ? `
+          <div class="room-post">
+            <span class="room-thumb">${POST_ICON[room.post.kind] || "💬"}</span>
+            <div><b>${esc(room.post.title || "")}</b><span>${esc(room.post.sub || "")}</span></div>
+          </div>` : ""}
+        <div id="roomMsgs"></div>
+        <form class="composer" id="roomForm">
+          <input name="a" placeholder="${member() ? "메시지 보내기" : "로그인하고 이웃과 이야기해요"}" maxlength="${g ? 80 : 500}" autocomplete="off" enterkeyhint="send" required>
+          <button type="submit" class="send" aria-label="보내기">${SEND_ICON}</button>
+        </form>`;
+      $("room").className = "show";
+      renderRoomMsgs(true);
+    }
+
+    function closeRoom() {
+      if (room && room.id !== "group" && app.chat) app.chat.stop();
+      room = null;
+      roomRows = [];
+      document.body.classList.remove("in-room");
+      $("room").className = "";
+      $("room").innerHTML = "";
+      draw();
+    }
+
+    let roomStick = false;
+    function renderRoomMsgs(toBottom = false) {
+      const box = $("roomMsgs");
+      if (!room || !box) return;
+      const g = room.id === "group";
+      const rows = g
+        ? d.chat.map(x => typeof x === "string" ? { v: [x], t: 0, u: "local", mine: true } : x).filter(x => !x.u || !blocked[x.u])
+        : roomRows;
+      const fromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+      const loaded = g ? (!app.loaded || app.loaded("chat")) : room.loaded;
+      box.innerHTML = (g ? moreBtn("chat", "이전 대화 더 보기") : "") +
+        (rows.length ? msgsHTML(rows, g ? "group" : "dm")
+          : loaded ? `<div class="chat-empty"><b>👋</b>${g ? "아직 대화가 없어요.<br>이웃에게 먼저 인사해 보세요!" : "첫 메시지를 보내 보세요!"}</div>` : "");
+      if (toBottom || roomStick || fromBottom < 140) box.scrollTop = box.scrollHeight;
+      else box.scrollTop = box.scrollHeight - box.clientHeight - fromBottom;
+      roomStick = false;
+    }
+
+    // 1:1 대화방 메뉴 (차단·신고)
+    function openRoomMenu() {
+      const p = peerOf(room);
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-block="${esc(p.id)}" data-block-nick="${esc(p.nick || "이웃")}">🙈 ${esc(p.nick || "이웃")} 님 차단하기</button>
+          ${me.admin && !room.demo ? `<button type="button" class="warn" data-ban="${esc(p.id)}" data-ban-nick="${esc(p.nick || "이웃")}">⛔ 이용 정지 (관리자)</button>` : ""}
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    // 1:1 말풍선을 눌렀을 때
+    function openDmMenu(id) {
+      const x = roomRows.find(m => m.id === id);
+      if (!x) return;
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-dm-copy="${esc(id)}">📋 복사</button>
+          ${x.mine
+            ? `<button type="button" class="warn" data-dm-del="${esc(id)}">🗑️ 삭제</button>`
+            : `<button type="button" data-dm-report="${esc(id)}">🚨 신고하기</button>`}
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    // 글에서 채팅하기
+    async function startDm(kind, id) {
+      if (!member()) {
+        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        else openGate("welcome", "채팅하려면 회원가입이나 로그인을 해 주세요 🐾");
+        return;
+      }
+      if (me.banned) return toast("이용이 정지된 계정이라 채팅할 수 없어요.");
+      const x = findRow(kind, id);
+      if (!x || !app.chat) return;
+      try {
+        const r = await app.chat.start(kind, x);
+        if (!rooms.find(y => y.id === r.id)) rooms.push(r);
+        openRoom(r.id);
+      } catch (err) {
+        console.warn("채팅 시작 실패:", err);
+        toast("채팅을 시작하지 못했어요. 잠시 후 다시 해 주세요.");
+      }
+    }
+
     // 말풍선을 눌렀을 때
     function openChatMenu(id) {
       const x = findRow("chat", id);
@@ -2775,7 +3198,7 @@
         form("이름 · 품종 · 나이", "보호소 · 지역 · 특징", "", "보호 동물 무료 등록") +
         list("pets", d.pets, x => item("pets", x)) + moreBtn("pets"),
 
-      "💬 채팅": () => chatView(),
+      "💬 채팅": () => chatList(),
 
       "☰ 카테고리": () =>
         Object.keys(info).map(k => `<button type="button" data-k="${k}">${k}</button>`).join("") +
@@ -2809,17 +3232,11 @@
       const H = () => document.documentElement.scrollHeight;
       const fromBottom = H() - scrollY - innerHeight;
       const wasTab = drawnTab;
-      document.body.classList.toggle("chatting", cur === "💬 채팅");
 
       $("m").innerHTML = tabs[cur]();
       drawnTab = cur;
 
-      // 채팅: 처음 열 때·맨 아래 보고 있을 때·보낸 직후엔 맨 아래로, 아니면 보던 자리 그대로
-      if (cur === "💬 채팅") {
-        if (wasTab !== cur || fromBottom < 140 || stickBottom) scrollTo(0, H());
-        else scrollTo(0, H() - innerHeight - fromBottom);
-        stickBottom = false;
-      }
+      if (room && room.id === "group") renderRoomMsgs();
       $("m").querySelectorAll("form input").forEach(i => {
         const key = inputKey(i);
         if (key in keep) i.value = keep[key];
@@ -2827,7 +3244,10 @@
       });
 
       $("n").innerHTML = Object.keys(tabs)
-        .map(k => `<button type="button" class="${k === cur ? "on" : ""}" data-t="${k}"><span>${k.split(" ")[0]}</span>${k.split(" ")[1]}</button>`)
+        .map(k => {
+          const n = k === "💬 채팅" ? totalUnread() : 0;
+          return `<button type="button" class="${k === cur ? "on" : ""}" data-t="${k}"><span>${k.split(" ")[0]}</span>${k.split(" ")[1]}${n ? `<i class="nbadge">${n > 99 ? "99+" : n}</i>` : ""}</button>`;
+        })
         .join("");
 
       if (moreObserver) $("m").querySelectorAll(".more.auto").forEach(b => moreObserver.observe(b));
@@ -2885,6 +3305,7 @@
           blocked[ds.block] = ds.blockNick;
           saveBlocked();
           closeSheet();
+          if (room && room.id !== "group" && peerOf(room).id === ds.block) closeRoom();
           draw();
           toast(`${ds.blockNick} 님을 차단했어요.`);
         }
@@ -2938,6 +3359,43 @@
             });
         }
       }
+      if (btn.dataset.room) openRoom(btn.dataset.room);
+      if (btn.dataset.roomClose) closeRoom();
+      if (btn.dataset.roomMenu) openRoomMenu();
+      if (btn.dataset.dmStart) {
+        const [kind, id] = btn.dataset.dmStart.split(":");
+        startDm(kind, id);
+      }
+      if (btn.dataset.dm) openDmMenu(btn.dataset.dm);
+      if (btn.dataset.dmCopy) {
+        const x = roomRows.find(m => m.id === btn.dataset.dmCopy);
+        closeSheet();
+        if (x && navigator.clipboard) navigator.clipboard.writeText(x.text).then(() => toast("복사했어요."), () => {});
+      }
+      if (btn.dataset.dmDel && app.chat && confirm("이 메시지를 지울까요?")) {
+        closeSheet();
+        app.chat.remove(room.id, btn.dataset.dmDel).catch(err => { console.warn("삭제 실패:", err); toast("삭제에 실패했어요."); });
+      }
+      if (btn.dataset.dmReport) {
+        const x = roomRows.find(m => m.id === btn.dataset.dmReport);
+        const p = peerOf(room);
+        closeSheet();
+        if (x && app.admin) app.admin.report("dm", x.id, "1:1 채팅 신고", p.id, p.nick || "", x.text)
+          .then(() => toast("신고했어요. 운영자가 확인할게요. 🙏"))
+          .catch(() => toast("이미 신고했거나, 신고할 수 없는 메시지예요."));
+      }
+      if (btn.dataset.demoMake && app.chat) {
+        btn.disabled = true;
+        toast("시험용 대화방을 만드는 중이에요…");
+        app.chat.seedDemo()
+          .then(() => toast("시험용 대화방 3개를 만들었어요. 채팅 탭을 열어 보세요! 💬"))
+          .catch(err => { console.warn("시험 대화방 실패:", err); toast("만들지 못했어요. 보안 규칙을 게시했는지 확인해 주세요."); })
+          .finally(() => { btn.disabled = false; });
+      }
+      if (btn.dataset.demoClear && app.chat && confirm("시험용 대화방을 모두 지울까요?")) {
+        app.chat.clearDemo().then(() => toast("시험용 대화방을 지웠어요."))
+          .catch(err => { console.warn("시험 대화방 지우기 실패:", err); toast("지우지 못했어요."); });
+      }
       if (btn.dataset.chat) openChatMenu(btn.dataset.chat);
       if (btn.dataset.chatEdit) openChatEdit(btn.dataset.chatEdit);
       if (btn.dataset.copy) {
@@ -2965,6 +3423,7 @@
       if (logout && app.auth) {
         closeSheet();
         closeMy();
+        if (room) closeRoom();
         app.auth.logout()
           .then(() => toast("로그아웃했어요."))
           .catch(err => console.warn("로그아웃 실패:", err));
@@ -3025,6 +3484,21 @@
       // 서버에 연결되면 예시 글을 지우고 서버 글만 보여 줌
       reset: () => { d = { pets: [], used: [], chat: [] }; },
       isWanted: k => wanted.has(k),
+      setRooms: list => {
+        rooms = list;
+        if (room && room.id !== "group") {
+          const r = rooms.find(x => x.id === room.id);
+          if (r) room = { ...r, loaded: room.loaded };
+        }
+        draw();
+      },
+      roomInfo: id => rooms.find(x => x.id === id) || (room && room.id === id ? room : null),
+      setRoomMsgs: (id, list) => {
+        if (!room || room.id !== id) return;
+        roomRows = list;
+        room.loaded = true;
+        renderRoomMsgs();
+      },
       // 로그인 상태가 바뀔 때마다 서버 쪽에서 부름
       setMe: m => {
         me = { ...m, ready: true };
@@ -3065,6 +3539,29 @@
       const f = new FormData(form);
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
+
+      if (form.id === "roomForm") {
+        const input = form.querySelector("input");
+        const text = input.value.trim();
+        if (!text || !room) return;
+        if (!member()) {
+          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          else openGate("welcome", "대화하려면 회원가입이나 로그인을 해 주세요 🐾");
+          return;
+        }
+        if (me.banned) return toast("이용이 정지된 계정이라 메시지를 보낼 수 없어요.");
+        input.value = "";
+        roomStick = true;
+        try {
+          if (room.id === "group") await app.remote.add("chat", [text.slice(0, 80)]);
+          else await app.chat.send(room, text.slice(0, 500));
+        } catch (err) {
+          console.warn("보내기 실패:", err);
+          input.value = text;
+          toast("보내지 못했어요. 잠시 후 다시 해 주세요.");
+        }
+        return;
+      }
 
       if (form.id === "chatEdit") {
         const text = String(f.get("a") || "").trim().slice(0, 80);
@@ -3200,7 +3697,7 @@
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
       const {
         getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, getDoc, getDocs, doc, writeBatch,
-        query, orderBy, limit, where, onSnapshot, serverTimestamp
+        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
       const fb = initializeApp(firebaseConfig);
@@ -3267,6 +3764,18 @@
           profileReady = true;
           tell();
         }));
+
+        // 내 1:1 대화방 목록 (회원만)
+        app.setRooms([]);
+        if (!user.isAnonymous) {
+          stops.push(onSnapshot(query(collection(db, "rooms"), where("members", "array-contains", user.uid), limit(100)), snap => {
+            app.setRooms(snap.docs.map(x => ({
+              id: x.id,
+              ...x.data(),
+              at: x.get("updatedAt", { serverTimestamps: "estimate" })?.toMillis?.() || 0
+            })));
+          }, err => console.warn("대화방 목록 실패:", err)));
+        }
 
         // 이용 정지 여부
         banned = false;
@@ -3388,6 +3897,127 @@
           .sort((a, b) => b.t - a.t);
       };
 
+      // ===== 1:1 채팅 =====
+      let roomStop = null;
+      const myInfo = () => ({ nick: profile?.nick || "", ava: profile?.ava || "🐾", town: profile?.town || "" });
+
+      app.chat = {
+        // 글에서 채팅하기: 글마다, 사는 사람마다 대화방 하나
+        start: async (kind, x) => {
+          const me0 = auth.currentUser.uid;
+          const id = `${kind}_${x.id}_${me0}`;
+          const ref = doc(db, "rooms", id);
+          const snap = await getDoc(ref).catch(() => null);
+          if (snap && snap.exists()) return { id, ...snap.data(), at: Date.now() };
+          const v = x.v || [];
+          const data = {
+            members: [me0, x.u],
+            info: { [me0]: myInfo(), [x.u]: { nick: x.nick || "이웃", ava: x.ava || "🐾", town: "" } },
+            post: { kind, id: x.id, title: String(v[0] || "").slice(0, 80), sub: String((kind === "used" ? v[2] : v[1]) || "").slice(0, 80) },
+            unread: { [me0]: 0, [x.u]: 0 },
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(ref, data);
+          return { id, ...data, at: Date.now() };
+        },
+
+        // 대화방 메시지 듣기 (최근 100개)
+        listen: id => {
+          app.chat.stop();
+          const uid = auth.currentUser.uid;
+          roomStop = onSnapshot(query(collection(db, "rooms", id, "msgs"), orderBy("createdAt", "desc"), limit(100)), snap => {
+            const r = (app.roomInfo && app.roomInfo(id)) || {};
+            const info = r.info || {};
+            const rows = snap.docs.map(x => {
+              const u = x.get("uid");
+              return {
+                id: x.id,
+                u,
+                mine: u === uid,
+                text: x.get("text") || "",
+                t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
+                nick: (info[u] || {}).nick || "이웃",
+                ava: (info[u] || {}).ava || "🐾",
+                admin: u === ADMIN_UID
+              };
+            }).reverse();
+            app.setRoomMsgs(id, rows);
+          }, err => console.warn("메시지 불러오기 실패:", err));
+          // 들어오면 내 안 읽은 수 0으로
+          updateDoc(doc(db, "rooms", id), { [`unread.${uid}`]: 0 }).catch(() => {});
+        },
+        stop: () => {
+          if (roomStop) { roomStop(); roomStop = null; }
+        },
+
+        // 보내기: 메시지 + 대화방 마지막 메시지·상대 안 읽은 수
+        send: async (r, text) => {
+          const uid = auth.currentUser.uid;
+          const peer = (r.members || []).find(u => u !== uid);
+          const b = writeBatch(db);
+          b.set(doc(collection(db, "rooms", r.id, "msgs")), { uid, text, createdAt: serverTimestamp() });
+          b.update(doc(db, "rooms", r.id), {
+            last: { text: text.slice(0, 100), uid },
+            updatedAt: serverTimestamp(),
+            [`unread.${peer}`]: increment(1),
+            [`unread.${uid}`]: 0,
+            [`info.${uid}`]: myInfo()
+          });
+          await b.commit();
+        },
+        remove: (roomId, msgId) => deleteDoc(doc(db, "rooms", roomId, "msgs", msgId)),
+
+        // 관리자: 가짜 이웃과 시험용 대화방 만들기
+        seedDemo: async () => {
+          const uid = auth.currentUser.uid;
+          const demos = [
+            { peer: "demo1", nick: "초코맘", ava: "🐶", town: "부산진구 전포동",
+              post: { kind: "used", id: "demo-post-1", title: "강아지 오리트릿 200g", sub: "5,000원" },
+              talk: [["p", "안녕하세요! 오리트릿 아직 판매하시나요?"], ["m", "네 아직 있어요 😊"], ["p", "혹시 오늘 저녁 7시에 서면역 직거래 가능할까요?"], ["p", "초코가 이거 엄청 좋아해서요 ㅎㅎ"]] },
+            { peer: "demo2", nick: "냥집사", ava: "🐱", town: "해운대구 우동",
+              post: { kind: "pets", id: "demo-post-2", title: "코숏 아기 고양이 (2개월)", sub: "해운대 보호소 · 중성화 예정" },
+              talk: [["p", "글 보고 연락드려요. 아기 고양이 아직 보호 중인가요?"], ["m", "네! 아직 가족을 기다리고 있어요"], ["p", "주말에 한번 보러 가도 될까요? 🐾"]] },
+            { peer: "demo3", nick: "산책왕", ava: "🐕", town: "수영구 광안동", post: null,
+              talk: [["p", "주말에 광안리 산책 모임 같이 하실래요?"], ["m", "좋아요! 몇 시쯤 모여요?"], ["p", "토요일 오전 10시요 ☀️"]] }
+          ];
+          for (const dm of demos) {
+            const id = `demo_${dm.peer}_${uid}`;
+            const base = {
+              members: [uid, dm.peer],
+              info: { [uid]: myInfo(), [dm.peer]: { nick: dm.nick, ava: dm.ava, town: dm.town } },
+              unread: { [uid]: 0, [dm.peer]: 0 },
+              demo: true,
+              updatedAt: serverTimestamp()
+            };
+            if (dm.post) base.post = dm.post;
+            await setDoc(doc(db, "rooms", id), base);
+            for (const [who, text] of dm.talk) {
+              const from = who === "p" ? dm.peer : uid;
+              const to = who === "p" ? uid : dm.peer;
+              const b = writeBatch(db);
+              b.set(doc(collection(db, "rooms", id, "msgs")), { uid: from, text, createdAt: serverTimestamp() });
+              b.update(doc(db, "rooms", id), {
+                last: { text, uid: from },
+                updatedAt: serverTimestamp(),
+                [`unread.${to}`]: increment(1)
+              });
+              await b.commit();
+            }
+          }
+        },
+        clearDemo: async () => {
+          const uid = auth.currentUser.uid;
+          const snap = await getDocs(query(collection(db, "rooms"), where("members", "array-contains", uid), limit(100)));
+          for (const r of snap.docs.filter(x => x.get("demo") === true)) {
+            const ms = await getDocs(collection(db, "rooms", r.id, "msgs"));
+            const b = writeBatch(db);
+            ms.docs.forEach(m => b.delete(m.ref));
+            b.delete(r.ref);
+            await b.commit();
+          }
+        }
+      };
+
       app.start = start;
       app.more = kind => {
         const L = lists[kind];
@@ -3411,6 +4041,7 @@
 
       app.auth = {
         info,
+        uid: () => auth.currentUser?.uid || "",
 
         // 중복확인
         checkId: async id => !(await getDoc(doc(db, "usernames", id))).exists(),
