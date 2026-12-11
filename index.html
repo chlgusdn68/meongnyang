@@ -5616,38 +5616,70 @@
 
       // ===== 사진 · 글 =====
       // 사진을 JPEG로 (원본 화질 4032px · 글 화면 1440px · 목록 480px)
-      // 사진 한 번만 읽고 세 가지 크기로 (아이폰 메모리 아끼기, 원본은 9MB 안으로)
+      // 사진 읽기: 큰 사진(48MP 등)은 처음부터 줄이면서 읽어서 메모리 아끼기
       const loadImg = file => new Promise((res, rej) => {
         const img = new Image();
         img.onload = () => res(img);
         img.onerror = () => rej(Object.assign(new Error("사진을 읽지 못했어요"), { code: "photo/read" }));
         img.src = URL.createObjectURL(file);
       });
-      const toJpeg = (img, max, q) => new Promise((res, rej) => {
-        const k = Math.min(1, max / Math.max(img.width, img.height));
+      // 그림(이미지·캔버스·비트맵)을 max 크기 캔버스로
+      const toCanvas = (src, w, h, max) => {
+        const k = Math.min(1, max / Math.max(w, h));
         const c = document.createElement("canvas");
-        c.width = Math.round(img.width * k);
-        c.height = Math.round(img.height * k);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        c.toBlob(b => {
-          c.width = c.height = 0;
-          b ? res(b) : rej(Object.assign(new Error("사진 변환 실패"), { code: "photo/convert" }));
-        }, "image/jpeg", q);
-      });
-      const sizes = async file => {
-        const img = await loadImg(file);
+        c.width = Math.max(1, Math.round(w * k));
+        c.height = Math.max(1, Math.round(h * k));
+        const g = c.getContext("2d");
+        g.imageSmoothingQuality = "high";
+        g.drawImage(src, 0, 0, c.width, c.height);
+        return c;
+      };
+      const jpeg = (c, q) => new Promise((res, rej) => c.toBlob(b => b
+        ? res(b)
+        : rej(Object.assign(new Error("사진 변환 실패"), { code: "photo/convert" })), "image/jpeg", q));
+      const free = c => { c.width = c.height = 0; };
+
+      // 원본(최대 4032px)을 한 장 먼저 만들고, 거기서 작은 사진들을 만들기
+      const sizes = async (file, top = 4032) => {
+        let base = null;
+        // 1) 크기만 먼저 알아내기
+        const probe = await loadImg(file);
+        const W = probe.naturalWidth, H = probe.naturalHeight;
+        // 2) 줄이면서 읽기 (지원하는 브라우저는 큰 사진을 통째로 펼치지 않음)
+        const k = Math.min(1, top / Math.max(W, H));
         try {
-          const t = await toJpeg(img, 480, 0.78);
-          const u = await toJpeg(img, 1440, 0.84);
-          let o = null;
-          for (const [max, q] of [[4032, 0.9], [3024, 0.86], [2400, 0.85]]) {
-            try { o = await toJpeg(img, max, q); } catch (e) { o = null; }
-            if (o && o.size < 9 * 1024 * 1024) break;
-            o = null;
+          if (window.createImageBitmap && k < 1) {
+            const bm = await createImageBitmap(file, {
+              resizeWidth: Math.round(W * k), resizeHeight: Math.round(H * k), resizeQuality: "high"
+            });
+            base = toCanvas(bm, bm.width, bm.height, top);
+            bm.close && bm.close();
           }
+        } catch (e) { base = null; }
+        if (!base) base = toCanvas(probe, W, H, top);
+        URL.revokeObjectURL(probe.src);
+        probe.src = "";
+        try {
+          let o = await jpeg(base, 0.9);
+          if (o.size > 9 * 1024 * 1024) o = await jpeg(base, 0.8);
+          if (o.size > 9 * 1024 * 1024) o = null;
+          const mid = toCanvas(base, base.width, base.height, 1440);
+          const u = await jpeg(mid, 0.84);
+          const small = toCanvas(mid, mid.width, mid.height, 480);
+          const t = await jpeg(small, 0.78);
+          free(mid); free(small);
           return { u, t, o };
         } finally {
-          URL.revokeObjectURL(img.src);
+          free(base);
+        }
+      };
+      // 그래도 실패하면 작게 한 번 더 (원본 없이)
+      const sizesSafe = async file => {
+        try { return await sizes(file); }
+        catch (e) {
+          if (e.code === "photo/read") throw e;
+          console.warn("큰 사진 실패, 작게 다시:", e);
+          return sizes(file, 2048);
         }
       };
 
@@ -5694,7 +5726,7 @@
 
       app.posts = {
         upload: async file => {
-          const z = await sizes(file);
+          const z = await sizesSafe(file);
           return putPhoto(`posts/${auth.currentUser.uid}`, z.u, z.t, z.o);
         },
 
