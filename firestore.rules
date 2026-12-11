@@ -9,9 +9,15 @@ service cloud.firestore {
         && request.resource.data[f].size() <= max;
     }
 
-    // 닉네임: 한글·영문·숫자·_ 2~12자
+    // 관리자 계정 (구글로 가입한 "관리자")
+    function admin() {
+      return request.auth != null && request.auth.uid == "ag6xAUzWiUZSmVmcquw3S2mUDoE2";
+    }
+
+    // 닉네임: 한글·영문·숫자·_ 2~12자, 관리자용 이름은 관리자만
     function okNick(n) {
-      return n is string && n.matches('^[가-힣a-zA-Z0-9_]{2,12}$');
+      return n is string && n.matches('^[가-힣a-zA-Z0-9_]{2,12}$')
+        && (admin() || !(n.lower() in ["관리자", "운영자", "멍냥마을", "admin", "administrator", "manager"]));
     }
 
     function path(col, id) {
@@ -40,8 +46,9 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // 지우기: 내 글이거나 관리자
     function mine() {
-      return request.auth != null && resource.data.uid == request.auth.uid;
+      return request.auth != null && (resource.data.uid == request.auth.uid || admin());
     }
 
     // 회원 프로필: 누구나 보기
@@ -50,8 +57,8 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if request.auth != null
         && request.auth.uid == uid
-        && request.auth.token.get("phone_number", null) is string
-        && request.auth.token.get("email", null) is string
+        && ((request.auth.token.get("phone_number", null) is string
+             && request.auth.token.get("email", null) is string) || admin())
         && okNick(request.resource.data.nick)
         && okText("town", 20) && okText("ava", 8)
         && request.resource.data.keys().hasOnly(["nick", "town", "ava"])
