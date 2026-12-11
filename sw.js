@@ -1,5 +1,5 @@
 // 멍냥마을 서비스워커: 앱 파일을 저장해 두고 오프라인에서도 열리게 함
-const CACHE = "meongnyang-v4";
+const CACHE = "meongnyang-v5";
 const FILES = [
   "./",
   "./index.html",

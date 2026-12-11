@@ -418,7 +418,7 @@
       border-width: 1.5px;
     }
 
-    /* ===== 로그인 · 회원가입 화면 ===== */
+    /* ===== 시작 · 로그인 · 회원가입 화면 ===== */
     #gate {
       position: fixed;
       inset: 0;
@@ -430,51 +430,65 @@
 
     #gate.show {
       display: block;
-      animation: fade 0.25s ease;
     }
 
     .gate-in {
-      max-width: 400px;
+      max-width: 420px;
       min-height: 100%;
       margin: auto;
-      padding: calc(36px + env(safe-area-inset-top)) 26px calc(26px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      animation: slide 0.28s ease;
+    }
+
+    .gate-in.left {
+      align-items: stretch;
+      text-align: left;
+    }
+
+    #gate [hidden] {
+      display: none !important;
+    }
+
+    /* 시작 화면 */
+    .welcome {
+      justify-content: center;
     }
 
     .gate-logo {
-      width: 128px;
-      height: 128px;
-      border-radius: 34px;
-      margin-top: 3vh;
-      box-shadow: 0 18px 40px rgba(168, 80, 60, 0.25);
+      width: 150px;
+      height: 150px;
+      margin-top: auto;
+      border-radius: 40px;
+      box-shadow: 0 20px 44px rgba(168, 80, 60, 0.25);
       animation: float 3.4s ease-in-out infinite;
     }
 
-    .gate-in h1 {
-      font-size: 34px;
+    .welcome h1 {
+      margin: 30px 0 10px;
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: -1px;
-      margin: 22px 0 6px;
+      line-height: 1.4;
+      letter-spacing: -0.8px;
     }
 
-    .gate-in h2 {
-      font-size: 25px;
-      color: var(--ink);
-      margin: 18px 0 4px;
+    .welcome h1 em {
+      font-style: normal;
+      color: var(--main);
     }
 
     .gate-in .lead {
       margin: 0;
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 15.5px;
+      line-height: 1.65;
       color: var(--sub);
     }
 
     .gate-in .why {
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 8px 14px;
       border-radius: 99px;
       background: var(--soft);
@@ -483,120 +497,364 @@
       font-weight: 700;
     }
 
-    .perks {
+    .actions {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 28px 0 auto;
+      margin-top: auto;
+      padding-top: 36px;
     }
 
-    .perk {
+    .gate-in .cta {
+      margin-top: 18px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(168, 80, 60, 0.28);
+    }
+
+    .gate-in .cta:disabled {
+      opacity: 0.6;
+    }
+
+    .foot {
+      margin: 18px 0 0;
+      font-size: 14.5px;
+      color: var(--sub);
+      text-align: center;
+    }
+
+    .foot button {
+      width: auto;
+      margin: 0;
+      padding: 0 0 0 6px;
+      background: none;
+      color: var(--main);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .ghost {
+      width: auto;
+      margin: 14px auto 0;
+      padding: 8px 12px;
+      background: none;
+      color: #a3a3aa;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* 위쪽 줄: 뒤로 가기 + 단계 표시 */
+    .topbar {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.75);
-      text-align: left;
-      font-size: 14.5px;
-      font-weight: 700;
+      height: 46px;
+      margin: 0 -8px 6px;
     }
 
-    .perk > span {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
+    .back {
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 0;
       display: grid;
       place-items: center;
-      font-size: 21px;
-      border-radius: 13px;
-      background: var(--soft);
+      background: none;
+      color: var(--ink);
+      border-radius: 50%;
     }
 
-    .perk small {
-      display: block;
-      margin-top: 1px;
-      font-size: 12.5px;
-      font-weight: 500;
+    .dots {
+      display: flex;
+      gap: 6px;
+      margin: 0 8px 0 auto;
+    }
+
+    .dots i {
+      width: 22px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--line);
+      transition: background 0.2s ease;
+    }
+
+    .dots i.on {
+      background: var(--main);
+    }
+
+    .screen-title {
+      margin: 10px 0 8px;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .screen-sub {
+      margin: 0 0 24px;
+      font-size: 14.5px;
+      line-height: 1.6;
       color: var(--sub);
     }
 
+    /* 입력칸 */
+    .stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lbl {
+      margin: 16px 0 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    #gate input:not([type="checkbox"]) {
+      margin-top: 8px;
+      padding: 15px 16px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1.5px var(--line);
+      transition: box-shadow 0.15s ease;
+    }
+
+    #gate input:not([type="checkbox"]):focus {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--main);
+    }
+
+    .inrow {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .inrow input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mini {
+      width: auto;
+      flex-shrink: 0;
+      height: 51px;
+      margin: 0;
+      padding: 0 15px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--main);
+      box-shadow: inset 0 0 0 1.5px var(--main);
+    }
+
+    .mini:disabled {
+      color: #a3a3aa;
+      box-shadow: inset 0 0 0 1.5px var(--line);
+    }
+
+    .mini.done {
+      background: var(--main);
+      color: #ffffff;
+    }
+
+    .msg {
+      min-height: 18px;
+      margin: 7px 4px 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--sub);
+      text-align: left;
+    }
+
+    .msg.ok {
+      color: #2e8b57;
+    }
+
+    .msg.bad {
+      color: #c0392b;
+    }
+
+    .code-wrap {
+      position: relative;
+    }
+
+    .timer {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--main);
+    }
+
+    /* 체크박스 (자동 로그인, 아이디 저장) */
+    .chk-row {
+      display: flex;
+      gap: 18px;
+      margin: 14px 2px 0;
+    }
+
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk input {
+      display: none;
+    }
+
+    .chk span {
+      width: 21px;
+      height: 21px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #ffffff;
+      box-shadow: inset 0 0 0 1.5px #c9c9cf;
+      transition: background 0.15s ease;
+    }
+
+    .chk input:checked + span {
+      background: var(--main);
+      box-shadow: none;
+    }
+
+    .chk input:checked + span::after {
+      content: "✓";
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* "또는" 구분선 */
+    .or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 18px;
+      font-size: 12.5px;
+      color: #a3a3aa;
+    }
+
+    .or::before,
+    .or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* 간편 로그인 동그라미 버튼 */
+    .easy {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+    }
+
+    .easy div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--sub);
+    }
+
+    .easy button {
+      width: 56px;
+      height: 56px;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .easy .kk {
+      background: #fee500;
+    }
+
+    .easy .gg {
+      background: #ffffff;
+      box-shadow: inset 0 0 0 1px #dadce0, 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    /* 가입 방법 버튼 */
     .g-btn,
-    .k-btn {
+    .k-btn,
+    .line-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
+      margin-top: 10px;
       padding: 15px;
       font-weight: 700;
       border-radius: 16px;
     }
 
     .g-btn {
-      margin-top: 28px;
       background: #ffffff;
       color: #1f1f1f;
-      box-shadow: inset 0 0 0 1px #dadce0, 0 3px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: inset 0 0 0 1px #dadce0, 0 3px 10px rgba(0, 0, 0, 0.05);
     }
 
     .k-btn {
-      position: relative;
       background: #fee500;
       color: rgba(0, 0, 0, 0.85);
-      opacity: 0.5;
-      cursor: default;
     }
 
-    .k-btn em {
-      position: absolute;
-      right: 14px;
-      font-style: normal;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 99px;
-      background: rgba(0, 0, 0, 0.12);
+    .line-btn {
+      margin-top: 0;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
     }
 
-    .ghost {
-      width: auto;
-      background: none;
-      color: var(--sub);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .gate-in .err {
-      min-height: 18px;
-      margin-top: 10px;
+    .note {
+      margin: 22px 0 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.7);
       font-size: 13px;
-      color: #c0392b;
+      line-height: 1.55;
+      color: var(--sub);
+    }
+
+    /* 프로필 만들기 */
+    .center {
+      text-align: center;
+      align-self: center;
     }
 
     .big-ava {
-      width: 100px;
-      height: 100px;
-      margin-top: 3vh;
-      font-size: 52px;
+      width: 96px;
+      height: 96px;
+      margin: 4px auto 0;
+      font-size: 50px;
       border-width: 3px;
       box-shadow: 0 12px 30px rgba(168, 80, 60, 0.2);
     }
 
     .ava-pick {
-      width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin: 24px 0 6px;
+      margin: 4px 0 4px;
     }
 
     .ava-pick button {
       aspect-ratio: 1;
       margin: 0;
       padding: 0;
-      font-size: 30px;
+      font-size: 29px;
       border-radius: 50%;
       background: #ffffff;
       box-shadow: inset 0 0 0 2.5px transparent, 0 3px 10px rgba(0, 0, 0, 0.06);
@@ -609,42 +867,33 @@
       transform: scale(1.06);
     }
 
-    #profile {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    /* 알림 한 줄 (아래쪽에 잠깐 떴다 사라짐) */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(110px + env(safe-area-inset-bottom));
+      z-index: 300;
+      max-width: 86vw;
+      padding: 11px 18px;
+      border-radius: 99px;
+      background: rgba(28, 28, 30, 0.92);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
     }
 
-    .field {
-      text-align: left;
-      margin-top: 16px;
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
-    .field label {
-      margin-left: 4px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--sub);
-    }
-
-    #gate .field input {
-      margin-top: 6px;
-      background: #ffffff;
-      box-shadow: inset 0 0 0 1.5px var(--line);
-    }
-
-    #gate .field input:focus {
-      outline: none;
-      box-shadow: inset 0 0 0 2px var(--main);
-    }
-
-    .cta {
-      margin-top: auto;
-      padding: 16px;
-      font-size: 17px;
-      border-radius: 16px;
-      box-shadow: 0 10px 24px rgba(168, 80, 60, 0.3);
+    @keyframes slide {
+      from { opacity: 0; transform: translateX(14px); }
     }
 
     /* 내 프로필 시트 (아래에서 올라옴) */
@@ -772,6 +1021,8 @@
   <nav id="n"></nav>
   <div id="gate"></div>
   <div id="sheet"></div>
+  <div id="toast" role="status"></div>
+  <div id="recap"></div>
 
   <script>
     // DOM 단축 헬퍼
@@ -853,70 +1104,228 @@
         .replace('<div class="card ">', '<div class="card ">' + by);
     };
 
-    // ===== 로그인 · 회원가입 =====
-    // me: 서버가 알려 주는 내 상태 { ready, google, email, name, profile: { nick, town, ava } }
+    // ===== 시작 · 로그인 · 회원가입 =====
+    // me: 서버가 알려 주는 내 상태
+    //   { ready, loading, anon, phone, hasPw, hasGoogle, idName, email, profile: { nick, town, ava } }
     let me = { ready: false };
-    let gate = null;          // 보이는 화면: "login" | "signup" | null
-    let gateWhy = "";         // 로그인 화면을 띄운 이유 (예: 글쓰기)
-    let gateShownOnce = false;
+    let gate = null;             // 보이는 화면: "welcome" | "login" | "join" | null
+    let gateWhy = "";            // 시작 화면에 띄울 안내 (예: 글쓰기)
+    let browsing = false;        // "둘러보기"를 눌렀는지
+    let join = { via: "id", step: "method" };   // 가입 방법과 지금 단계
     let pickAva = "🐶";
+    let checked = { id: "", nick: "" };         // 중복확인을 통과한 값
+    let timerEnd = 0;
+    let timerHandle = null;
+
     const AVAS = ["🐶", "🐱", "🐰", "🐹", "🦊", "🐻", "🐼", "🐥"];
-    const member = () => me.google && me.profile;
+    const STEPS = { id: ["phone", "account", "profile"], google: ["phone", "profile"], edit: ["profile"] };
+    const ID_RE = /^[a-z0-9]{4,16}$/;
+    const NICK_RE = /^[가-힣a-zA-Z0-9_]{2,12}$/;
+    const member = () => !!me.profile;
+
+    // 기기에 작은 값 저장 (사생활 모드에서 막혀도 멈추지 않게)
+    const store = {
+      get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+    };
+
+    // 회원이었던 기기가 아니면, 앱을 열자마자 시작 화면부터
+    if (!store.get("member")) gate = "welcome";
 
     const G_ICON = `<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>`;
-    const K_ICON = `<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.8 21l3.9-2.6c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>`;
+    const K_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.8 21l3.9-2.6c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>`;
+    const BACK_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-    function renderGate(err = "") {
-      const g = $("gate");
-      g.className = gate ? "show" : "";
-      if (!gate) {
-        g.innerHTML = "";
-        return;
+    // 로그인·가입 오류를 쉬운 말로
+    const AUTH_MSG = {
+      "auth/popup-closed-by-user": "",
+      "auth/cancelled-popup-request": "",
+      "auth/popup-blocked": "팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요.",
+      "auth/unauthorized-domain": "이 주소에서는 아직 로그인할 수 없어요.",
+      "auth/operation-not-allowed": "이 방법은 아직 준비 중이에요.",
+      "auth/network-request-failed": "인터넷 연결을 확인해 주세요.",
+      "auth/invalid-credential": "아이디 또는 비밀번호가 맞지 않아요.",
+      "auth/invalid-login-credentials": "아이디 또는 비밀번호가 맞지 않아요.",
+      "auth/wrong-password": "아이디 또는 비밀번호가 맞지 않아요.",
+      "auth/user-not-found": "아이디 또는 비밀번호가 맞지 않아요.",
+      "auth/invalid-email": "아이디 또는 비밀번호가 맞지 않아요.",
+      "auth/too-many-requests": "시도가 너무 많아요. 잠시 후 다시 해 주세요.",
+      "auth/invalid-phone-number": "휴대폰 번호를 다시 확인해 주세요.",
+      "auth/missing-phone-number": "휴대폰 번호를 입력해 주세요.",
+      "auth/quota-exceeded": "오늘 보낼 수 있는 인증문자를 다 썼어요. 내일 다시 해 주세요.",
+      "auth/billing-not-enabled": "인증문자 기능이 아직 준비 중이에요.",
+      "auth/invalid-verification-code": "인증번호가 맞지 않아요.",
+      "auth/code-expired": "인증 시간이 지났어요. 인증문자를 다시 받아 주세요.",
+      "auth/credential-already-in-use": "이미 다른 계정에 등록된 번호예요. 그 계정으로 로그인해 주세요.",
+      "auth/account-exists-with-different-credential": "이미 가입된 정보예요. 로그인해 주세요.",
+      "auth/email-already-in-use": "이미 사용 중인 아이디예요.",
+      "auth/weak-password": "비밀번호를 더 길게 만들어 주세요.",
+      "auth/captcha-check-failed": "보안 확인에 실패했어요. 다시 시도해 주세요."
+    };
+    const authMsg = e => AUTH_MSG[e && e.code] ?? "문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
+
+    // 아래쪽에 잠깐 뜨는 알림
+    function toast(text) {
+      const el = $("toast");
+      el.textContent = text;
+      el.className = "show";
+      clearTimeout(toast.h);
+      toast.h = setTimeout(() => (el.className = ""), 2400);
+    }
+
+    // 화면 안의 안내 문구 한 줄만 바꾸기 (입력한 글자는 그대로)
+    function say(id, text, kind = "") {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = "msg" + (kind ? " " + kind : "");
+    }
+
+    const topbar = to => {
+      let dots = "";
+      if (gate === "join" && join.step !== "method" && join.via !== "edit") {
+        const list = STEPS[join.via];
+        const at = list.indexOf(join.step);
+        dots = `<div class="dots">${list.map((_, n) => `<i class="${n <= at ? "on" : ""}"></i>`).join("")}</div>`;
       }
-      if (gate === "login") {
-        g.innerHTML = `
-        <div class="gate-in">
-          <img class="gate-logo" src="icon-512.png" alt="">
-          <h1>멍냥마을</h1>
-          <p class="lead">우리 동네 반려생활,<br>이웃과 함께해요</p>
+      return `<div class="topbar"><button type="button" class="back" data-go="${to}" aria-label="뒤로">${BACK_ICON}</button>${dots}</div>`;
+    };
+
+    const screens = {
+      // 1) 처음 화면: 회원가입 / 로그인 / 둘러보기
+      welcome: () => `
+        <div class="gate-in welcome">
+          <img class="gate-logo" src="icon-512.png" alt="멍냥마을">
+          <h1>우리 동네 반려생활,<br><em>멍냥마을</em></h1>
+          <p class="lead">중고 거래부터 유기동물 분양까지,<br>지금 이웃과 함께 시작해 보세요!</p>
           ${gateWhy ? `<div class="why">${esc(gateWhy)}</div>` : ""}
-          <div class="perks">
-            <div class="perk"><span>🛍️</span><div>동네 중고거래<small>수수료 없이 이웃과 사고팔기</small></div></div>
-            <div class="perk"><span>🐾</span><div>유기동물 무료 분양<small>가족을 기다리는 아이들</small></div></div>
-            <div class="perk"><span>💬</span><div>이웃 채팅<small>산책 친구, 동네 소식</small></div></div>
+          <div class="actions">
+            <button type="button" class="cta" data-go="join">회원가입</button>
+            <p class="foot">이미 계정이 있나요?<button type="button" data-go="login">로그인</button></p>
+            <button type="button" class="ghost" data-go="browse">둘러보기</button>
           </div>
-          <button type="button" class="g-btn" data-login="google">${G_ICON}Google로 계속하기</button>
-          <button type="button" class="k-btn" disabled>${K_ICON}카카오로 계속하기<em>준비 중</em></button>
-          <div class="err">${esc(err)}</div>
-          <button type="button" class="ghost" data-gate-close="1">먼저 둘러볼게요</button>
+        </div>`,
+
+      // 2) 로그인: 아이디·비밀번호, 자동 로그인, 간편 로그인
+      login: () => {
+        const savedId = store.get("savedId") || "";
+        const auto = store.get("autoLogin") !== "0";
+        return `
+        <div class="gate-in left">
+          ${topbar("welcome")}
+          <h2 class="screen-title">반가워요! 🐾<br>멍냥마을에 로그인해 주세요</h2>
+          <form id="loginForm" class="stack">
+            <input name="id" placeholder="아이디" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(savedId)}">
+            <input name="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+            <div class="chk-row">
+              <label class="chk"><input type="checkbox" name="auto" ${auto ? "checked" : ""}><span></span>자동 로그인</label>
+              <label class="chk"><input type="checkbox" name="save" ${savedId ? "checked" : ""}><span></span>아이디 저장</label>
+            </div>
+            <div class="msg bad" id="loginMsg"></div>
+            <button type="submit" class="cta">로그인</button>
+          </form>
+          <div class="or">간편 로그인</div>
+          <div class="easy">
+            <div><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인">${K_ICON}</button>카카오</div>
+            <div><button type="button" class="gg" data-social="google" aria-label="Google로 로그인">${G_ICON}</button>Google</div>
+          </div>
+          <p class="foot" style="margin-top:auto;padding-top:28px">아직 회원이 아니신가요?<button type="button" data-go="join">회원가입</button></p>
         </div>`;
-        return;
-      }
-      // 회원가입(처음) 또는 프로필 수정
-      const p = me.profile || {};
-      const fresh = !me.profile;
-      g.innerHTML = `
-        <div class="gate-in">
+      },
+
+      // 3) 회원가입: 방법 고르기 → (휴대폰 인증 → 아이디·비번) → 프로필
+      join: () => joinScreens[join.step]()
+    };
+
+    const joinScreens = {
+      method: () => `
+        <div class="gate-in left">
+          ${topbar("welcome")}
+          <h2 class="screen-title">멍냥마을 회원가입</h2>
+          <p class="screen-sub">간편 가입으로 빠르게 시작하거나,<br>아이디를 만들어 가입할 수 있어요.</p>
+          <button type="button" class="k-btn" data-social="kakao">${K_ICON}카카오로 가입하기</button>
+          <button type="button" class="g-btn" data-social="google">${G_ICON}Google로 가입하기</button>
+          <div class="or">또는</div>
+          <button type="button" class="line-btn" data-go="join-id">아이디로 가입하기</button>
+          <div class="msg bad" id="joinMsg"></div>
+          <p class="note">🔒 어떤 방법으로 가입해도 <b>휴대폰 인증</b>과 <b>닉네임 설정</b>을 해요. 믿을 수 있는 동네 이웃만 모이도록요.</p>
+          <p class="foot" style="margin-top:auto;padding-top:28px">이미 계정이 있나요?<button type="button" data-go="login">로그인</button></p>
+        </div>`,
+
+      phone: () => `
+        <div class="gate-in left">
+          ${topbar("join")}
+          <h2 class="screen-title">휴대폰 번호를<br>인증해 주세요</h2>
+          <p class="screen-sub">이웃 간 믿을 수 있는 거래를 위해 필요해요.<br>번호는 다른 사람에게 보이지 않아요.</p>
+          <form id="phoneForm" class="stack">
+            <div class="inrow">
+              <input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (- 없이)" autocomplete="tel">
+              <button type="submit" class="mini" id="sendBtn">인증문자 받기</button>
+            </div>
+          </form>
+          <form id="codeForm" class="stack" hidden>
+            <div class="code-wrap">
+              <input name="code" inputmode="numeric" maxlength="6" placeholder="인증번호 6자리" autocomplete="one-time-code">
+              <span class="timer" id="timer"></span>
+            </div>
+            <div class="msg" id="phoneMsg"></div>
+            <button type="submit" class="cta">인증하기</button>
+          </form>
+          <div class="msg" id="phoneMsg0"></div>
+        </div>`,
+
+      account: () => `
+        <div class="gate-in left">
+          ${topbar("join")}
+          <h2 class="screen-title">로그인에 쓸<br>아이디와 비밀번호를 정해 주세요</h2>
+          <form id="accountForm" class="stack">
+            <label class="lbl" for="jid">아이디</label>
+            <div class="inrow">
+              <input id="jid" name="id" placeholder="영문 소문자·숫자 4~16자" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false">
+              <button type="button" class="mini" data-check="id">중복확인</button>
+            </div>
+            <div class="msg" id="idMsg"></div>
+            <label class="lbl" for="jpw">비밀번호</label>
+            <input id="jpw" name="pw" type="password" placeholder="영문·숫자 포함 8자 이상" autocomplete="new-password">
+            <input name="pw2" type="password" placeholder="비밀번호 확인" autocomplete="new-password">
+            <div class="msg" id="pwMsg"></div>
+            <button type="submit" class="cta">다음</button>
+          </form>
+        </div>`,
+
+      profile: () => {
+        const edit = join.via === "edit";
+        const p = me.profile || {};
+        return `
+        <div class="gate-in left">
+          ${topbar(edit ? "close" : "join")}
           <div class="ava big-ava" id="bigAva">${esc(pickAva)}</div>
-          <h2>${fresh ? "반가워요! 👋" : "프로필 수정"}</h2>
-          <p class="lead">${fresh ? "이웃들에게 보여 줄 프로필을 만들어 주세요" : "닉네임, 동네, 캐릭터를 바꿀 수 있어요"}</p>
+          <h2 class="screen-title center">${edit ? "프로필 수정" : "마지막이에요! 🎉"}</h2>
+          <p class="screen-sub center">${edit ? "닉네임, 동네, 캐릭터를 바꿀 수 있어요" : "이웃들에게 보여 줄 프로필을 만들어 주세요"}</p>
           <div class="ava-pick">
             ${AVAS.map(a => `<button type="button" class="${a === pickAva ? "on" : ""}" data-ava="${a}" aria-label="캐릭터 ${a}">${a}</button>`).join("")}
           </div>
-          <form id="profile">
-            <div class="field">
-              <label for="pnick">닉네임</label>
-              <input id="pnick" name="nick" maxlength="12" placeholder="2~12자" value="${esc(p.nick || (me.name || "").slice(0, 12))}" required>
+          <form id="profileForm" class="stack">
+            <label class="lbl" for="pnick">닉네임</label>
+            <div class="inrow">
+              <input id="pnick" name="nick" maxlength="12" placeholder="한글·영문·숫자 2~12자" value="${esc(p.nick || "")}" autocomplete="off">
+              <button type="button" class="mini${edit ? " done" : ""}" data-check="nick">${edit ? "확인됨" : "중복확인"}</button>
             </div>
-            <div class="field">
-              <label for="ptown">우리 동네</label>
-              <input id="ptown" name="town" maxlength="20" placeholder="예: 해운대구 우동" value="${esc(p.town || "")}" required>
-            </div>
-            <div class="err">${esc(err)}</div>
-            <button type="submit" class="cta">${fresh ? "멍냥마을 시작하기" : "저장하기"}</button>
-            ${fresh ? "" : '<button type="button" class="ghost" data-gate-close="1" style="align-self:center">취소</button>'}
+            <div class="msg" id="nickMsg"></div>
+            <label class="lbl" for="ptown">우리 동네</label>
+            <input id="ptown" name="town" maxlength="20" placeholder="예: 해운대구 우동" value="${esc(p.town || "")}">
+            <div class="msg bad" id="profMsg"></div>
+            <button type="submit" class="cta">${edit ? "저장하기" : "멍냥마을 시작하기"}</button>
           </form>
         </div>`;
+      }
+    };
+
+    function renderGate() {
+      const g = $("gate");
+      g.className = gate ? "show" : "";
+      g.innerHTML = gate ? screens[gate]() : "";
+      g.scrollTop = 0;
     }
 
     function openGate(kind, why = "") {
@@ -924,6 +1333,253 @@
       gateWhy = why;
       renderGate();
     }
+
+    // 가입 다음 단계로 (이미 끝낸 단계는 건너뜀)
+    function nextStep() {
+      const s = app.auth ? app.auth.info() : {};
+      const done = {
+        phone: s.phone,
+        account: s.hasPw,
+        profile: join.via !== "edit" && !!me.profile
+      };
+      join.step = STEPS[join.via].find(x => !done[x]) || null;
+      checked = { id: "", nick: join.via === "edit" && me.profile ? me.profile.nick : "" };
+      stopTimer();
+      if (!join.step) gate = null;
+      else gate = "join";
+      renderGate();
+    }
+
+    // 회원가입 시작 (방법: "id" | "google" | "edit")
+    function startJoin(via) {
+      join = { via, step: null };
+      pickAva = via === "edit" && me.profile ? me.profile.ava : AVAS[0];
+      nextStep();
+    }
+
+    // 인증번호 남은 시간
+    function startTimer() {
+      stopTimer();
+      timerEnd = Date.now() + 180000;
+      const tick = () => {
+        const left = Math.max(0, Math.round((timerEnd - Date.now()) / 1000));
+        const el = $("timer");
+        if (el) el.textContent = left ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "시간 초과";
+        if (!left) stopTimer();
+      };
+      tick();
+      timerHandle = setInterval(tick, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerHandle);
+      timerHandle = null;
+    }
+
+    // 소셜 로그인·가입 (지금은 구글만, 카카오는 준비 중)
+    async function social(kind, btn) {
+      if (kind === "kakao") return toast("카카오 로그인은 곧 열려요. 조금만 기다려 주세요! 🐾");
+      if (!app.auth) return toast("서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요.");
+      const msgId = gate === "login" ? "loginMsg" : "joinMsg";
+      btn.disabled = true;
+      try {
+        const r = await app.auth.google(store.get("autoLogin") !== "0");
+        if (r.hasProfile) {
+          gate = null;
+          renderGate();
+          toast("로그인했어요. 반가워요! 🐾");
+        } else {
+          if (gate === "login") toast("처음 오셨네요! 가입을 마저 해 주세요.");
+          startJoin("google");
+        }
+      } catch (err) {
+        console.warn("구글 로그인 실패:", err);
+        btn.disabled = false;
+        say(msgId, authMsg(err), "bad");
+      }
+    }
+
+    // 아이디·닉네임 중복확인
+    async function check(kind, btn) {
+      const input = $(kind === "id" ? "jid" : "pnick");
+      const msgId = kind === "id" ? "idMsg" : "nickMsg";
+      const v = input.value.trim();
+      if (kind === "id" && !ID_RE.test(v)) return say(msgId, "영문 소문자와 숫자로 4~16자로 만들어 주세요.", "bad");
+      if (kind === "nick" && !NICK_RE.test(v)) return say(msgId, "한글·영문·숫자로 2~12자로 만들어 주세요. (띄어쓰기 없이)", "bad");
+      if (!app.auth) return say(msgId, "서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요.", "bad");
+      btn.disabled = true;
+      try {
+        const ok = kind === "id" ? await app.auth.checkId(v) : await app.auth.checkNick(v);
+        checked[kind] = ok ? v : "";
+        btn.classList.toggle("done", ok);
+        btn.textContent = ok ? "확인됨" : "중복확인";
+        say(msgId, ok
+          ? (kind === "id" ? "사용할 수 있는 아이디예요." : "멋진 닉네임이에요!")
+          : (kind === "id" ? "이미 사용 중인 아이디예요." : "이미 누가 쓰고 있는 닉네임이에요."), ok ? "ok" : "bad");
+      } catch (err) {
+        console.warn("중복확인 실패:", err);
+        say(msgId, "확인에 실패했어요. 잠시 후 다시 해 주세요.", "bad");
+      }
+      btn.disabled = false;
+    }
+
+    // 버튼 누르기
+    $("gate").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const { go, ava, check: chk } = b.dataset;
+      if (go === "browse" || go === "close") {
+        if (go === "browse") browsing = true;
+        gate = null;
+        renderGate();
+      } else if (go === "welcome") {
+        openGate("welcome");
+      } else if (go === "login") {
+        openGate("login");
+      } else if (go === "join") {
+        stopTimer();
+        join = { via: "id", step: "method" };
+        openGate("join");
+      } else if (go === "join-id") {
+        startJoin("id");
+      }
+      if (b.dataset.social) social(b.dataset.social, b);
+      if (ava) {
+        pickAva = ava;
+        $("bigAva").textContent = ava;
+        document.querySelectorAll(".ava-pick button").forEach(x => x.classList.toggle("on", x.dataset.ava === ava));
+      }
+      if (chk) check(chk, b);
+    });
+
+    // 아이디·닉네임을 고치면 중복확인을 다시
+    $("gate").addEventListener("input", e => {
+      const name = e.target.name;
+      if (name !== "id" && name !== "nick") return;
+      if (e.target.closest("#loginForm")) return;
+      const btn = e.target.closest(".inrow")?.querySelector(".mini");
+      const same = checked[name] && e.target.value.trim() === checked[name];
+      if (btn) {
+        btn.classList.toggle("done", !!same);
+        btn.textContent = same ? "확인됨" : "중복확인";
+      }
+      if (!same) say(name === "id" ? "idMsg" : "nickMsg", "");
+    });
+
+    // 입력 폼 보내기
+    $("gate").addEventListener("submit", async e => {
+      e.preventDefault();
+      const form = e.target;
+      const f = new FormData(form);
+      const btn = form.querySelector("button[type=submit]");
+      const val = k => String(f.get(k) || "").trim();
+
+      // 로그인
+      if (form.id === "loginForm") {
+        const id = val("id").toLowerCase();
+        const pw = String(f.get("pw") || "");
+        const auto = !!f.get("auto");
+        if (!id || !pw) return say("loginMsg", "아이디와 비밀번호를 입력해 주세요.", "bad");
+        if (!app.auth) return say("loginMsg", "서버에 연결하는 중이에요. 잠시 후 다시 해 주세요.", "bad");
+        store.set("autoLogin", auto ? "1" : "0");
+        store.set("savedId", f.get("save") ? id : null);
+        btn.disabled = true;
+        try {
+          await app.auth.loginId(id, pw, auto);
+          toast("로그인했어요. 반가워요! 🐾");
+        } catch (err) {
+          console.warn("로그인 실패:", err);
+          say("loginMsg", authMsg(err), "bad");
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      // 휴대폰: 인증문자 받기
+      if (form.id === "phoneForm") {
+        const phone = val("phone").replace(/\D/g, "");
+        if (!/^01[016789]\d{7,8}$/.test(phone)) return say("phoneMsg0", "휴대폰 번호를 다시 확인해 주세요. 예: 01012345678", "bad");
+        if (!app.auth) return say("phoneMsg0", "서버에 연결하는 중이에요. 잠시 후 다시 해 주세요.", "bad");
+        btn.disabled = true;
+        say("phoneMsg0", "인증문자를 보내는 중이에요…");
+        try {
+          await app.auth.sendCode(phone);
+          $("codeForm").hidden = false;
+          btn.textContent = "다시 받기";
+          say("phoneMsg0", "");
+          say("phoneMsg", "인증문자를 보냈어요. 3분 안에 입력해 주세요.", "ok");
+          startTimer();
+          $("codeForm").querySelector("input").focus();
+        } catch (err) {
+          console.warn("인증문자 실패:", err);
+          say("phoneMsg0", authMsg(err), "bad");
+        }
+        btn.disabled = false;
+        return;
+      }
+
+      // 휴대폰: 인증번호 확인
+      if (form.id === "codeForm") {
+        const code = val("code").replace(/\D/g, "");
+        if (code.length !== 6) return say("phoneMsg", "인증번호 6자리를 입력해 주세요.", "bad");
+        if (timerHandle === null) return say("phoneMsg", "인증 시간이 지났어요. 인증문자를 다시 받아 주세요.", "bad");
+        btn.disabled = true;
+        try {
+          await app.auth.confirmCode(code);
+          toast("휴대폰 인증 완료! ✓");
+          nextStep();
+        } catch (err) {
+          console.warn("인증 실패:", err);
+          say("phoneMsg", authMsg(err), "bad");
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      // 아이디·비밀번호 만들기
+      if (form.id === "accountForm") {
+        const id = val("id");
+        const pw = String(f.get("pw") || "");
+        const pw2 = String(f.get("pw2") || "");
+        if (!ID_RE.test(id)) return say("idMsg", "영문 소문자와 숫자로 4~16자로 만들어 주세요.", "bad");
+        if (checked.id !== id) return say("idMsg", "아이디 중복확인을 해 주세요.", "bad");
+        if (pw.length < 8 || !/[a-zA-Z]/.test(pw) || !/\d/.test(pw)) return say("pwMsg", "비밀번호는 영문과 숫자를 넣어 8자 이상으로 해 주세요.", "bad");
+        if (pw !== pw2) return say("pwMsg", "비밀번호가 서로 달라요.", "bad");
+        say("pwMsg", "");
+        btn.disabled = true;
+        try {
+          await app.auth.linkId(id, pw);
+          store.set("savedId", id);
+          nextStep();
+        } catch (err) {
+          console.warn("아이디 만들기 실패:", err);
+          say(err.code === "auth/email-already-in-use" ? "idMsg" : "pwMsg", authMsg(err), "bad");
+          btn.disabled = false;
+        }
+        return;
+      }
+
+      // 프로필 만들기 / 수정
+      if (form.id === "profileForm") {
+        const nick = val("nick");
+        const town = val("town");
+        if (!NICK_RE.test(nick)) return say("nickMsg", "한글·영문·숫자로 2~12자로 만들어 주세요. (띄어쓰기 없이)", "bad");
+        if (checked.nick !== nick) return say("nickMsg", "닉네임 중복확인을 해 주세요.", "bad");
+        if (!town) return say("profMsg", "우리 동네를 적어 주세요.", "bad");
+        const edit = join.via === "edit";
+        btn.disabled = true;
+        try {
+          await app.auth.saveProfile({ nick, town, ava: pickAva }, me.profile && me.profile.nick);
+          gate = null;
+          renderGate();
+          toast(edit ? "프로필을 저장했어요." : `${nick}님, 멍냥마을에 오신 걸 환영해요! 🎉`);
+        } catch (err) {
+          console.warn("프로필 저장 실패:", err);
+          say("profMsg", "저장에 실패했어요. 닉네임을 다시 확인하고 시도해 주세요.", "bad");
+          btn.disabled = false;
+        }
+      }
+    });
 
     // 내 프로필 시트
     function openSheet() {
@@ -935,7 +1591,7 @@
           <div class="ava big-ava">${esc(p.ava)}</div>
           <b class="sheet-nick">${esc(p.nick)}</b>
           <p>📍 ${esc(p.town)}</p>
-          <p style="font-size:12.5px">${esc(me.email || "")}</p>
+          <p style="font-size:12.5px">${me.idName ? "아이디 " + esc(me.idName) : esc(me.email || "")}</p>
           <button type="button" data-edit-profile="1" style="margin-top:18px">프로필 수정</button>
           <button type="button" class="out" data-logout="1">로그아웃</button>
         </div>`;
@@ -946,16 +1602,6 @@
       $("sheet").className = "";
       $("sheet").innerHTML = "";
     }
-
-    // 로그인 실패 이유를 쉬운 말로
-    const loginErr = e => ({
-      "auth/popup-closed-by-user": "",
-      "auth/cancelled-popup-request": "",
-      "auth/popup-blocked": "팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요.",
-      "auth/unauthorized-domain": "이 주소에서는 아직 로그인할 수 없어요. (Firebase 승인된 도메인 확인 필요)",
-      "auth/operation-not-allowed": "구글 로그인이 아직 켜져 있지 않아요. (Firebase 설정 확인 필요)",
-      "auth/network-request-failed": "인터넷 연결을 확인해 주세요."
-    })[e.code] ?? "로그인에 실패했어요. 잠시 후 다시 시도해 주세요.";
 
     // 카테고리별 안내 데이터
     const info = {
@@ -1064,10 +1710,10 @@
         .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🔍" : "📸"} ${v}</button>`)
         .join("");
 
-      $("mebox").innerHTML = !me.ready ? ""
+      $("mebox").innerHTML = !me.ready || me.loading ? ""
         : member()
           ? `<button type="button" class="me-chip" data-sheet="1"><span class="ava">${esc(me.profile.ava)}</span>${esc(me.profile.nick)}</button>`
-          : `<button type="button" class="me-chip login" data-gate="${me.google ? "signup" : "login"}">로그인</button>`;
+          : `<button type="button" class="me-chip login" data-gate="1">로그인</button>`;
 
       $("m").innerHTML = tabs[cur]();
       drawnTab = cur;
@@ -1086,44 +1732,25 @@
     document.addEventListener("click", e => {
       const btn = e.target.closest("button");
       if (!btn) return;
-      const { t, k, v, l, g, edit, cancel, del, login, gateClose, sheet, sheetClose, logout, editProfile } = btn.dataset;
-      const pick = btn.dataset.ava;
-      const openKind = btn.dataset.gate;
+      if (btn.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
+      const { t, k, v, l, g, edit, cancel, del, sheet, sheetClose, logout, editProfile } = btn.dataset;
 
-      // 로그인 · 회원가입 · 프로필
-      if (login === "google" && app.auth) {
-        btn.disabled = true;
-        app.auth.google().catch(err => {
-          console.warn("로그인 실패:", err);
-          renderGate(loginErr(err));
-        });
-      }
-      if (gateClose) {
-        if (gate === "login") {
-          try { localStorage.setItem("skipLogin", "1"); } catch (err) {}
-        }
-        gate = null;
-        renderGate();
-      }
-      if (openKind) {
-        if (openKind === "signup") pickAva = AVAS[0];
-        openGate(openKind);
-      }
-      if (pick) {
-        pickAva = pick;
-        $("bigAva").textContent = pick;
-        document.querySelectorAll(".ava-pick button").forEach(b => b.classList.toggle("on", b.dataset.ava === pick));
+      // 헤더의 로그인 버튼 · 내 프로필 시트
+      if (btn.dataset.gate) {
+        if (me.anon === false && !member()) startJoin(me.hasGoogle ? "google" : "id");
+        else openGate("welcome");
       }
       if (sheet) openSheet();
       if (sheetClose) closeSheet();
       if (editProfile) {
         closeSheet();
-        pickAva = me.profile.ava;
-        openGate("signup");
+        startJoin("edit");
       }
       if (logout && app.auth) {
         closeSheet();
-        app.auth.logout().catch(err => console.warn("로그아웃 실패:", err));
+        app.auth.logout()
+          .then(() => toast("로그아웃했어요."))
+          .catch(err => console.warn("로그아웃 실패:", err));
       }
 
       if (edit) {
@@ -1172,28 +1799,31 @@
       setData: (k, v) => { d[k] = v; draw(); },
       // 로그인 상태가 바뀔 때마다 서버 쪽에서 부름
       setMe: m => {
-        const hadProfile = !!me.profile;
         me = { ...m, ready: true };
-        if (me.google && me.profile && !hadProfile && gate === "signup") {
-          // 방금 회원가입을 마침 → 회원가입 화면 닫기
-          gate = null;
-        } else if (me.google && !me.profile) {
-          // 구글 로그인은 했는데 프로필이 없음 → 회원가입 화면
-          if (gate !== "signup") {
-            pickAva = AVAS[0];
-            gate = "signup";
-          }
-        } else if (me.google && gate === "login") {
-          gate = null;
-        } else if (!me.google && gate === "signup") {
-          gate = null;
-        } else if (!me.google && !gateShownOnce) {
-          // 처음 열었을 때 한 번만 로그인 화면 (둘러보기를 고른 적 있으면 생략)
-          let skip = false;
-          try { skip = !!localStorage.getItem("skipLogin"); } catch (err) {}
-          if (!skip) gate = "login";
+        if (me.loading) {
+          draw();
+          return;
         }
-        gateShownOnce = true;
+        // 직전에 확정된 상태와 비교 (불러오는 중 상태는 건너뜀)
+        const first = !app.settled;
+        const had = !!app.hadProfile;
+        app.settled = true;
+        app.hadProfile = !!me.profile;
+        store.set("member", me.profile ? "1" : null);
+        if (me.profile) {
+          // 회원: 시작·로그인 화면은 닫고, 방금 가입을 마쳤으면 가입 화면도 닫기
+          if (gate === "welcome" || gate === "login" || (gate === "join" && join.via !== "edit" && !had)) gate = null;
+        } else if (!me.anon) {
+          // 로그인은 했는데 가입을 덜 마침 → 남은 단계로
+          if (gate !== "join" && !browsing) {
+            startJoin(me.hasGoogle ? "google" : "id");
+            draw();
+            return;
+          }
+        } else if ((first || had) && !browsing && gate === null) {
+          // 회원 기록이 남은 기기인데 로그인이 풀렸거나, 방금 로그아웃 → 시작 화면
+          gate = "welcome";
+        }
         renderGate();
         draw();
       }
@@ -1205,34 +1835,12 @@
       const form = e.target;
       const f = new FormData(form);
 
-      // 회원가입 / 프로필 저장
-      if (form.id === "profile") {
-        const nick = String(f.get("nick") || "").trim().slice(0, 12);
-        const town = String(f.get("town") || "").trim().slice(0, 20);
-        if (nick.length < 2) return renderGateErr("닉네임은 2자 이상으로 해 주세요.");
-        if (!town) return renderGateErr("동네를 적어 주세요.");
-        const btn = form.querySelector("button[type=submit]");
-        btn.disabled = true;
-        try {
-          await app.auth.saveProfile({ nick, town, ava: pickAva });
-          gate = null;
-          renderGate();
-        } catch (err) {
-          console.warn("프로필 저장 실패:", err);
-          renderGateErr("저장에 실패했어요. 잠시 후 다시 시도해 주세요.");
-          btn.disabled = false;
-        }
-        return;
-      }
+      if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
 
       // 글쓰기는 회원만
       if (!form.dataset.id && app.remote && !member()) {
-        if (me.google) {
-          pickAva = AVAS[0];
-          openGate("signup");
-        } else {
-          openGate("login", "글을 올리려면 로그인해 주세요 🐾");
-        }
+        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        else openGate("welcome", "글을 올리려면 회원가입이나 로그인을 해 주세요 🐾");
         return;
       }
 
@@ -1286,13 +1894,8 @@
       }
     });
 
-    // 프로필 화면 에러 문구만 바꾸기 (입력한 글자는 그대로)
-    function renderGateErr(msg) {
-      const box = document.querySelector("#gate .err");
-      if (box) box.textContent = msg;
-    }
-
     // 초기 렌더링 실행
+    renderGate();
     draw();
 
     // 홈 화면 앱(PWA) 등록
@@ -1320,16 +1923,23 @@
       const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
       const {
         getAuth, signInAnonymously, onAuthStateChanged, signOut,
-        GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential
+        GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential,
+        EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword,
+        RecaptchaVerifier, linkWithPhoneNumber,
+        setPersistence, browserLocalPersistence, browserSessionPersistence
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
       const {
-        getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc,
+        getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, getDoc, doc, writeBatch,
         query, orderBy, limit, onSnapshot, serverTimestamp
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
       const fb = initializeApp(firebaseConfig);
       const auth = getAuth(fb);
+      auth.languageCode = "ko";   // 인증문자·구글 창을 한국어로
       const db = getFirestore(fb);
+
+      // 아이디는 Firebase 안에서 "아이디@meongnyang.app" 형태로 저장 (메일은 보내지 않음)
+      const ID_DOMAIN = "@meongnyang.app";
 
       // 각 칸 이름 (서버 저장 형식 ↔ 화면 형식)
       const shape = {
@@ -1338,34 +1948,44 @@
         chat: { keys: ["text"], order: "asc", max: 100 }
       };
 
-      let stops = [];      // 지금 듣고 있는 실시간 구독들 (사용자가 바뀌면 끊고 다시)
-      let profile = null;  // 내 프로필 { nick, town, ava }
+      let stops = [];          // 지금 듣고 있는 실시간 구독들 (사용자가 바뀌면 끊고 다시)
+      let profile = null;      // 내 프로필 { nick, town, ava }
+      let profileReady = false;
+
+      // 지금 로그인한 사람의 상태 (가입 단계 계산용)
+      function info() {
+        const u = auth.currentUser;
+        const ps = (u?.providerData || []).map(p => p.providerId);
+        const pwEmail = (u?.providerData || []).find(p => p.providerId === "password")?.email || "";
+        return {
+          anon: !!u?.isAnonymous,
+          phone: !!u?.phoneNumber,
+          hasPw: ps.includes("password"),
+          hasGoogle: ps.includes("google.com"),
+          idName: pwEmail.endsWith(ID_DOMAIN) ? pwEmail.slice(0, -ID_DOMAIN.length) : "",
+          email: ps.includes("google.com") ? (u?.email || "") : ""
+        };
+      }
+      const tell = () => app.setMe({ ...info(), loading: !profileReady, profile });
 
       // 접속한 사용자 기준으로 화면 데이터와 내 정보를 연결
       function watch(user) {
         stops.forEach(stop => stop());
         stops = [];
         profile = null;
-        const google = !user.isAnonymous;
-        const tell = () => app.setMe({
-          google,
-          email: user.email || "",
-          name: user.displayName || "",
-          profile
-        });
+        profileReady = false;
+        tell();
 
-        // 내 프로필 (구글 로그인한 사람만)
-        if (google) {
-          stops.push(onSnapshot(doc(db, "users", user.uid), snap => {
-            profile = snap.exists() ? snap.data() : null;
-            tell();
-          }, err => {
-            console.warn("프로필 불러오기 실패:", err);
-            tell();
-          }));
-        } else {
+        // 내 프로필
+        stops.push(onSnapshot(doc(db, "users", user.uid), snap => {
+          profile = snap.exists() ? snap.data() : null;
+          profileReady = true;
           tell();
-        }
+        }, err => {
+          console.warn("프로필 불러오기 실패:", err);
+          profileReady = true;
+          tell();
+        }));
 
         // 실시간 구독: 누가 글을 올리면 모두의 화면이 바로 바뀜
         for (const [kind, s] of Object.entries(shape)) {
@@ -1403,36 +2023,99 @@
         };
       }
 
+      // 보이지 않는 보안 확인(reCAPTCHA) — 인증문자를 자동으로 마구 보내지 못하게
+      let verifier = null;
+      let confirmation = null;
+      const getVerifier = () => verifier || (verifier = new RecaptchaVerifier(auth, "recap", { size: "invisible" }));
+      const toE164 = digits => "+82" + digits.replace(/^0/, "");   // 01012345678 → +821012345678
+
+      const refresh = async () => {
+        await auth.currentUser.getIdToken(true);   // 바뀐 정보가 담긴 새 출입증
+        tell();
+      };
+
       app.auth = {
-        // 구글 로그인: 익명으로 쓰던 계정에 구글을 이어 붙여서, 그동안 쓴 글이 계속 "내 글"로 남음
-        google: async () => {
+        info,
+
+        // 중복확인
+        checkId: async id => !(await getDoc(doc(db, "usernames", id))).exists(),
+        checkNick: async nick => {
+          const snap = await getDoc(doc(db, "nicknames", nick.toLowerCase()));
+          return !snap.exists() || snap.get("uid") === auth.currentUser?.uid;
+        },
+
+        // 휴대폰 인증: 지금 계정에 번호를 이어 붙임 (한 번호는 한 계정에만)
+        sendCode: async digits => {
+          try {
+            confirmation = await linkWithPhoneNumber(auth.currentUser, toE164(digits), getVerifier());
+          } catch (e) {
+            try { verifier?.clear(); } catch (_) {}
+            verifier = null;
+            throw e;
+          }
+        },
+        confirmCode: async code => {
+          await confirmation.confirm(code);
+          await refresh();
+        },
+
+        // 아이디·비밀번호를 지금 계정에 이어 붙이고, 아이디 자리를 차지
+        linkId: async (id, pw) => {
+          const u = auth.currentUser;
+          await linkWithCredential(u, EmailAuthProvider.credential(id + ID_DOMAIN, pw));
+          await u.getIdToken(true);
+          await setDoc(doc(db, "usernames", id), { uid: u.uid });
+          tell();
+        },
+
+        // 아이디로 로그인 (자동 로그인을 끄면 브라우저를 닫을 때 로그아웃)
+        loginId: async (id, pw, keep) => {
+          await setPersistence(auth, keep ? browserLocalPersistence : browserSessionPersistence);
+          await signInWithEmailAndPassword(auth, id + ID_DOMAIN, pw);
+        },
+
+        // 구글: 가입 중인 계정이면 이어 붙이고, 이미 가입한 구글이면 그 계정으로 로그인
+        google: async keep => {
+          await setPersistence(auth, keep ? browserLocalPersistence : browserSessionPersistence);
           const provider = new GoogleAuthProvider();
           provider.setCustomParameters({ prompt: "select_account" });
           const cur = auth.currentUser;
-          if (cur && cur.isAnonymous) {
+          if (cur && !info().hasGoogle && !profile) {
             try {
               await linkWithPopup(cur, provider);
-              await cur.getIdToken(true);   // 이메일이 담긴 새 출입증 받기
-              watch(cur);
-              return;
+              await refresh();
             } catch (e) {
-              // 이미 가입한 구글 계정이면 그 계정으로 로그인
               if (e.code !== "auth/credential-already-in-use") throw e;
-              const cred = GoogleAuthProvider.credentialFromError(e);
-              await signInWithCredential(auth, cred);
-              return;
+              await signInWithCredential(auth, GoogleAuthProvider.credentialFromError(e));
             }
+          } else {
+            await signInWithPopup(auth, provider);
           }
-          await signInWithPopup(auth, provider);
+          const snap = await getDoc(doc(db, "users", auth.currentUser.uid));
+          return { hasProfile: snap.exists() };
         },
-        // 로그아웃하면 다시 익명(둘러보기)으로
-        logout: () => signOut(auth),
-        saveProfile: p => setDoc(doc(db, "users", auth.currentUser.uid), p)
+
+        // 프로필 저장: 닉네임 자리 차지 + 예전 닉네임 자리 비우기를 한 번에
+        saveProfile: async (p, oldNick) => {
+          const uid = auth.currentUser.uid;
+          const key = p.nick.toLowerCase();
+          const oldKey = oldNick ? oldNick.toLowerCase() : "";
+          const b = writeBatch(db);
+          b.set(doc(db, "users", uid), p);
+          if (key !== oldKey) {
+            b.set(doc(db, "nicknames", key), { uid });
+            if (oldKey) b.delete(doc(db, "nicknames", oldKey));
+          }
+          await b.commit();
+        },
+
+        // 로그아웃하면 다시 손님(익명)으로
+        logout: () => signOut(auth)
       };
 
       onAuthStateChanged(auth, user => {
         if (user) watch(user);
-        // 아무도 접속 안 한 상태면 익명으로 접속 (글 보기용)
+        // 아무도 접속 안 한 상태면 손님(익명)으로 접속 (글 보기용)
         else signInAnonymously(auth).catch(e => console.warn("익명 접속 실패:", e));
       });
     }

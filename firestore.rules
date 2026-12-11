@@ -9,10 +9,18 @@ service cloud.firestore {
         && request.resource.data[f].size() <= max;
     }
 
-    // 회원: 구글로 로그인하고 프로필을 만든 사람
+    // 닉네임: 한글·영문·숫자·_ 2~12자
+    function okNick(n) {
+      return n is string && n.matches('^[가-힣a-zA-Z0-9_]{2,12}$');
+    }
+
+    function path(col, id) {
+      return /databases/$(database)/documents/$(col)/$(id);
+    }
+
+    // 회원: 휴대폰 인증 + 아이디나 구글로 가입하고 프로필까지 만든 사람
     function member() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+      return request.auth != null && exists(path("users", request.auth.uid));
     }
 
     // 새 글 공통 조건: 회원만, 글쓴이 = 나, 작성 시간 = 서버 시간, 닉네임·캐릭터 포함
@@ -36,14 +44,39 @@ service cloud.firestore {
       return request.auth != null && resource.data.uid == request.auth.uid;
     }
 
-    // 회원 프로필: 누구나 보기, 내 프로필만 만들고 고치기 (구글 로그인 필요)
+    // 회원 프로필: 누구나 보기
+    // 만들고 고치기: 나만, 휴대폰 인증 + (아이디 또는 구글) 필수, 닉네임 자리를 내가 차지하고 있어야 함
     match /users/{uid} {
       allow read: if true;
       allow create, update: if request.auth != null
         && request.auth.uid == uid
+        && request.auth.token.get("phone_number", null) is string
         && request.auth.token.get("email", null) is string
-        && okText("nick", 12) && okText("town", 20) && okText("ava", 8)
-        && request.resource.data.keys().hasOnly(["nick", "town", "ava"]);
+        && okNick(request.resource.data.nick)
+        && okText("town", 20) && okText("ava", 8)
+        && request.resource.data.keys().hasOnly(["nick", "town", "ava"])
+        && getAfter(path("nicknames", request.resource.data.nick.lower())).data.uid == uid;
+    }
+
+    // 닉네임 자리 (중복 막기): 내 프로필의 닉네임과 같을 때만 차지, 안 쓰게 된 자리만 비우기
+    match /nicknames/{key} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(["uid"])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(path("users", request.auth.uid)).data.nick.lower() == key;
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && getAfter(path("users", request.auth.uid)).data.nick.lower() != key;
+    }
+
+    // 아이디 자리 (중복 막기): 내가 그 아이디로 가입했을 때만 차지
+    match /usernames/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(["uid"])
+        && request.resource.data.uid == request.auth.uid
+        && request.auth.token.get("email", "") == id + "@meongnyang.app";
     }
 
     // 중고 마켓: 누구나 보기, 회원만 올리기, 내 글만 고치기·지우기
