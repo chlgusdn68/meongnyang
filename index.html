@@ -2253,6 +2253,232 @@
 
     .wr .msg { margin: 14px 0 0; text-align: center; }
 
+    /* ===== 글 자세히 보기 (새 디자인) ===== */
+    #post { background: #ffffff; }
+
+    .pd {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: calc(100px + env(safe-area-inset-bottom));
+      animation: rise 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .pd-top {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding: env(safe-area-inset-top) 6px 0;
+      box-sizing: content-box;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .pd-top.solid { box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.1); }
+
+    .pd-ic {
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: none;
+      color: #191f28;
+    }
+
+    .pd-top-t {
+      flex: 1;
+      overflow: hidden;
+      text-align: center;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 16px;
+      font-weight: 600;
+      color: #191f28;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .pd-top.solid .pd-top-t { opacity: 1; }
+
+    .pd-photo { position: relative; margin: 4px 16px 0; }
+
+    .pd .post-photos {
+      aspect-ratio: 1;
+      border-radius: 24px;
+      background: #f2f4f6;
+      overflow-y: hidden;
+    }
+
+    .pd .post-noimg { background: linear-gradient(145deg, #fbf3ee, #f3e7df); font-size: 96px; }
+
+    .pd-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .pd-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.55);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .pd-dots i.on { width: 18px; background: #ffffff; }
+
+    .pd-main { padding: 22px 22px 0; }
+
+    .pd-chip {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #fdf0ea;
+      color: #b5532f;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pd-title {
+      margin: 12px 0 0;
+      color: #191f28;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      word-break: keep-all;
+    }
+
+    .pd-price {
+      margin: 6px 0 0;
+      color: #191f28;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pd-price.free { color: #e0703c; }
+
+    .pd-meta { margin: 8px 0 0; color: #8b95a1; font-size: 13px; }
+
+    .pd-info {
+      margin: 22px 0 0;
+      padding: 4px 18px;
+      border-radius: 18px;
+      background: #f9fafb;
+    }
+
+    .pd-info div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      font-size: 14.5px;
+    }
+
+    .pd-info div + div { border-top: 1px solid #f0f1f3; }
+    .pd-info span { color: #8b95a1; flex-shrink: 0; }
+    .pd-info b { color: #333d4b; font-weight: 600; text-align: right; }
+
+    .pd-text {
+      margin: 22px 0 0;
+      color: #333d4b;
+      font-size: 15.5px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .pd-seller {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 0;
+      padding: 16px 0 0;
+      border-top: 8px solid #f9fafb;
+      margin-left: -22px;
+      margin-right: -22px;
+      padding-left: 22px;
+      padding-right: 22px;
+    }
+
+    .pd-seller .ava {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: #f2f4f6;
+      font-size: 22px;
+    }
+
+    .pd-seller b { display: block; color: #191f28; font-size: 15px; font-weight: 600; }
+    .pd-seller small { color: #8b95a1; font-size: 12.5px; }
+
+    .pd-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 113;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, #ffffff 72%, rgba(255, 255, 255, 0));
+    }
+
+    .pd-btn {
+      width: 100%;
+      height: 54px;
+      margin: 0;
+      padding: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c4654d, #a8503c);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(168, 80, 60, 0.24);
+    }
+
+    .pd-btn.soft { background: #f2f4f6; color: #333d4b; box-shadow: none; }
+    .pd-btn:active { transform: scale(0.98); }
+
+    /* 글쓰기 칸 최종 다듬기 */
+    .wr-q { margin: 22px 2px 8px; font-size: 13px; font-weight: 600; color: #6b7684; }
+    .wr-field { border-radius: 14px; background: #f2f4f6; }
+    .wr-field:focus-within { background: #ffffff; }
+    #writeForm .wr-field input, #writeForm .wr-field textarea {
+      padding: 14px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #191f28;
+      letter-spacing: -0.2px;
+    }
+    #writeForm .wr-field input::placeholder, #writeForm .wr-field textarea::placeholder { color: #adb5bd; font-weight: 400; }
+    .wr-price { margin-top: 10px; padding-bottom: 0; border-bottom: 1.5px solid transparent; }
+    .wr-field.wr-price { border: 1.5px solid transparent; }
+    .wr-field.wr-price:focus-within { border-color: var(--main); }
+    #writeForm .wr-field.wr-price input { font-size: 15px; font-weight: 500; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+    .wr-price em { font-style: normal; font-size: 15px; font-weight: 500; color: #6b7684; }
+    .wr-seg { border-radius: 12px; background: #f2f4f6; padding: 3px; }
+    .wr-seg::before { top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 10px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    .wr-seg button { padding: 9px 0; font-size: 14px; font-weight: 600; color: #8b95a1; }
+    .wr-seg button.on { color: #191f28; }
+    .wr-free { margin-top: 10px; padding: 13px 16px; border-radius: 14px; font-size: 14px; font-weight: 600; }
+    .wr-top b { font-size: 16px; font-weight: 600; color: #191f28; }
+
     /* 사진 전체 화면 */
     #viewer {
       position: fixed;
@@ -4171,41 +4397,57 @@
       const photos = x.photos || [];
       const used = kind === "used";
       document.body.classList.add("in-post");
+      const won = used ? priceText(v[2]) : "";
       $("post").innerHTML = `
-        <div class="post-in">
-          <div class="post-head">
+        <div class="pd">
+          <div class="pd-top" id="pdTop">
+            <button type="button" class="pd-ic" data-post-close="1" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="pd-top-t">${esc(v[0] || "")}</span>
+            ${x.id ? `<button type="button" class="pd-ic" data-post-menu="1" aria-label="메뉴"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>` : `<span class="pd-ic"></span>`}
+          </div>
+
+          <div class="pd-photo">
             <div class="post-photos" id="postPhotos">
               ${photos.length ? photos.map((p, i) => `<img src="${esc(p.u)}" alt="" data-view="${i}">`).join("") : `<div class="post-noimg">${emojiOf(v[0], kind)}</div>`}
             </div>
-            ${photos.length > 1 ? `<span class="post-count" id="postCount">1 / ${photos.length}</span>` : ""}
-            <div class="post-top">
-              <button type="button" data-post-close="1" aria-label="뒤로">${BACK_ICON}</button>
-              ${x.id ? `<button type="button" data-post-menu="1" aria-label="메뉴">⋯</button>` : ""}
-            </div>
+            ${photos.length > 1 ? `<div class="pd-dots" id="postDots">${photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
           </div>
-          <div class="post-body">
-            <div class="seller">
+
+          <div class="pd-main">
+            <span class="pd-chip">${used ? "중고거래" : "입양 기다려요"}</span>
+            <h1 class="pd-title">${esc(v[0] || "")}</h1>
+            ${used ? `<p class="pd-price${/나눔|무료/.test(v[2] || "") || v[2] === "0원" ? " free" : ""}">${won}</p>` : ""}
+            <p class="pd-meta">${x.t ? ago(x.t) : "방금"}${x.edited ? " · 수정됨" : ""}</p>
+
+            <div class="pd-info">
+              ${used
+                ? `<div><span>거래 동네</span><b>${esc(v[1] || "-")}</b></div>`
+                : `<div><span>보호 정보</span><b>${esc(v[1] || "-")}</b></div><div><span>입양 비용</span><b>무료 🧡</b></div>`}
+            </div>
+
+            ${x.body ? `<p class="pd-text">${esc(x.body)}</p>` : ""}
+
+            <div class="pd-seller">
               <span class="ava">${esc(x.ava || "🐾")}</span>
-              <div><b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${esc(used ? v[1] || "" : "")}</small></div>
+              <div><b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${used ? "판매자" : "보호자"}</small></div>
             </div>
-            <h1>${esc(v[0] || "")}</h1>
-            <span class="post-meta">${used ? "중고거래" : "유기동물 입양"}${x.t ? " · " + ago(x.t) : ""}${x.edited ? " · 수정됨" : ""}</span>
-            ${!used && v[1] ? `<p class="post-text" style="font-weight:600">${esc(v[1])}</p>` : ""}
-            <p class="post-text">${esc(x.body || (used ? "" : ""))}</p>
           </div>
-          <div class="post-bar">
-            <strong>${used ? priceText(v[2]) : '<span class="free">무료 입양 🧡</span>'}</strong>
+
+          <div class="pd-bar">
             ${x.mine
-              ? `<button type="button" class="ghost2" data-edit-post="1">수정하기</button>`
-              : x.u ? `<button type="button" data-dm-start="${kind}:${esc(x.id)}">💬 채팅하기</button>` : ""}
+              ? `<button type="button" class="pd-btn soft" data-edit-post="1">수정하기</button>`
+              : x.u ? `<button type="button" class="pd-btn" data-dm-start="${kind}:${esc(x.id)}">${used ? "채팅으로 거래하기" : "입양 문의하기"}</button>` : ""}
           </div>
         </div>`;
       $("post").className = "show";
       $("post").scrollTop = 0;
       const ph = $("postPhotos");
-      if (ph && $("postCount")) ph.addEventListener("scroll", () => {
-        $("postCount").textContent = `${Math.round(ph.scrollLeft / ph.clientWidth) + 1} / ${photos.length}`;
+      if (ph && $("postDots")) ph.addEventListener("scroll", () => {
+        const k = Math.round(ph.scrollLeft / ph.clientWidth);
+        $("postDots").querySelectorAll("i").forEach((d, i) => d.classList.toggle("on", i === k));
       }, { passive: true });
+      // 내리면 위쪽에 제목이 살짝 보이기
+      $("post").onscroll = () => $("pdTop") && $("pdTop").classList.toggle("solid", $("post").scrollTop > 220);
     }
 
     // 사진 전체 화면 (원본 화질)
@@ -4279,7 +4521,7 @@
             <div class="w-photos" id="wPhotos"></div>
 
             <p class="wr-q">${used ? "어떤 물건인가요?" : "어떤 아이인가요?"}</p>
-            <input class="wr-title" name="title" maxlength="80" value="${esc(v[0] || "")}" placeholder="${used ? "물건 이름을 알려 주세요" : "이름 · 품종 · 나이"}" autocomplete="off">
+            <label class="wr-field"><input name="title" maxlength="80" value="${esc(v[0] || "")}" placeholder="${used ? "예) 강아지 유모차" : "예) 콩이 · 믹스견 · 1살"}" autocomplete="off"></label>
 
             ${used ? `
               <p class="wr-q">얼마에 팔까요?</p>
@@ -4287,9 +4529,9 @@
                 <button type="button" class="${w.free ? "" : "on"}" data-w-mode="sell">판매하기</button>
                 <button type="button" class="${w.free ? "on" : ""}" data-w-mode="free">나눔하기</button>
               </div>
-              <div class="wr-price" id="wPriceBox" ${w.free ? "hidden" : ""}>
-                <span>₩</span>
-                <input id="wPrice" name="price" inputmode="numeric" value="${esc(w.free ? "" : (price.replace(/[^0-9]/g, "") ? Number(price.replace(/[^0-9]/g, "")).toLocaleString("ko-KR") : ""))}" placeholder="0" autocomplete="off">
+              <div class="wr-field wr-price" id="wPriceBox" ${w.free ? "hidden" : ""}>
+                <input id="wPrice" name="price" inputmode="numeric" value="${esc(w.free ? "" : (price.replace(/[^0-9]/g, "") ? Number(price.replace(/[^0-9]/g, "")).toLocaleString("ko-KR") : ""))}" placeholder="가격을 입력해 주세요" autocomplete="off">
+                <em>원</em>
               </div>
               <div class="wr-free" id="wFreeBox" ${w.free ? "" : "hidden"}>🧡 이웃에게 무료로 나눠요</div>
 
