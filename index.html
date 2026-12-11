@@ -4041,7 +4041,7 @@
       const val = k => String(f.get(k) || "").trim();
 
       // 로그인
-      if (form.id === "loginForm") {
+      if (form.getAttribute("id") === "loginForm") {
         const id = val("id").toLowerCase();
         const pw = String(f.get("pw") || "");
         const auto = !!f.get("auto");
@@ -4062,7 +4062,7 @@
       }
 
       // 찾기: 인증문자 받기
-      if (form.id === "findPhoneForm") {
+      if (form.getAttribute("id") === "findPhoneForm") {
         const phone = val("phone").replace(/\D/g, "");
         if (find.mode === "pw") {
           find.wantId = val("id").toLowerCase();
@@ -4089,7 +4089,7 @@
       }
 
       // 찾기: 인증번호 확인
-      if (form.id === "findCodeForm") {
+      if (form.getAttribute("id") === "findCodeForm") {
         const code = val("code").replace(/\D/g, "");
         if (code.length !== 6) return say("phoneMsg", "인증번호 6자리를 입력해 주세요.", "bad");
         if (timerHandle === null) return say("phoneMsg", "인증 시간이 지났어요. 인증문자를 다시 받아 주세요.", "bad");
@@ -4114,7 +4114,7 @@
       }
 
       // 찾기: 새 비밀번호
-      if (form.id === "newPwForm") {
+      if (form.getAttribute("id") === "newPwForm") {
         const pw = String(f.get("pw") || "");
         const pw2 = String(f.get("pw2") || "");
         if (pw.length < 8 || !/[a-zA-Z]/.test(pw) || !/\d/.test(pw)) return say("pwMsg", "비밀번호는 영문과 숫자를 넣어 8자 이상으로 해 주세요.", "bad");
@@ -4134,7 +4134,7 @@
       }
 
       // 휴대폰: 인증문자 받기
-      if (form.id === "phoneForm") {
+      if (form.getAttribute("id") === "phoneForm") {
         const phone = val("phone").replace(/\D/g, "");
         if (!agreed()) return say("phoneMsg0", "약관에 동의해 주세요.", "bad");
         if (!/^01[016789]\d{7,8}$/.test(phone)) return say("phoneMsg0", "휴대폰 번호를 다시 확인해 주세요. 예: 01012345678", "bad");
@@ -4158,7 +4158,7 @@
       }
 
       // 휴대폰: 인증번호 확인
-      if (form.id === "codeForm") {
+      if (form.getAttribute("id") === "codeForm") {
         const code = val("code").replace(/\D/g, "");
         if (code.length !== 6) return say("phoneMsg", "인증번호 6자리를 입력해 주세요.", "bad");
         if (timerHandle === null) return say("phoneMsg", "인증 시간이 지났어요. 인증문자를 다시 받아 주세요.", "bad");
@@ -4176,7 +4176,7 @@
       }
 
       // 아이디·비밀번호 만들기
-      if (form.id === "accountForm") {
+      if (form.getAttribute("id") === "accountForm") {
         const id = val("id");
         const pw = String(f.get("pw") || "");
         const pw2 = String(f.get("pw2") || "");
@@ -4201,7 +4201,7 @@
       }
 
       // 프로필 만들기 / 수정
-      if (form.id === "profileForm") {
+      if (form.getAttribute("id") === "profileForm") {
         const nick = val("nick");
         const town = val("town");
         if (!NICK_RE.test(nick)) return say("nickMsg", "한글·영문·숫자로 2~12자로 만들어 주세요. (띄어쓰기 없이)", "bad");
@@ -6351,7 +6351,7 @@
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
 
-      if (form.id === "homeShopSearch") {
+      if (form.getAttribute("id") === "homeShopSearch") {
         const q = String(f.get("q") || form.querySelector("input").value || "").trim();
         document.activeElement && document.activeElement.blur();
         openShop({ v: "list" });
@@ -6360,19 +6360,19 @@
         return;
       }
 
-      if (form.id === "shopSearch" || form.id === "petSearch") {
+      if (form.getAttribute("id") === "shopSearch" || form.getAttribute("id") === "petSearch") {
         document.activeElement && document.activeElement.blur();
         return;
       }
 
-      if (form.id === "searchForm") {
+      if (form.getAttribute("id") === "searchForm") {
         clearTimeout(searchTimer);
         runSearch();
         document.activeElement && document.activeElement.blur();
         return;
       }
 
-      if (form.id === "writeForm") {
+      if (form.getAttribute("id") === "writeForm") {
         if (!w || w.busy || !app.posts) return;
         const used = w.kind === "used";
         const title = String(f.get("title") || "").trim();
@@ -6425,7 +6425,7 @@
         return;
       }
 
-      if (form.id === "roomForm") {
+      if (form.getAttribute("id") === "roomForm") {
         const input = form.querySelector("input");
         const text = input.value.trim();
         if (!text || !room) return;
@@ -6448,7 +6448,7 @@
         return;
       }
 
-      if (form.id === "chatEdit") {
+      if (form.getAttribute("id") === "chatEdit") {
         const text = String(f.get("a") || "").trim().slice(0, 80);
         if (!text || !app.remote) return;
         form.querySelector("button").disabled = true;
@@ -6463,7 +6463,7 @@
         return;
       }
 
-      if (form.id === "pwChange") {
+      if (form.getAttribute("id") === "pwChange") {
         const old = String(f.get("old") || "");
         const pw = String(f.get("pw") || "");
         const pw2 = String(f.get("pw2") || "");
