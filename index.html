@@ -3447,6 +3447,267 @@
     }
 
     .chat-edit input { margin: 0 0 8px; }
+    /* ===== 펫스타 ===== */
+    .st-feed { display: grid; gap: 14px; margin-top: 6px; }
+    .st-card {
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(25, 31, 40, 0.06);
+    }
+    .st-card.full { margin: 0 12px; }
+    .st-head { display: flex; align-items: center; gap: 6px; padding: 12px 10px 10px 14px; }
+    .st-head button { width: auto; margin: 0; padding: 0; background: none; color: var(--ink); border-radius: 0; }
+    .st-who { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; text-align: left; font-weight: 400; }
+    .st-ava {
+      position: relative;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--soft);
+      font-size: 19px;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #e9b8a6;
+    }
+    .st-name { display: grid; min-width: 0; line-height: 1.3; }
+    .st-name b { font-size: 14.5px; font-weight: 700; }
+    .st-name small { overflow: hidden; color: var(--sub); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+    .st-more { padding: 6px !important; color: #8b8b92 !important; }
+
+    .st-photo { position: relative; aspect-ratio: 1; background: #efe9e1; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    .st-strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .st-strip::-webkit-scrollbar { display: none; }
+    .st-strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; -webkit-user-drag: none; }
+    .st-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(20, 20, 22, 0.55);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .st-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+    .st-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); transition: all 0.2s; }
+    .st-dots i.on { width: 16px; border-radius: 3px; background: #ffffff; }
+    .st-burst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: #ffffff;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3);
+      pointer-events: none;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.3));
+    }
+    .st-burst .paw { width: 96px; height: 96px; }
+    .st-burst .paw.on path, .st-burst .paw.on ellipse { fill: #ffffff; stroke: #ffffff; }
+    .st-burst.go { animation: burst 0.9s ease forwards; }
+    @keyframes burst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-12deg); }
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(4deg); }
+      45% { transform: translate(-50%, -50%) scale(0.95) rotate(0); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -62%) scale(1); }
+    }
+
+    .st-acts { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0; }
+    .st-act {
+      display: grid;
+      place-items: center;
+      width: 42px !important;
+      height: 42px;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      background: none !important;
+      color: #2b2b30 !important;
+    }
+    .paw path, .paw ellipse { fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .paw.on path, .paw.on ellipse { fill: var(--main); stroke: var(--main); }
+    .st-like.pop { animation: pop 0.45s ease; }
+    @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.3) rotate(-10deg); } 70% { transform: scale(0.92); } 100% { transform: scale(1); } }
+    .st-likes { margin: 2px 16px 0; font-size: 14px; color: var(--ink); }
+    .st-likes b { font-weight: 800; }
+    .st-text {
+      display: -webkit-box;
+      margin: 6px 16px 0;
+      overflow: hidden;
+      font-size: 14.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .st-text.full { display: block; -webkit-line-clamp: unset; }
+    .st-text b { margin-right: 4px; font-weight: 700; }
+    .st-cmts {
+      display: block;
+      width: auto !important;
+      margin: 4px 16px 14px !important;
+      padding: 2px 0 !important;
+      background: none !important;
+      color: var(--sub) !important;
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      text-align: left;
+    }
+    .st-card.full .st-text { margin-bottom: 16px; }
+    .st-card.full .st-likes:last-child { margin-bottom: 16px; }
+
+    /* 펫스타 자세히: 댓글 */
+    .st-pd { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+    .st-pd .pd-top { position: sticky; }
+    .st-cl { margin: 14px 12px 0; padding: 6px 14px; border-radius: 22px; background: var(--card); }
+    .st-cl-empty { margin: 14px 0; color: var(--sub); font-size: 14px; text-align: center; }
+    .st-c { display: flex; gap: 10px; padding: 11px 0; border-bottom: 1px solid #f1ece5; }
+    .st-c:last-child { border-bottom: 0; }
+    .st-c .st-ava { flex-basis: 32px; width: 32px; height: 32px; margin: 0; padding: 0; font-size: 16px; box-shadow: none; }
+    .st-cb { flex: 1; min-width: 0; }
+    .st-cb p { margin: 1px 0 0; font-size: 14px; line-height: 1.5; word-break: break-word; white-space: pre-wrap; }
+    .st-cn { display: inline; width: auto; margin: 0 4px 0 0; padding: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .st-writer { margin-right: 4px; padding: 1px 6px; border-radius: 6px; background: var(--soft); color: var(--main); font-size: 11px; font-weight: 700; }
+    .st-cb small { color: var(--sub); font-size: 12px; }
+    .st-cdel { display: inline; width: auto; margin: 0; padding: 0; background: none; color: var(--sub); font-size: 12px; font-weight: 500; }
+    .st-cf {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(248, 245, 240, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #ece6de;
+    }
+    .st-cf .st-ava { flex-basis: 34px; width: 34px; height: 34px; box-shadow: none; }
+    .st-cf input { flex: 1; margin: 0; padding: 11px 14px; border-radius: 99px; background: #ffffff !important; font-size: 15px; }
+    .st-cf button { width: auto; margin: 0; padding: 10px 14px; border-radius: 99px; background: none; color: var(--main); font-weight: 800; }
+
+    /* ===== 이웃 프로필 ===== */
+    #prof { position: fixed; inset: 0; z-index: 111; display: none; overflow-y: auto; background: var(--bg); }
+    #prof.show { display: block; animation: slide 0.25s ease; }
+    .pf { max-width: 520px; margin: 0 auto; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+    .pf-card {
+      display: grid;
+      justify-items: center;
+      margin: 8px 12px 0;
+      padding: 22px 16px 18px;
+      border-radius: 26px;
+      background: var(--card);
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(25, 31, 40, 0.06);
+    }
+    .pf-ava {
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--soft);
+      font-size: 46px;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #e9b8a6;
+    }
+    .pf-nick { margin-top: 14px; font-size: 20px; font-weight: 800; }
+    .pf-town { margin: 4px 0 0; color: var(--sub); font-size: 14px; }
+    .pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 18px; }
+    .pf-stats button {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      padding: 10px 4px;
+      border-radius: 16px;
+      background: #f6f2ec;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .pf-stats button b { font-size: 18px; font-weight: 800; }
+    .pf-stats button span { color: var(--sub); font-size: 12.5px; }
+    .pf-stats button.on { background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--main); }
+    .pf-stats button.on span { color: var(--main); font-weight: 700; }
+    .pf-btn { margin-top: 14px; padding: 11px; border-radius: 14px; background: #f6f2ec; color: var(--ink); font-size: 14.5px; }
+    .pf-body { margin: 14px 12px 0; }
+    .pf-empty { padding: 40px 0; color: var(--sub); text-align: center; }
+    .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; overflow: hidden; border-radius: 18px; }
+    .pf-grid button { position: relative; aspect-ratio: 1; margin: 0; padding: 0; border-radius: 0; background: #efe9e1; font-size: 26px; }
+    .pf-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pf-multi { position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; border-radius: 3px; border: 2px solid #ffffff; box-shadow: 2px -2px 0 -0.5px rgba(255, 255, 255, 0.85); }
+    .town-ok {
+      display: inline-block;
+      margin-left: 2px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: #e7f4ea;
+      color: #2e8b57;
+      font-size: 11.5px;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+    .town-ok::before { content: "✓ "; }
+
+    /* 글 자세히: 프로필 칸을 누를 수 있게 */
+    button.pd-prof { width: auto; color: var(--ink); font-weight: 400; text-align: left; }
+    button.pd-prof .pd-who { flex: 1; }
+    .pd-go { flex: 0 0 auto; color: #b9b9bf; }
+    .msg-row button.ava { margin: 0; padding: 0; cursor: pointer; overflow: hidden; }
+
+    /* 나의 멍냥: 동네 인증 */
+    .my-town {
+      display: grid;
+      gap: 2px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #eef6f0;
+      color: #2e7d4f;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .my-town small { color: #5f8f72; font-size: 12px; font-weight: 500; }
+
+    /* 마켓: 거리 */
+    .km-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; }
+    .km-at { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--sub); font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; }
+    .km-seg { display: flex; gap: 4px; margin-left: auto; padding: 3px; border-radius: 99px; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }
+    .km-seg button { width: auto; margin: 0; padding: 5px 9px; border-radius: 99px; background: none; color: var(--sub); font-size: 12.5px; font-weight: 600; }
+    .km-seg button.on { background: var(--main); color: #ffffff; }
+    .km-re { width: 30px; height: 30px; margin: 0; padding: 0; border-radius: 50%; background: #ffffff; color: var(--sub); font-size: 15px; }
+    .dist { color: var(--main); font-style: normal; font-weight: 600; }
+
+    /* 글쓰기: 위치 */
+    .wr-geo { flex: 0 0 auto; width: auto; margin: 0 0 0 6px; padding: 7px 11px; border-radius: 99px; background: var(--soft); color: var(--main); font-size: 12.5px; font-weight: 700; }
+    .wr-sub { margin: 6px 2px 0; color: var(--sub); font-size: 12.5px; }
+    .wr-q small { color: var(--sub); font-weight: 500; }
+
+    /* 유기펫: 보호소 위치 */
+    .pd-map {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .pd-map b { font-size: 14px; }
+    .pd-map p { margin: 4px 0 0; color: var(--sub); font-size: 13.5px; }
+    .pd-map-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pd-map-btns a { padding: 10px; border-radius: 12px; background: #f6f2ec; color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: center; text-decoration: none; }
+    .pd-map-btns a:first-child { background: #fee500; color: #191919; }
+    .pd-map-btns a:last-child { background: #03c75a; color: #ffffff; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -3462,6 +3723,7 @@
   <nav id="n"></nav>
   <div id="post"></div>
   <div id="shop"></div>
+  <div id="prof"></div>
   <div id="write"></div>
   <div id="room"></div>
   <div id="my"></div>
@@ -3484,7 +3746,8 @@
         ["🛒 강아지 유모차", "해운대구", "65,000원"],
         ["🧶 고양이 장난감 묶음", "수영구", "나눔"]
       ],
-      chat: ["안녕하세요! 아직 판매 중인가요?"]
+      chat: ["안녕하세요! 아직 판매 중인가요?"],
+      star: []
     };
 
     // 로컬 스토리지에서 저장된 데이터 불러오기
@@ -3493,7 +3756,7 @@
       if (saved) {
         const old = JSON.parse(saved);
         // 예전 데이터에 항목이 빠져 있어도 멈추지 않도록 기본값과 합치기
-        d = { pets: old.pets || d.pets, used: old.used || d.used, chat: old.chat || d.chat };
+        d = { pets: old.pets || d.pets, used: old.used || d.used, chat: old.chat || d.chat, star: [] };
       }
     } catch (e) {
       console.warn("로컬 스토리지 읽기 실패:", e);
@@ -4252,7 +4515,7 @@
     let myOpen = false;
     let myTab = "used";
     let myPosts = {};   // 종류별 내가 쓴 글 (열 때 불러옴)
-    const KIND_NAME = { used: "중고", pets: "유기펫", chat: "채팅" };
+    const KIND_NAME = { used: "중고", pets: "유기펫", chat: "채팅", star: "펫스타" };
 
     // +821012345678 → 010-****-5678
     const maskPhone = p => {
@@ -4304,9 +4567,10 @@
               <button type="button" class="ava my-ava" data-ava-photo="1" aria-label="프로필 사진 바꾸기">${av(p.ava, p.photo)}<i class="my-cam"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="3.2" fill="#c4654d"/></svg></i></button>
               <div>
                 <b>${esc(p.nick)}${me.admin ? '<span class="badge">관리자</span>' : ""}</b>
-                <p>📍 ${esc(p.town)}</p>
+                <p>📍 ${esc(p.town)} ${townBadge(p.townAt)}</p>
               </div>
             </div>
+            <button type="button" class="my-town" data-town-verify="1">${p.townAt ? "📍 동네 다시 인증하기" : "📍 지금 위치로 동네 인증하기"}<small>${p.townAt ? "이사했다면 다시 인증해 주세요" : "GPS로 우리 동네를 확인하고 '인증' 표시를 받아요"}</small></button>
             ${me.banned ? '<p class="msg bad" style="margin:12px 0 0">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
             <div class="my-edits">
               <button type="button" class="my-edit" data-ava-photo="1">📸 ${p.photo ? "사진 바꾸기" : "프로필 사진 걸기"}</button>
@@ -4328,7 +4592,7 @@
           <div class="my-card">
             <h3>내가 쓴 글</h3>
             <div class="my-seg">
-              ${["used", "pets", "chat"].map(k => `<button type="button" class="${k === myTab ? "on" : ""}" data-my-tab="${k}">${KIND_NAME[k]}</button>`).join("")}
+              ${["used", "pets", "star", "chat"].map(k => `<button type="button" class="${k === myTab ? "on" : ""}" data-my-tab="${k}">${KIND_NAME[k]}</button>`).join("")}
             </div>
             ${!posts ? '<p class="empty" style="padding:14px 0">불러오는 중…</p>'
               : !posts.length ? '<p class="empty" style="padding:14px 0">아직 쓴 글이 없어요.</p>'
@@ -4527,31 +4791,6 @@
     let cols = "2";
     try { cols = localStorage.getItem("cols") || "2"; } catch (e) {}
 
-    // 펫스타 게시글 샘플 데이터
-    const posts = [
-      ["🐶", "콩이네 · 동래구", "오늘 아침 산책 완료! 새 하네스 좋아요 🌿", 48],
-      ["🐱", "모찌네 · 해운대구", "새 스크래처 5분 만에 점령 😼", 63]
-    ];
-
-    // 펫스타 화면 렌더링
-    const star = () => posts.map((p, i) => {
-      const [name, town] = p[1].split(" · ");
-      return `
-      <div class="card post">
-        <div class="who">
-          <div class="ava">${p[0]}</div>
-          <div><b>${name}</b><br><small>${town}</small></div>
-        </div>
-        <div class="pic ${i % 2 ? "alt" : ""}">${p[0]}</div>
-        <div class="acts">
-          <button type="button" class="like" data-l="${i}" aria-label="좋아요">${liked[i] ? "❤️" : "🤍"}</button>
-          <span>💬</span><span>📤</span>
-        </div>
-        <div class="likes">좋아요 ${p[3] + (liked[i] ? 1 : 0)}개</div>
-        <p><b>${name}</b>${p[2]}</p>
-      </div>`;
-    }).join("");
-
     // 아래로 내려서 "더 보기"가 보이면 자동으로 다음 20개
     const moreObserver = "IntersectionObserver" in window
       ? new IntersectionObserver(es => es.forEach(e => {
@@ -4605,7 +4844,7 @@
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
-        const ava = start ? `<span class="ava">${av(x.ava, x.pic)}</span>` : '<span class="ava-sp"></span>';
+        const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${av(x.ava, x.pic)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
         return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
       }).join("");
@@ -4787,7 +5026,7 @@
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
-        const ava = start ? `<span class="ava">${av(x.ava, x.pic)}</span>` : '<span class="ava-sp"></span>';
+        const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${av(x.ava, x.pic)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
         return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
       }).join("");
@@ -4967,7 +5206,7 @@
           <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}${x.id ? heart("used", x.id) : ""}</span>
           <span class="m-info">
             <b>${esc(v[0] || "")}</b>
-            <small>${esc(v[1] || "")}${x.t ? " · " + ago(x.t) : ""}</small>
+            <small>${esc(v[1] || "")}${distText(x) ? ` · <em class="dist">${distText(x)}</em>` : ""}${x.t ? " · " + ago(x.t) : ""}</small>
             <strong>${priceText(v[2])}</strong>
           </span>
         </button>`;
@@ -4986,7 +5225,7 @@
         </button>`;
     };
 
-    const fab = kind => `<button type="button" class="fab" data-write="${kind}">＋ ${kind === "used" ? "글쓰기" : "보호 동물 등록"}</button>`;
+    const fab = kind => `<button type="button" class="fab" data-write="${kind}">＋ ${kind === "used" ? "글쓰기" : kind === "star" ? "사진 올리기" : "보호 동물 등록"}</button>`;
 
     function marketView() {
       need("used");
@@ -5003,7 +5242,10 @@
           (rows.length ? `<div class="m-list">${rows.map(marketItem).join("")}</div>`
             : searchRes ? '<p class="empty">찾는 물건이 없어요. 다른 말로 찾아보세요.</p>' : "") + fab("used");
       }
-      const items = list("used", filterUsed(d.used), marketItem);
+      const shownU = filterUsed(d.used);
+      const items = d.used.length && !shownU.length
+        ? `<p class="empty">${mf.km ? `${mf.km}km 안에 올라온 물건이 없어요.<br>범위를 넓혀 보세요.` : "조건에 맞는 물건이 없어요."}</p>`
+        : list("used", shownU, marketItem);
       return top + usedFilterBar() + (items && !items.startsWith("<p") ? `<div class="m-list">${items}</div>` : items) + moreBtn("used") + fab("used");
     }
 
@@ -5068,7 +5310,7 @@
             ${photos.length > 1 ? `<div class="pd-dots" id="postDots">${photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
           </div>
 
-          <div class="pd-prof">
+          <${x.u ? `button type="button" data-user="${esc(x.u)}"` : "div"} class="pd-prof">
             <span class="pd-ava">${av(x.ava, x.pic)}</span>
             <div class="pd-who">
               <b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b>
@@ -5077,7 +5319,8 @@
             ${x.mine
               ? `<span class="pd-tag me">내 글</span>`
               : `<span class="pd-tag">${used ? "🐾 멍냥 이웃" : "🏠 보호자"}</span>`}
-          </div>
+            ${x.u ? '<svg class="pd-go" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}
+          </${x.u ? "button" : "div"}>
 
           <div class="pd-main">
             <span class="pd-chip">${used ? "중고거래" : "입양 기다려요"}</span>
@@ -5088,11 +5331,19 @@
             <div class="pd-info">
               ${used
                 ? `<div><span>거래 동네</span><b>${esc(v[1] || "-")}</b></div>`
-                : `<div><span>보호 정보</span><b>${esc(v[1] || "-")}</b></div><div><span>입양 비용</span><b>무료 🧡</b></div>`}
+                : `<div><span>보호 정보</span><b>${esc(v[1] || "-")}</b></div>${x.place ? `<div><span>위치</span><b>${esc(x.place)}</b></div>` : ""}<div><span>입양 비용</span><b>무료 🧡</b></div>`}
+              ${used && distText(x) ? `<div><span>거리</span><b>내 위치에서 ${distText(x)}</b></div>` : ""}
             </div>
 
             ${x.body ? `<p class="pd-text">${esc(x.body)}</p>` : ""}
-
+            ${!used && x.place ? `
+              <div class="pd-map">
+                <div><b>📍 보호소 · 업체 위치</b><p>${esc(x.place)}</p></div>
+                <div class="pd-map-btns">
+                  <a href="https://map.kakao.com/link/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">카카오맵</a>
+                  <a href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">네이버 지도</a>
+                </div>
+              </div>` : ""}
           </div>
 
           <div class="pd-bar sp-bar">
@@ -5144,15 +5395,17 @@
       if (im) openViewer(+im.dataset.view);
     });
 
-    function closePost() {
+    function closePost(keep) {
       postOpen = null;
-      document.body.classList.remove("in-post");
+      cmts = null;
+      if (!keep && !prof) document.body.classList.remove("in-post");
       $("post").className = "";
       $("post").innerHTML = "";
     }
 
     function openPostMenu() {
       const { kind, id } = postOpen;
+      if (kind === "star") return starMenu(id);
       const x = findRow(kind, id);
       if (!x) return;
       if (!x.mine) return openActions(kind, id);
@@ -5170,19 +5423,28 @@
       const x = id ? findRow(kind, id) : null;
       const v = x ? vals(x) : [];
       const used = kind === "used";
+      const isStar = kind === "star";
       const price = x && used ? String(v[2] || "") : "";
-      w = { kind, id, photos: x ? [...(x.photos || [])] : [], files: [], free: /나눔/.test(price), busy: false };
+      w = { kind, id, photos: x ? [...(x.photos || [])] : [], files: [], free: /나눔/.test(price), busy: false,
+        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : (used && myGeo ? { lat: r2(myGeo.lat), lng: r2(myGeo.lng) } : null) };
       const CAM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.3" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
       w.cam = CAM;
       $("write").innerHTML = `
         <div class="wr">
           <div class="wr-top">
             <button type="button" class="wr-x" data-write-close="1" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-            <b>${id ? "글 수정" : used ? "내 물건 팔기" : "보호 동물 등록"}</b>
+            <b>${id ? "글 수정" : used ? "내 물건 팔기" : isStar ? "펫스타 올리기" : "보호 동물 등록"}</b>
           </div>
           <form id="writeForm" class="wr-body">
             <div class="w-photos" id="wPhotos"></div>
-
+            ${isStar ? `
+            <p class="wr-q">우리 아이를 자랑해 주세요</p>
+            <label class="wr-field area"><textarea name="text" maxlength="1000" placeholder="오늘 있었던 일, 우리 아이 이야기를 적어 주세요 📸">${esc(x ? v[0] || "" : "")}</textarea></label>
+            <p class="wr-note">사진은 1~5장 올릴 수 있어요. 첫 장이 대표 사진이 돼요.</p>
+            <div class="msg bad" id="wMsg"></div>
+          </form>
+          <div class="wr-cta"><button type="submit" class="w-done" form="writeForm">${id ? "수정 완료" : "올리기"}</button></div>
+        </div>` : `
             <p class="wr-q">${used ? "어떤 물건인가요?" : "어떤 아이인가요?"}</p>
             <label class="wr-field"><input name="title" maxlength="80" value="${esc(v[0] || "")}" placeholder="${used ? "예) 강아지 유모차" : "예) 콩이 · 믹스견 · 1살"}" autocomplete="off"></label>
 
@@ -5199,10 +5461,14 @@
               <div class="wr-free" id="wFreeBox" ${w.free ? "" : "hidden"}>🧡 이웃에게 무료로 나눠요</div>
 
               <p class="wr-q">어디서 거래할까요?</p>
-              <label class="wr-field"><span>📍</span><input name="town" maxlength="40" value="${esc(v[1] || (me.profile && me.profile.town) || "")}" placeholder="예) 해운대구 우동"></label>`
+              <label class="wr-field"><span>📍</span><input name="town" id="wTown" maxlength="40" value="${esc(v[1] || (myGeo && !x ? myGeo.town : "") || (me.profile && me.profile.town) || "")}" placeholder="예) 해운대구 우동"><button type="button" class="wr-geo" data-w-geo="1">현재 위치</button></label>
+              <p class="wr-sub" id="wGeoNote">${w.geo ? "✓ 내 위치가 약 1km 단위로 함께 올라가요. 가까운 이웃에게 먼저 보여요." : "‘현재 위치’를 누르면 가까운 이웃에게 먼저 보여요."}</p>`
             : `
               <p class="wr-q">어디에 있나요?</p>
-              <label class="wr-field"><span>🏠</span><input name="desc" maxlength="80" value="${esc(v[1] || "")}" placeholder="보호소 · 지역 · 특징"></label>`}
+              <label class="wr-field"><span>🏠</span><input name="desc" maxlength="80" value="${esc(v[1] || "")}" placeholder="보호소 · 지역 · 특징"></label>
+              <p class="wr-q">보호소 · 업체 위치 <small>(선택)</small></p>
+              <label class="wr-field"><span>📍</span><input name="place" maxlength="100" value="${esc(x ? x.place || "" : "")}" placeholder="예) 부산동물보호센터 / 부산 강서구 ○○로 12"></label>
+              <p class="wr-sub">이름이나 주소를 적으면 지도에서 바로 찾을 수 있어요.</p>`}
 
             <p class="wr-q">자세히 알려 주세요</p>
             <label class="wr-field area"><textarea name="body" maxlength="2000" placeholder="${used
@@ -5212,7 +5478,7 @@
             <div class="msg bad" id="wMsg"></div>
           </form>
           <div class="wr-cta"><button type="submit" class="w-done" form="writeForm">${id ? "수정 완료" : "게시하기"}</button></div>
-        </div>`;
+        </div>`}`;
       $("write").className = "show";
       document.body.classList.add("in-post");
       renderWPhotos();
@@ -5443,7 +5709,7 @@
       w = null;
       $("write").className = "";
       $("write").innerHTML = "";
-      if (!postOpen) document.body.classList.remove("in-post");
+      if (!postOpen && !prof) document.body.classList.remove("in-post");
     }
 
     // ===== 멍냥스토어 (새상품) =====
@@ -5731,7 +5997,7 @@
     }, true);
 
     // ===== 마켓·유기펫 필터 =====
-    let mf = { st: "", sort: "new" };          // 마켓: 판매/나눔, 정렬
+    let mf = { st: "", sort: "new", km: 0 };   // 마켓: 판매/나눔, 정렬, 거리(0 = 전국)
     let pf = { sp: "", q: "" };                // 유기펫: 종류, 찾기
     const isFree = v => /나눔|무료/.test(v || "") || v === "0원";
     const priceNum = v => Number(String(v || "").replace(/[^0-9]/g, "")) || 0;
@@ -5745,6 +6011,8 @@
       let r = rows.filter(x => !mf.st || (mf.st === "free" ? isFree(vals(x)[2]) : !isFree(vals(x)[2])));
       if (mf.sort === "low") r = [...r].sort((a, b) => priceNum(vals(a)[2]) - priceNum(vals(b)[2]));
       if (mf.sort === "high") r = [...r].sort((a, b) => priceNum(vals(b)[2]) - priceNum(vals(a)[2]));
+      if (mf.km) r = r.filter(x => { const k = kmTo(x); return k != null && k <= mf.km; });
+      if (mf.sort === "near") r = [...r].sort((a, b) => (kmTo(a) ?? 1e9) - (kmTo(b) ?? 1e9));
       return r;
     }
     function filterPets(rows) {
@@ -5755,7 +6023,12 @@
     const usedFilterBar = () => `
       <div class="sh-filter">
         <div class="seg3">${[["", "전체"], ["sell", "판매"], ["free", "나눔"]].map(([k, t]) => `<button type="button" class="${mf.st === k ? "on" : ""}" data-mf-st="${k}">${t}</button>`).join("")}</div>
-        <select id="mSort" aria-label="정렬">${[["new", "최신순"], ["low", "낮은 가격순"], ["high", "높은 가격순"]].map(([k, t]) => `<option value="${k}" ${mf.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+        <select id="mSort" aria-label="정렬">${[["new", "최신순"], ["near", "가까운순"], ["low", "낮은 가격순"], ["high", "높은 가격순"]].map(([k, t]) => `<option value="${k}" ${mf.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+      </div>
+      <div class="km-row">
+        <span class="km-at">📍 ${mf.km || mf.sort === "near" ? esc(myGeo ? myGeo.town : "위치 확인 중") : "전국"}</span>
+        <div class="km-seg">${[[0, "전국"], [3, "3km"], [5, "5km"], [10, "10km"], [20, "20km"]].map(([k, t]) => `<button type="button" class="${mf.km === k ? "on" : ""}" data-km="${k}">${t}</button>`).join("")}</div>
+        ${myGeo && (mf.km || mf.sort === "near") ? '<button type="button" class="km-re" data-km-re="1" aria-label="위치 새로고침">↻</button>' : ""}
       </div>`;
     const petsFilterBar = () => `
       <form class="search" id="petSearch" role="search"><span>🔍</span>
@@ -5805,6 +6078,376 @@
         <div class="h-scroll">${list("pets", d.pets.slice(0, 8), petCard)}</div>
         <div class="row"><h2>우리 동네 새 물건</h2><button type="button" class="link" data-t="🛍️ 마켓">더 보기 ›</button></div>
         <div class="h-scroll">${list("used", d.used.slice(0, 8), usedCard)}</div>`;
+    }
+
+    // ===== 위치: 동네 인증 · 거리 =====
+    let myGeo = null;     // 이 기기에서 마지막으로 찾은 위치 { lat, lng, town, at }
+    try { myGeo = JSON.parse(localStorage.getItem("myGeo") || "null"); } catch (e) {}
+    const r2 = n => Math.round(n * 100) / 100;   // 글에는 약 1km 단위로만 저장
+
+    function getPos() {
+      return new Promise((res, rej) => {
+        if (!navigator.geolocation) return rej(Object.assign(new Error("no geo"), { code: "geo/none" }));
+        navigator.geolocation.getCurrentPosition(
+          p => res({ lat: p.coords.latitude, lng: p.coords.longitude }),
+          e => rej(Object.assign(new Error(e.message), { code: e.code === 1 ? "geo/denied" : "geo/fail" })),
+          { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+      });
+    }
+
+    // 좌표 → "부산진구 부전동"
+    async function townOf(lat, lng) {
+      try {
+        const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=ko`).then(r => r.json());
+        const ad = (r.localityInfo && r.localityInfo.administrative) || [];
+        const gu = (ad.find(a => a.adminLevel === 6) || {}).name || r.city || "";
+        const dong = (ad.find(a => a.adminLevel === 8) || {}).name || r.locality || "";
+        const t = [...new Set([gu, dong].filter(Boolean))].join(" ");
+        if (t) return t;
+      } catch (e) { console.warn("주소 찾기 실패(1):", e); }
+      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=jsonv2&accept-language=ko&zoom=16`).then(r => r.json());
+      const a = r.address || {};
+      return [a.borough || a.city_district || a.county || a.city, a.suburb || a.quarter || a.village || a.town].filter(Boolean).join(" ");
+    }
+
+    async function locate() {
+      const p = await getPos();
+      const town = String(await townOf(p.lat, p.lng) || "").slice(0, 20);
+      if (!town) throw Object.assign(new Error("no town"), { code: "geo/fail" });
+      myGeo = { lat: p.lat, lng: p.lng, town, at: Date.now() };
+      try { localStorage.setItem("myGeo", JSON.stringify(myGeo)); } catch (e) {}
+      return myGeo;
+    }
+    const geoMsg = e => e && e.code === "geo/denied"
+      ? "위치 권한이 꺼져 있어요. 휴대폰 설정에서 이 사이트(브라우저)의 위치 접근을 허용해 주세요."
+      : "위치를 찾지 못했어요. 잠시 후 다시 해 주세요.";
+
+    const kmTo = x => {
+      if (!myGeo || typeof x.lat !== "number" || typeof x.lng !== "number") return null;
+      const R = 6371, rad = v => v * Math.PI / 180;
+      const dLa = rad(x.lat - myGeo.lat), dLo = rad(x.lng - myGeo.lng);
+      const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(myGeo.lat)) * Math.cos(rad(x.lat)) * Math.sin(dLo / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    };
+    const distText = x => {
+      const k = kmTo(x);
+      return k == null ? "" : k < 1.5 ? "1km 이내" : `약 ${k < 10 ? k.toFixed(1) : Math.round(k)}km`;
+    };
+
+    // 동네 인증: 지금 위치의 동네로 프로필 동네를 바꾸고 '인증' 표시
+    async function verifyTown() {
+      if (!member() || !app.auth) return;
+      toast("📍 지금 위치를 확인하고 있어요…");
+      try {
+        const g = await locate();
+        if (!confirm(`지금 계신 곳은 '${g.town}'이에요.\n이 동네로 인증할까요?`)) return;
+        await app.auth.setTown(g.town);
+        toast(`✓ ${g.town} 동네 인증을 마쳤어요!`);
+      } catch (e) {
+        console.warn("동네 인증 실패:", e);
+        alert(String(e.code || "").startsWith("geo/") ? geoMsg(e) : "인증하지 못했어요. 잠시 후 다시 해 주세요. (" + (e.code || e.message) + ")");
+      }
+    }
+    const townBadge = at => at ? '<span class="town-ok">인증</span>' : "";
+
+    // 거리 고르기 (마켓)
+    async function setRange(km) {
+      mf.km = km;
+      if (km && !myGeo) {
+        toast("📍 지금 위치를 확인하고 있어요…");
+        try { await locate(); } catch (e) { mf.km = 0; alert(geoMsg(e)); }
+      }
+      draw();
+    }
+
+    // ===== 펫스타 (사진 자랑) =====
+    const ICON = {
+      paw: on => `<svg class="paw${on ? " on" : ""}" width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2c-2.9 0-5.6 2.6-5.6 5.2 0 1.7 1.3 2.6 2.9 2.6 1.1 0 1.8-.5 2.7-.5s1.6.5 2.7.5c1.6 0 2.9-.9 2.9-2.6 0-2.6-2.7-5.2-5.6-5.2z"/><ellipse cx="5.2" cy="10.6" rx="1.9" ry="2.4" transform="rotate(-22 5.2 10.6)"/><ellipse cx="9.2" cy="6.6" rx="2" ry="2.6" transform="rotate(-8 9.2 6.6)"/><ellipse cx="14.8" cy="6.6" rx="2" ry="2.6" transform="rotate(8 14.8 6.6)"/><ellipse cx="18.8" cy="10.6" rx="1.9" ry="2.4" transform="rotate(22 18.8 10.6)"/></svg>`,
+      cmt: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c4.6 0 8.2 3 8.2 6.9s-3.6 6.9-8.2 6.9c-.9 0-1.8-.1-2.6-.3L5.3 19.6c-.4.2-.9-.2-.7-.6l1-2.8C4.5 15 3.8 13.2 3.8 11.1c0-3.9 3.6-6.9 8.2-6.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.6" cy="11.2" r="1.05" fill="currentColor"/><circle cx="12" cy="11.2" r="1.05" fill="currentColor"/><circle cx="15.4" cy="11.2" r="1.05" fill="currentColor"/></svg>`,
+      share: `<svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 4 3.8 10.4c-.6.2-.6 1 0 1.2l6.3 2.3 2.3 6.3c.2.6 1 .6 1.2 0L20 3.8c.1-.2 0-.3-.2-.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.1 13.9 15 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      more: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>`,
+      back: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    };
+
+    const starCard = (x, full = false) => {
+      remember("star", x);
+      const ph = x.photos || [];
+      const likes = x.likes || [];
+      const on = likes.includes(myUid());
+      const text = vals(x)[0] || "";
+      const id = esc(x.id);
+      return `
+        <article class="st-card${full ? " full" : ""}" data-star-card="${id}">
+          <div class="st-head">
+            <button type="button" class="st-who" data-user="${esc(x.u)}">
+              <span class="st-ava">${av(x.ava, x.pic)}</span>
+              <span class="st-name"><b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${esc(x.town || "우리 동네")}${x.t ? " · " + ago(x.t) : ""}</small></span>
+            </button>
+            <button type="button" class="st-more" data-star-menu="${id}" aria-label="메뉴">${ICON.more}</button>
+          </div>
+          <div class="st-photo" data-star-tap="${id}">
+            <div class="st-strip">${ph.map(p => `<img src="${esc(p.u || p.t)}" alt="" loading="lazy" draggable="false">`).join("")}</div>
+            ${ph.length > 1 ? `<span class="st-count">1/${ph.length}</span><div class="st-dots">${ph.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
+            <span class="st-burst">${ICON.paw(true)}</span>
+          </div>
+          <div class="st-acts">
+            <button type="button" class="st-act st-like${on ? " on" : ""}" data-star-like="${id}" aria-label="발바닥 꾹">${ICON.paw(on)}</button>
+            <button type="button" class="st-act" data-star-open="${id}" data-focus="1" aria-label="댓글">${ICON.cmt}</button>
+            <button type="button" class="st-act" data-star-share="${id}" aria-label="공유">${ICON.share}</button>
+          </div>
+          <p class="st-likes" data-star-n="${id}">${likes.length ? `발바닥 <b>${likes.length}</b>개` : "첫 발바닥을 꾹 눌러 주세요"}</p>
+          ${text ? `<p class="st-text${full ? " full" : ""}"><b>${esc(x.nick || "이웃")}</b> ${esc(text)}</p>` : ""}
+          ${full ? "" : `<button type="button" class="st-cmts" data-star-open="${id}">${x.cmt ? `댓글 ${x.cmt}개 모두 보기` : "댓글 달기"}</button>`}
+        </article>`;
+    };
+
+    function star() {
+      const rows = (d.star || []).filter(x => !x.u || !blocked[x.u]);
+      const items = list("star", rows, x => starCard(x));
+      return `<div class="st-feed">${items || ""}</div>${moreBtn("star")}${fab("star")}`;
+    }
+
+    // 펫스타 글 자세히 (댓글 포함)
+    let cmts = [];
+    async function openStar(id, focus = false) {
+      let x = findRow("star", id);
+      if (!x && app.star) { try { x = await app.star.get(id); } catch (e) { console.warn(e); } }
+      if (!x) return toast("게시물을 찾을 수 없어요. 지워졌을 수 있어요.");
+      remember("star", x);
+      if (prof) { profBack = true; }
+      postOpen = { kind: "star", id };
+      cmts = null;
+      document.body.classList.add("in-post");
+      $("post").innerHTML = `
+        <div class="pd st-pd">
+          <div class="pd-top solid" id="pdTop">
+            <button type="button" class="pd-ic" data-post-close="1" aria-label="뒤로">${ICON.back}</button>
+            <span class="pd-top-t" style="opacity:1">펫스타</span>
+            <span class="pd-ic"></span>
+          </div>
+          ${starCard(x, true)}
+          <div class="st-cl" id="cmtList"><p class="st-cl-empty">댓글을 불러오는 중…</p></div>
+          <form id="cmtForm" class="st-cf">
+            <span class="st-ava">${me.profile ? av(me.profile.ava, me.profile.photo) : "🐾"}</span>
+            <input name="c" maxlength="300" placeholder="${member() ? "따뜻한 댓글을 남겨 주세요" : "로그인하고 댓글을 남겨 보세요"}" autocomplete="off" enterkeyhint="send">
+            <button type="submit">게시</button>
+          </form>
+        </div>`;
+      $("post").className = "show";
+      $("post").scrollTop = 0;
+      $("post").onscroll = null;
+      if (focus && member()) setTimeout(() => $("cmtForm") && $("cmtForm").querySelector("input").focus(), 250);
+      loadCmts(id);
+    }
+
+    async function loadCmts(id) {
+      try {
+        const list = app.star ? await app.star.comments(id) : [];
+        if (!postOpen || postOpen.id !== id) return;
+        cmts = list;
+      } catch (e) {
+        console.warn("댓글 불러오기 실패:", e);
+        cmts = [];
+      }
+      renderCmts();
+    }
+
+    function renderCmts() {
+      const box = $("cmtList");
+      if (!box || !postOpen) return;
+      const x = findRow("star", postOpen.id) || {};
+      const rows = (cmts || []).filter(c => !c.u || !blocked[c.u]);
+      box.innerHTML = rows.length ? rows.map(c => `
+        <div class="st-c">
+          <button type="button" class="st-ava" data-user="${esc(c.u)}">${av(c.ava, c.pic)}</button>
+          <div class="st-cb">
+            <p><button type="button" class="st-cn" data-user="${esc(c.u)}">${esc(c.nick || "이웃")}</button>${c.u === x.u ? '<span class="st-writer">작성자</span>' : ""} ${esc(c.text)}</p>
+            <small>${ago(c.t)}${c.mine || x.mine || me.admin ? ` · <button type="button" class="st-cdel" data-cmt-del="${esc(c.id)}">삭제</button>` : ""}</small>
+          </div>
+        </div>`).join("") : '<p class="st-cl-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요 💬</p>';
+    }
+
+    // 발바닥(좋아요) 꾹
+    function starLike(id, only = false) {
+      if (!member()) {
+        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        else openGate("welcome", "발바닥을 누르려면 회원가입이나 로그인을 해 주세요 🐾");
+        return;
+      }
+      const x = findRow("star", id);
+      if (!x || !app.star) return;
+      const uid = myUid();
+      const had = (x.likes || []).includes(uid);
+      if (only && had) return;
+      x.likes = had ? x.likes.filter(u => u !== uid) : [...(x.likes || []), uid];
+      paintLike(x);
+      app.star.like(id, !had).catch(err => {
+        console.warn("발바닥 실패:", err);
+        x.likes = had ? [...x.likes, uid] : x.likes.filter(u => u !== uid);
+        paintLike(x);
+        toast("잠시 후 다시 눌러 주세요.");
+      });
+    }
+    function paintLike(x) {
+      const on = (x.likes || []).includes(myUid());
+      const n = (x.likes || []).length;
+      document.querySelectorAll(`[data-star-like="${CSS.escape(x.id)}"]`).forEach(b => {
+        b.classList.toggle("on", on);
+        b.innerHTML = ICON.paw(on);
+        if (on) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+      });
+      document.querySelectorAll(`[data-star-n="${CSS.escape(x.id)}"]`).forEach(p => {
+        p.innerHTML = n ? `발바닥 <b>${n}</b>개` : "첫 발바닥을 꾹 눌러 주세요";
+      });
+    }
+
+    // 사진: 한 번 누르면 자세히(자세히 화면에선 크게 보기), 두 번 누르면 발바닥
+    let tapTimer = null, tapId = null;
+    document.addEventListener("click", e => {
+      const box = e.target.closest("[data-star-tap]");
+      if (!box) return;
+      const id = box.dataset.starTap;
+      if (tapTimer && tapId === id) {
+        clearTimeout(tapTimer);
+        tapTimer = null;
+        const b = box.querySelector(".st-burst");
+        b.classList.remove("go"); void b.offsetWidth; b.classList.add("go");
+        starLike(id, true);
+        return;
+      }
+      tapId = id;
+      const full = !!box.closest(".st-card.full");
+      const strip = box.querySelector(".st-strip");
+      tapTimer = setTimeout(() => {
+        tapTimer = null;
+        if (full) openViewer(Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth)));
+        else openStar(id);
+      }, 260);
+    });
+    // 사진 넘기면 번호·점 바꾸기
+    document.addEventListener("scroll", e => {
+      const s = e.target;
+      if (!s.classList || !s.classList.contains("st-strip")) return;
+      const k = Math.round(s.scrollLeft / Math.max(1, s.clientWidth));
+      const box = s.parentElement;
+      const c = box.querySelector(".st-count");
+      if (c) c.textContent = `${k + 1}/${s.children.length}`;
+      box.querySelectorAll(".st-dots i").forEach((d, i) => d.classList.toggle("on", i === k));
+    }, true);
+
+    async function shareStar(id) {
+      const x = findRow("star", id) || {};
+      const url = location.origin + location.pathname + "#star/" + id;
+      const text = `${x.nick || "이웃"}님의 펫스타 📸 ${(vals(x)[0] || "").slice(0, 40)}`;
+      try {
+        if (navigator.share) await navigator.share({ title: "멍냥마을 펫스타", text, url });
+        else { await navigator.clipboard.writeText(url); toast("링크를 복사했어요. 친구에게 붙여넣어 보내 보세요!"); }
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        try { await navigator.clipboard.writeText(url); toast("링크를 복사했어요."); } catch (_) { prompt("이 링크를 복사해 주세요", url); }
+      }
+    }
+
+    function starMenu(id) {
+      const x = findRow("star", id);
+      if (!x) return;
+      if (!x.mine) return openActions("star", id);
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-star-edit="${esc(id)}">✏️ 문구·사진 수정</button>
+          <button type="button" class="warn" data-del="star:${esc(id)}">🗑️ 삭제</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    // 공유 링크(#star/번호)로 들어오면 그 글 열기
+    (function openFromLink() {
+      const m = location.hash.match(/^#star\/([\w-]{6,40})$/);
+      if (!m) return;
+      let n = 0;
+      const t = setInterval(() => {
+        if (app.star && app.auth && app.auth.uid()) {
+          clearInterval(t);
+          history.replaceState(null, "", location.pathname + location.search);
+          view = "펫스타";
+          draw();
+          openStar(m[1]);
+        } else if (++n > 40) clearInterval(t);
+      }, 250);
+    })();
+
+    // ===== 이웃 프로필 =====
+    let prof = null;        // { uid, user, rows, tab }
+    let profBack = false;   // 프로필에서 글을 열었는지
+    let profFrom = null;    // 글 화면에서 프로필을 열었으면 그 글 (닫을 때 돌아가기)
+
+    function openProfile(uid) {
+      if (!uid) return;
+      profFrom = postOpen ? { ...postOpen } : null;
+      if (postOpen) closePost(true);
+      prof = { uid, user: null, rows: null, tab: "star" };
+      document.body.classList.add("in-post");
+      $("prof").className = "show";
+      renderProfile();
+      $("prof").scrollTop = 0;
+      if (!app.users) return;
+      Promise.all([app.users.get(uid), app.users.posts(uid)]).then(([u, rows]) => {
+        if (!prof || prof.uid !== uid) return;
+        prof.user = u || { gone: true };
+        prof.rows = rows;
+        if (!rows.star.length) prof.tab = rows.used.length ? "used" : rows.pets.length ? "pets" : "star";
+        renderProfile();
+      }).catch(err => {
+        console.warn("프로필 불러오기 실패:", err);
+        if (!prof || prof.uid !== uid) return;
+        prof.user = prof.user || { gone: true };
+        prof.rows = { star: [], used: [], pets: [] };
+        renderProfile();
+      });
+    }
+
+    function renderProfile() {
+      if (!prof) return;
+      const u = prof.user || {};
+      const r = prof.rows;
+      const isMe = prof.uid === myUid();
+      const n = k => r ? r[k].length : "·";
+      const tabs = [["star", "펫스타"], ["used", "마켓"], ["pets", "유기펫"]];
+      let body = '<p class="pf-empty">불러오는 중…</p>';
+      if (r) {
+        const rows = r[prof.tab].filter(x => !x.u || !blocked[x.u]);
+        if (!rows.length) body = `<p class="pf-empty">${prof.tab === "star" ? "아직 올린 사진이 없어요 📸" : "아직 올린 글이 없어요"}</p>`;
+        else if (prof.tab === "star") body = `<div class="pf-grid">${rows.map(x => { remember("star", x); const p = (x.photos || [])[0]; return `<button type="button" data-star-open="${esc(x.id)}">${p ? `<img src="${esc(p.t || p.u)}" alt="" loading="lazy">` : "📸"}${(x.photos || []).length > 1 ? '<i class="pf-multi"></i>' : ""}</button>`; }).join("")}</div>`;
+        else if (prof.tab === "used") body = `<div class="m-list">${rows.map(marketItem).join("")}</div>`;
+        else body = `<div class="p-grid">${rows.map(petCard).join("")}</div>`;
+      }
+      $("prof").innerHTML = `
+        <div class="pf">
+          <div class="pd-top solid">
+            <button type="button" class="pd-ic" data-prof-close="1" aria-label="뒤로">${ICON.back}</button>
+            <span class="pd-top-t" style="opacity:1">${esc(u.nick || "프로필")}</span>
+            ${!isMe && !u.gone ? `<button type="button" class="pd-ic" data-prof-menu="1" aria-label="메뉴">${ICON.more}</button>` : '<span class="pd-ic"></span>'}
+          </div>
+          <div class="pf-card">
+            <span class="pf-ava">${u.gone ? "🐾" : av(u.ava, u.photo)}</span>
+            <b class="pf-nick">${u.gone ? "찾을 수 없는 이웃" : esc(u.nick || "…")}${u.admin ? '<span class="badge">관리자</span>' : ""}</b>
+            <p class="pf-town">${u.gone ? "탈퇴했거나 정보를 볼 수 없어요" : `📍 ${esc(u.town || "우리 동네")} ${townBadge(u.townAt)}`}</p>
+            <div class="pf-stats">${tabs.map(([k, t]) => `<button type="button" class="${prof.tab === k ? "on" : ""}" data-prof-tab="${k}"><b>${n(k)}</b><span>${t}</span></button>`).join("")}</div>
+            ${isMe ? '<button type="button" class="pf-btn" data-my="1">나의 멍냥으로 가기</button>' : ""}
+          </div>
+          <div class="pf-body">${body}</div>
+        </div>`;
+    }
+
+    function closeProfile() {
+      prof = null;
+      profBack = false;
+      $("prof").className = "";
+      $("prof").innerHTML = "";
+      const from = profFrom;
+      profFrom = null;
+      if (from) { from.kind === "star" ? openStar(from.id) : openPost(from.kind, from.id); return; }
+      if (!postOpen) document.body.classList.remove("in-post");
     }
 
     // 프로필: 사진이 있으면 사진, 없으면 이모지
@@ -5896,6 +6539,46 @@
 
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
+
+      // 펫스타 · 프로필 · 위치
+      if (ds.starLike) starLike(ds.starLike);
+      if (ds.starOpen) {
+        if (postOpen && postOpen.id === ds.starOpen) { const i = $("cmtForm") && $("cmtForm").querySelector("input"); if (i && member()) i.focus(); }
+        else openStar(ds.starOpen, !!ds.focus);
+      }
+      if (ds.starShare) shareStar(ds.starShare);
+      if (ds.starMenu) starMenu(ds.starMenu);
+      if (ds.starEdit) { closeSheet(); openWrite("star", ds.starEdit); }
+      if (ds.cmtDel && postOpen && app.star && confirm("이 댓글을 지울까요?")) {
+        const pid = postOpen.id;
+        app.star.delComment(pid, ds.cmtDel).then(() => { const x = findRow("star", pid); if (x) x.cmt = Math.max(0, (x.cmt || 1) - 1); loadCmts(pid); })
+          .catch(err => { console.warn("댓글 삭제 실패:", err); toast("지우지 못했어요."); });
+      }
+      if (ds.user) openProfile(ds.user);
+      if (ds.profClose) closeProfile();
+      if (ds.profTab && prof) { prof.tab = ds.profTab; renderProfile(); }
+      if (ds.profMenu && prof && prof.user) {
+        const nk = esc(prof.user.nick || "이웃");
+        openPanel(`
+          <div class="menu-list">
+            <button type="button" data-block="${esc(prof.uid)}" data-block-nick="${nk}">🙈 ${nk} 님 차단하기</button>
+            ${me.admin ? `<button type="button" class="warn" data-ban="${esc(prof.uid)}" data-ban-nick="${nk}">⛔ ${nk} 님 이용 정지 (관리자)</button>` : ""}
+            <button type="button" class="cancel" data-sheet-close="1">취소</button>
+          </div>`);
+      }
+      if (ds.townVerify) verifyTown();
+      if (ds.km !== undefined) setRange(+ds.km);
+      if (ds.kmRe) { toast("📍 위치를 다시 찾고 있어요…"); locate().then(draw).catch(e => alert(geoMsg(e))); }
+      if (ds.wGeo && w) {
+        btn.disabled = true;
+        btn.textContent = "찾는 중…";
+        locate().then(g => {
+          if (!w) return;
+          $("wTown").value = g.town;
+          w.geo = { lat: r2(g.lat), lng: r2(g.lng) };
+          $("wGeoNote").textContent = "✓ 내 위치가 약 1km 단위로 함께 올라가요. 가까운 이웃에게 먼저 보여요.";
+        }).catch(e => alert(geoMsg(e))).finally(() => { btn.disabled = false; btn.textContent = "현재 위치"; });
+      }
 
       // 스토어
       if (ds.storeCols) {
@@ -6014,7 +6697,7 @@
       // 마켓 · 유기펫
       if (btn.dataset.post) {
         const [kind, id] = btn.dataset.post.split(":");
-        openPost(kind, id);
+        if (kind === "star") openStar(id); else openPost(kind, id);
       }
       if (btn.dataset.postClose) closePost();
       if (btn.dataset.viewerClose) closeViewer();
@@ -6209,10 +6892,6 @@
         view = v;
         draw();
       }
-      if (l !== undefined) {
-        liked[l] = !liked[l];
-        draw();
-      }
       if (t) {
         cur = t;
         editing = null;
@@ -6238,7 +6917,7 @@
         if (shop) renderShop(false);
       },
       // 서버에 연결되면 예시 글을 지우고 서버 글만 보여 줌
-      reset: () => { d = { pets: [], used: [], chat: [] }; },
+      reset: () => { d = { pets: [], used: [], chat: [], star: [] }; },
       isWanted: k => wanted.has(k),
       setRooms: list => {
         rooms = list;
@@ -6291,7 +6970,10 @@
     // 스토어·마켓 정렬, 스토어·유기펫 찾기
     document.addEventListener("change", e => {
       if (e.target.id === "sSort" && shop) { shop.sort = e.target.value; renderShop(false); }
-      if (e.target.id === "mSort") { mf.sort = e.target.value; draw(); }
+      if (e.target.id === "mSort") {
+        mf.sort = e.target.value;
+        if (mf.sort === "near" && !myGeo) setRange(mf.km); else draw();
+      }
     });
     const refocus = id => {
       const i = $(id);
@@ -6351,6 +7033,36 @@
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
 
+      if (form.getAttribute("id") === "cmtForm") {
+        const input = form.querySelector("input");
+        const text = input.value.trim();
+        if (!postOpen || postOpen.kind !== "star") return;
+        if (!member()) {
+          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          else openGate("welcome", "댓글을 달려면 회원가입이나 로그인을 해 주세요 🐾");
+          return;
+        }
+        if (me.banned) return toast("이용이 정지된 계정이라 댓글을 달 수 없어요.");
+        if (!text) return;
+        const pid = postOpen.id;
+        input.value = "";
+        input.disabled = true;
+        try {
+          await app.star.addComment(pid, text.slice(0, 300));
+          const x = findRow("star", pid);
+          if (x) x.cmt = (x.cmt || 0) + 1;
+          await loadCmts(pid);
+          const l = $("cmtList");
+          if (l && l.lastElementChild) l.lastElementChild.scrollIntoView({ block: "nearest" });
+        } catch (err) {
+          console.warn("댓글 실패:", err);
+          input.value = text;
+          toast("댓글을 달지 못했어요. (" + String(err.code || err.message || "").replace(/^firestore\//, "") + ")");
+        }
+        input.disabled = false;
+        return;
+      }
+
       if (form.getAttribute("id") === "homeShopSearch") {
         const q = String(f.get("q") || form.querySelector("input").value || "").trim();
         document.activeElement && document.activeElement.blur();
@@ -6375,7 +7087,10 @@
       if (form.getAttribute("id") === "writeForm") {
         if (!w || w.busy || !app.posts) return;
         const used = w.kind === "used";
-        const title = String(f.get("title") || "").trim();
+        const isStar = w.kind === "star";
+        const title = isStar ? "-" : String(f.get("title") || "").trim();
+        const stext = String(f.get("text") || "").trim();
+        const place = String(f.get("place") || "").trim();
         const town = String(f.get("town") || "").trim();
         const desc = String(f.get("desc") || "").trim();
         const body = String(f.get("body") || "").trim();
@@ -6387,6 +7102,7 @@
         if (!used && !desc) return msg("보호소 · 지역 · 특징을 입력해 주세요.");
         w.files = w.files.filter(x => !x.drop);
         renderWPhotos();
+        if (isStar && !w.photos.length && !w.files.length) return msg("사진을 한 장 이상 올려 주세요.");
         const notYet = w.files.map((x, i) => x.crop ? -1 : i).filter(i => i >= 0);
         if (notYet.length) {
           msg("사진 크기를 먼저 맞춰 주세요.");
@@ -6404,14 +7120,16 @@
             photos.push(await app.posts.upload(w.files[i].file, w.files[i].crop));
           }
           msg("저장하는 중…");
-          const data = used
-            ? { name: title, town, price: w.free ? "나눔" : Number(num).toLocaleString("ko-KR") + "원", body, photos }
-            : { title, desc, body, photos };
+          const data = isStar
+            ? { text: stext, photos, ...(w.id ? {} : { town: (me.profile && me.profile.town) || "" }) }
+            : used
+            ? { name: title, town, price: w.free ? "나눔" : Number(num).toLocaleString("ko-KR") + "원", body, photos, ...(w.geo ? { lat: w.geo.lat, lng: w.geo.lng } : {}) }
+            : { title, desc, body, photos, ...(place ? { place } : {}) };
           const editId = w.id;
           await app.posts.save(w.kind, editId, data);
           closeWrite();
           if (editId && postOpen) closePost();
-          toast(editId ? "글을 고쳤어요." : "글을 올렸어요! 🎉");
+          toast(editId ? "글을 고쳤어요." : isStar ? "펫스타에 올렸어요! 📸" : "글을 올렸어요! 🎉");
         } catch (err) {
           console.warn("글 올리기 실패:", err);
           const code = String(err.code || err.message || "").replace(/^(storage|firestore)\//, "");
@@ -6583,7 +7301,7 @@
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
       const {
         getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, getDoc, getDocs, doc, writeBatch,
-        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment, deleteField
+        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment, deleteField, arrayUnion, arrayRemove
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
       const fb = initializeApp(firebaseConfig);
@@ -6602,7 +7320,8 @@
       const shape = {
         used: { keys: ["name", "town", "price"], page: 20 },
         pets: { keys: ["title", "desc"], page: 20 },
-        chat: { keys: ["text"], page: 30 }
+        chat: { keys: ["text"], page: 30 },
+        star: { keys: ["text"], page: 20 }
       };
 
       let stops = [];          // 내 프로필 구독 (사용자가 바뀌면 끊고 다시)
@@ -6728,6 +7447,12 @@
         nick: x.get("nick") || "",
         ava: x.get("ava") || "",
         pic: x.get("pic") || "",
+        town: x.get("town") || "",
+        place: x.get("place") || "",
+        lat: typeof x.get("lat") === "number" ? x.get("lat") : null,
+        lng: typeof x.get("lng") === "number" ? x.get("lng") : null,
+        likes: x.get("likes") || [],
+        cmt: x.get("cmt") || 0,
         v: shape[kind].keys.map(k => x.get(k) || "")
       });
 
@@ -6798,6 +7523,64 @@
           return us.docs
             .map(x => ({ id: x.id, ...x.data(), banned: banned.has(x.id), admin: x.id === ADMIN_UID }))
             .sort((a, b) => (a.nick || "").localeCompare(b.nick || "", "ko"));
+        }
+      };
+
+      // 펫스타: 발바닥(좋아요) · 댓글
+      app.star = {
+        get: async id => {
+          const s = await getDoc(doc(db, "star", id));
+          return s.exists() ? toRow("star", s) : null;
+        },
+        like: (id, on) => updateDoc(doc(db, "star", id), { likes: on ? arrayUnion(auth.currentUser.uid) : arrayRemove(auth.currentUser.uid) }),
+        comments: async id => {
+          const s = await getDocs(query(collection(db, "star", id, "cmts"), orderBy("createdAt", "asc"), limit(300)));
+          return s.docs.map(x => ({
+            id: x.id,
+            u: x.get("uid") || "",
+            nick: x.get("nick") || "",
+            ava: x.get("ava") || "",
+            pic: x.get("pic") || "",
+            text: x.get("text") || "",
+            t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
+            mine: x.get("uid") === auth.currentUser?.uid
+          }));
+        },
+        addComment: (id, text) => {
+          const b = writeBatch(db);
+          b.set(doc(collection(db, "star", id, "cmts")), {
+            uid: auth.currentUser.uid,
+            nick: profile?.nick || "",
+            ava: profile?.ava || "",
+            ...(profile?.photo ? { pic: profile.photo } : {}),
+            text,
+            createdAt: serverTimestamp()
+          });
+          b.update(doc(db, "star", id), { cmt: increment(1) });
+          return b.commit();
+        },
+        delComment: (id, cid) => {
+          const b = writeBatch(db);
+          b.delete(doc(db, "star", id, "cmts", cid));
+          b.update(doc(db, "star", id), { cmt: increment(-1) });
+          return b.commit();
+        }
+      };
+
+      // 이웃 프로필
+      app.users = {
+        get: async uid => {
+          const s = await getDoc(doc(db, "users", uid));
+          if (!s.exists()) return null;
+          return { ...s.data(), townAt: s.get("townAt")?.toMillis?.() || 0, admin: uid === ADMIN_UID };
+        },
+        posts: async uid => {
+          const out = {};
+          await Promise.all(["star", "used", "pets"].map(async k => {
+            const s = await getDocs(query(collection(db, k), where("uid", "==", uid), limit(60)));
+            out[k] = s.docs.map(x => toRow(k, x)).sort((a, b) => b.t - a.t);
+          }));
+          return out;
         }
       };
 
@@ -6971,6 +7754,7 @@
           if (id) return updateDoc(doc(db, kind, id), { ...full, updatedAt: serverTimestamp() });
           return addDoc(collection(db, kind), {
             ...full,
+            ...(kind === "star" ? { likes: [], cmt: 0 } : {}),
             uid: auth.currentUser.uid,
             createdAt: serverTimestamp(),
             nick: profile?.nick || "",
@@ -7284,8 +8068,19 @@
             url = await getDownloadURL(r);
           }
           const { nick, town, ava } = profile;
-          await setDoc(doc(db, "users", uid), url ? { nick, town, ava, photo: url } : { nick, town, ava });
+          const keepTown = profile.townAt ? { townAt: profile.townAt } : {};
+          await setDoc(doc(db, "users", uid), url ? { nick, town, ava, photo: url, ...keepTown } : { nick, town, ava, ...keepTown });
           if (old) deleteObject(sref(storage, old)).catch(() => {});
+        },
+
+        // 동네 인증: GPS로 찾은 동네로 바꾸고 인증 시각 남기기
+        setTown: async town => {
+          const { nick, ava } = profile;
+          await setDoc(doc(db, "users", auth.currentUser.uid), {
+            nick, ava, town,
+            ...(profile.photo ? { photo: profile.photo } : {}),
+            townAt: serverTimestamp()
+          });
         },
 
         // 프로필 저장: 닉네임 자리 차지 + 예전 닉네임 자리 비우기를 한 번에
@@ -7294,7 +8089,12 @@
           const key = p.nick.toLowerCase();
           const oldKey = oldNick ? oldNick.toLowerCase() : "";
           const b = writeBatch(db);
-          b.set(doc(db, "users", uid), profile?.photo ? { ...p, photo: profile.photo } : p);
+          // 사진·동네 인증은 그대로 (동네를 직접 바꾸면 인증은 풀림)
+          b.set(doc(db, "users", uid), {
+            ...p,
+            ...(profile?.photo ? { photo: profile.photo } : {}),
+            ...(profile?.townAt && profile.town === p.town ? { townAt: profile.townAt } : {})
+          });
           const own = await getDoc(doc(db, "nicknames", key));
           if (!own.exists()) b.set(doc(db, "nicknames", key), { uid });
           if (oldKey && oldKey !== key) {

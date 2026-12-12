@@ -66,7 +66,8 @@ service cloud.firestore {
              && request.auth.token.get("email", null) is string) || admin())
         && okNick(request.resource.data.nick)
         && okText("town", 20) && okText("ava", 8)
-        && request.resource.data.keys().hasOnly(["nick", "town", "ava", "photo"])
+        && request.resource.data.keys().hasOnly(["nick", "town", "ava", "photo", "townAt"])
+        && (!("townAt" in request.resource.data) || request.resource.data.townAt is timestamp)
         && (!("photo" in request.resource.data)
             || (request.resource.data.photo is string && request.resource.data.photo.size() <= 600))
         && getAfter(path("nicknames", request.resource.data.nick.lower())).data.uid == uid;
@@ -103,7 +104,7 @@ service cloud.firestore {
         && id == request.resource.data.postId + "_" + request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
-        && request.resource.data.kind in ["used", "pets", "chat", "dm"]
+        && request.resource.data.kind in ["used", "pets", "chat", "dm", "star"]
         && okText("reason", 30)
         && request.resource.data.postId is string && request.resource.data.postId.size() <= 40
         && request.resource.data.target is string && request.resource.data.target.size() <= 128
@@ -138,7 +139,11 @@ service cloud.firestore {
       return (!("photos" in d) || (d.photos is list && d.photos.size() <= 5))
         && (!("body" in d) || (d.body is string && d.body.size() <= 2000))
         && (!("kw" in d) || (d.kw is list && d.kw.size() <= 100))
-        && (!("pic" in d) || (d.pic is string && d.pic.size() <= 600));
+        && (!("pic" in d) || (d.pic is string && d.pic.size() <= 600))
+        && (!("lat" in d) || (d.lat is number && d.lat >= -90 && d.lat <= 90))
+        && (!("lng" in d) || (d.lng is number && d.lng >= -180 && d.lng <= 180))
+        && (!("place" in d) || (d.place is string && d.place.size() <= 100))
+        && (!("town" in d) || (d.town is string && d.town.size() <= 80));
     }
 
     // 관리자의 예시 글 (가짜 이웃 이름)
@@ -194,9 +199,9 @@ service cloud.firestore {
       allow read: if true;
       allow create: if ((base() && !("demo" in request.resource.data)) || demoPost())
         && okText("name", 80) && okText("town", 80) && okText("price", 30) && okExtra()
-        && request.resource.data.keys().hasOnly(["name", "town", "price", "body", "photos", "kw", "uid", "createdAt", "nick", "ava", "pic", "demo"]);
+        && request.resource.data.keys().hasOnly(["name", "town", "price", "body", "photos", "kw", "uid", "createdAt", "nick", "ava", "pic", "demo", "lat", "lng"]);
       allow update: if mineEdit() && okText("name", 80) && okText("town", 80) && okText("price", 30) && okExtra()
-        && request.resource.data.keys().hasOnly(["name", "town", "price", "body", "photos", "kw", "uid", "createdAt", "nick", "ava", "pic", "updatedAt"]);
+        && request.resource.data.keys().hasOnly(["name", "town", "price", "body", "photos", "kw", "uid", "createdAt", "nick", "ava", "pic", "updatedAt", "lat", "lng"]);
       allow delete: if mine();
     }
 
@@ -205,13 +210,52 @@ service cloud.firestore {
       allow read: if true;
       allow create: if ((base() && !("demo" in request.resource.data)) || demoPost())
         && okText("title", 80) && okText("desc", 80) && okExtra()
-        && request.resource.data.keys().hasOnly(["title", "desc", "body", "photos", "uid", "createdAt", "nick", "ava", "pic", "demo"]);
+        && request.resource.data.keys().hasOnly(["title", "desc", "body", "photos", "uid", "createdAt", "nick", "ava", "pic", "demo", "place"]);
       allow update: if mineEdit() && okText("title", 80) && okText("desc", 80) && okExtra()
-        && request.resource.data.keys().hasOnly(["title", "desc", "body", "photos", "uid", "createdAt", "nick", "ava", "pic", "updatedAt"]);
+        && request.resource.data.keys().hasOnly(["title", "desc", "body", "photos", "uid", "createdAt", "nick", "ava", "pic", "updatedAt", "place"]);
       allow delete: if mine();
     }
 
     // 동네 채팅
+    // 펫스타: 사진 1~5장 + 문구, 발바닥(좋아요)은 내 것만 넣고 빼기, 댓글 수는 1씩
+    function okStar() {
+      let d = request.resource.data;
+      return d.text is string && d.text.size() <= 1000
+        && d.photos is list && d.photos.size() >= 1 && d.photos.size() <= 5;
+    }
+
+    match /star/{id} {
+      allow read: if true;
+      allow create: if base() && !("demo" in request.resource.data)
+        && okStar() && okExtra()
+        && request.resource.data.likes == [] && request.resource.data.cmt == 0
+        && request.resource.data.keys().hasOnly(["text", "photos", "town", "likes", "cmt", "uid", "createdAt", "nick", "ava", "pic"]);
+      allow update: if (mineEdit() && okStar()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["text", "photos", "updatedAt"]))
+        || (member() && !banned()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["likes"])
+            && request.resource.data.likes is list && request.resource.data.likes.size() <= 20000
+            && request.resource.data.likes.toSet().difference(resource.data.likes.toSet()).hasOnly([request.auth.uid])
+            && resource.data.likes.toSet().difference(request.resource.data.likes.toSet()).hasOnly([request.auth.uid]))
+        || (member() && !banned()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["cmt"])
+            && (request.resource.data.cmt == resource.data.cmt + 1 || request.resource.data.cmt == resource.data.cmt - 1));
+      allow delete: if mine();
+
+      match /cmts/{cid} {
+        allow read: if true;
+        allow create: if member() && !banned()
+          && exists(path("star", id))
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && okText("text", 300) && okText("nick", 12) && okText("ava", 8)
+          && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
+          && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
+        allow delete: if request.auth != null
+          && (resource.data.uid == request.auth.uid || get(path("star", id)).data.uid == request.auth.uid || admin());
+      }
+    }
+
     match /chat/{id} {
       allow read: if true;
       allow create: if base() && okText("text", 80) && okExtra()
