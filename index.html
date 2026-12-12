@@ -3969,6 +3969,26 @@
     .inst-btns button { flex: 1; margin: 0; padding: 12px; border-radius: 14px; font-size: 14.5px; font-weight: 700; }
     .inst-btns .later { background: #f2f4f6; color: #4e5968; }
     .inst-btns .go { background: var(--main); color: #ffffff; }
+    /* ===== 관리자 통계 ===== */
+    .stt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .stt { display: grid; gap: 1px; padding: 14px; border-radius: 16px; background: #f6f2ec; text-align: left; }
+    .stt b { font-size: 24px; letter-spacing: -0.5px; }
+    .stt span { font-size: 13px; font-weight: 600; }
+    .stt small { color: var(--sub); font-size: 11.5px; }
+    .stt-h { margin: 18px 0 8px; font-size: 14px; font-weight: 700; text-align: left; }
+    .stt-bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding: 18px 4px 0; border-radius: 16px; background: #f6f2ec; }
+    .stt-bars span { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+    .stt-bars i { position: relative; display: block; width: 100%; min-height: 2px; border-radius: 5px 5px 0 0; background: var(--main); }
+    .stt-bars em { position: absolute; top: -16px; left: 0; right: 0; color: var(--ink); font-size: 10.5px; font-style: normal; font-weight: 700; text-align: center; }
+    .stt-bars small { margin: 3px 0 4px; color: var(--sub); font-size: 10px; }
+    .stt-list { overflow: hidden; border-radius: 16px; background: #f6f2ec; }
+    .stt-row { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 12px 14px; border-radius: 0; border-bottom: 1px solid #ebe4da; background: none; color: var(--ink); font-size: 14px; font-weight: 400; text-align: left; }
+    .stt-row:last-child { border-bottom: 0; }
+    .stt-row span { flex: 1; }
+    .stt-row b { font-size: 15px; }
+    .stt-row b.red { color: #e5483d; }
+    .stt-row em { min-width: 58px; color: #2e9e5b; font-size: 12px; font-style: normal; font-weight: 700; text-align: right; }
+    .stats .menu-list { margin-top: 12px; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4763,7 +4783,7 @@
           ${me.banned ? '<p class="msg bad" style="text-align:center">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
           ${me.phone ? "" : '<button type="button" data-verify-phone="1" style="margin-top:18px">📱 휴대폰 인증하기</button>'}
           <button type="button" data-edit-profile="1" style="margin-top:${me.phone ? 18 : 0}px">프로필 수정</button>
-          ${me.admin ? '<button type="button" data-admin="1">🛡️ 관리자 · 신고 목록</button><button type="button" data-members="1">👥 가입한 사람들</button>' : ""}
+          ${me.admin ? '<button type="button" data-stats="1">📈 관리자 통계</button><button type="button" data-admin="1">🛡️ 관리자 · 신고 목록</button><button type="button" data-members="1">👥 가입한 사람들</button>' : ""}
           ${Object.keys(blocked).length ? `<button type="button" class="out" data-blocklist="1">차단한 이웃 ${Object.keys(blocked).length}명</button>` : ""}
           <button type="button" class="out" data-logout="1">로그아웃</button>
           <div class="sheet-links">
@@ -4879,7 +4899,8 @@
 
           <div class="my-card">
             <h3>설정</h3>
-            ${me.admin ? `<button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
+            ${me.admin ? `<button type="button" class="my-row" data-stats="1">📈 관리자 통계</button>
+              <button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
               <button type="button" class="my-row" data-members="1">👥 가입한 사람들</button>
               ${localStorage.getItem("demoCleaned") ? "" : '<button type="button" class="my-row warn" data-demo-all-clear="1">🧹 예시 글 · 시험용 대화방 모두 지우기 (한 번만)</button>'}` : ""}
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
@@ -7540,6 +7561,50 @@
       }, 20000);
     }
 
+    // ===== 관리자 통계 =====
+    async function openStats() {
+      openPanel('<b class="sheet-title">📈 멍냥마을 통계</b><p class="sheet-sub">세는 중이에요… (몇 초 걸려요)</p>');
+      try {
+        const s = await app.admin.stats();
+        const max = Math.max(1, ...s.join.map(x => x.n));
+        const P = s.posts || {};
+        const card = (n, t, sub) => `<div class="stt"><b>${Number(n || 0).toLocaleString("ko-KR")}</b><span>${t}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+        const row = (k, t) => P[k] ? `<div class="stt-row"><span>${t}</span><b>${P[k].all.toLocaleString("ko-KR")}</b><em>${P[k].today ? `오늘 +${P[k].today}` : ""}</em></div>` : "";
+        openPanel(`
+          <div class="stats">
+            <b class="sheet-title">📈 멍냥마을 통계</b>
+            <p class="sheet-sub">${new Date(s.at).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} 기준</p>
+            <div class="stt-grid">
+              ${card(s.members, "전체 회원", `프로필 완성 ${s.profiles}명`)}
+              ${card(s.newToday, "오늘 가입", `7일 동안 ${s.new7}명`)}
+              ${card(s.activeToday, "오늘 들어온 회원", `7일 동안 ${s.active7}명`)}
+              ${card(s.push, "폰 알림 켠 기기", `둘러보기 손님 ${s.guests}명`)}
+            </div>
+            <p class="stt-h">최근 14일 가입자</p>
+            <div class="stt-bars">${s.join.map(x => `<span title="${x.d} · ${x.n}명"><i style="height:${Math.round(x.n / max * 100)}%">${x.n ? `<em>${x.n}</em>` : ""}</i><small>${+x.d.slice(8)}</small></span>`).join("")}</div>
+            <p class="stt-h">글 · 활동</p>
+            <div class="stt-list">
+              ${row("used", "🛍️ 마켓 글")}
+              ${row("pets", "🐾 유기펫 글")}
+              ${row("lost", "🚨 실종 · 목격")}
+              ${row("star", "📸 펫스타")}
+              ${row("places", "👍 추천 장소")}
+              ${row("reviews", "⭐ 거래 후기")}
+              <div class="stt-row"><span>💬 1:1 대화방</span><b>${(s.rooms || 0).toLocaleString("ko-KR")}</b><em></em></div>
+            </div>
+            <p class="stt-h">관리</p>
+            <div class="stt-list">
+              <button type="button" class="stt-row" data-admin="1"><span>🚩 처리 안 한 신고</span><b class="${s.reports ? "red" : ""}">${s.reports}</b><em>보기 ›</em></button>
+              <div class="stt-row"><span>⛔ 이용 정지</span><b>${s.bans}</b><em></em></div>
+            </div>
+            <div class="menu-list"><button type="button" data-stats="1">🔄 새로 세기</button><button type="button" class="cancel" data-sheet-close="1">닫기</button></div>
+          </div>`);
+      } catch (err) {
+        console.warn("통계 실패:", err);
+        openPanel(`<b class="sheet-title">📈 멍냥마을 통계</b><p class="msg bad">통계를 불러오지 못했어요. (${esc(err.code || err.message || "")})</p><div class="menu-list"><button type="button" class="cancel" data-sheet-close="1">닫기</button></div>`);
+      }
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -7912,6 +7977,7 @@
 
       // 관리자
       if (ds.admin) openAdmin();
+      if (ds.stats) openStats();
       if (ds.members && app.admin) openMembers();
       if (ds.ban && app.admin) {
         const reason = prompt(`${ds.banNick} 님을 이용 정지할까요?\n정지 이유를 적어 주세요.`, "운영 정책 위반");
@@ -8841,6 +8907,11 @@
       // 신고 · 관리자
       const when = t => t?.toDate ? t.toDate().toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
       app.admin = {
+        stats: async () => {
+          const { getFunctions, httpsCallable } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-functions.js`);
+          const r = await httpsCallable(getFunctions(fb, "asia-northeast3"), "adminStats")();
+          return r.data;
+        },
         // 신고: 한 사람은 한 글에 한 번 (문서 번호 = 글번호_신고자)
         report: (kind, postId, reason, target, nick, text) =>
           setDoc(doc(db, "reports", postId + "_" + auth.currentUser.uid), {

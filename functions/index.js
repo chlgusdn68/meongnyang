@@ -82,3 +82,62 @@ exports.onLost = onDocumentCreated("lost/{id}", async e => {
   await Promise.all(users.docs.filter(u => u.id !== x.uid).map(u =>
     pushTo(u.id, { title, body: `${x.title} · ${x.place} (${x.desc})`, url: "./#lost/" + e.params.id, tag: "lost_" + e.params.id })));
 });
+
+// 관리자 통계: 가입자 · 접속자 · 글 수 (관리자만)
+const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const ADMIN_UID = "ag6xAUzWiUZSmVmcquw3S2mUDoE2";
+const KST = 9 * 3600000;
+const dayKey = ms => new Date(ms + KST).toISOString().slice(0, 10);   // 한국 날짜
+
+exports.adminStats = onCall(async req => {
+  if (!req.auth || req.auth.uid !== ADMIN_UID) throw new HttpsError("permission-denied", "관리자만 볼 수 있어요");
+  const now = Date.now();
+  const today = dayKey(now);
+  const days = [...Array(14)].map((_, i) => dayKey(now - (13 - i) * 86400000));
+  const join = Object.fromEntries(days.map(d => [d, 0]));
+  let members = 0, guests = 0, newToday = 0, new7 = 0, activeToday = 0, active7 = 0;
+
+  // 계정 목록 (휴대폰 인증까지 한 사람 = 회원, 그 외 = 둘러보기 손님)
+  let page;
+  do {
+    page = await admin.auth().listUsers(1000, page && page.pageToken);
+    page.users.forEach(u => {
+      const isMember = !!u.phoneNumber;
+      if (!isMember) { guests++; return; }
+      members++;
+      const made = Date.parse(u.metadata.creationTime);
+      const seen = Date.parse(u.metadata.lastRefreshTime || u.metadata.lastSignInTime || u.metadata.creationTime);
+      const dk = dayKey(made);
+      if (dk in join) join[dk]++;
+      if (dk === today) newToday++;
+      if (now - made < 7 * 86400000) new7++;
+      if (dayKey(seen) === today) activeToday++;
+      if (now - seen < 7 * 86400000) active7++;
+    });
+  } while (page.pageToken);
+
+  // 글 수 (전체 · 오늘)
+  const since = admin.firestore.Timestamp.fromMillis(Date.parse(today + "T00:00:00+09:00"));
+  const kinds = ["used", "pets", "star", "lost", "places", "reviews"];
+  const posts = {};
+  await Promise.all(kinds.map(async k => {
+    const [all, t] = await Promise.all([
+      db.collection(k).count().get(),
+      db.collection(k).where("createdAt", ">=", since).count().get()
+    ]);
+    posts[k] = { all: all.data().count, today: t.data().count };
+  }));
+  const [rooms, reports, bans, profiles, push] = await Promise.all([
+    db.collection("rooms").count().get(),
+    db.collection("reports").count().get(),
+    db.collection("bans").count().get(),
+    db.collection("users").count().get(),
+    db.collectionGroup("tokens").count().get()
+  ]);
+  return {
+    members, guests, profiles: profiles.data().count, newToday, new7, activeToday, active7,
+    join: days.map(d => ({ d, n: join[d] })),
+    posts, rooms: rooms.data().count, reports: reports.data().count, bans: bans.data().count, push: push.data().count,
+    at: now
+  };
+});
