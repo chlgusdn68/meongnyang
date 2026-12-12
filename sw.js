@@ -1,5 +1,5 @@
 // 멍냥마을 서비스워커: 앱 파일을 저장해 두고 오프라인에서도 열리게 함
-const CACHE = "meongnyang-v37";
+const CACHE = "meongnyang-v38";
 const FILES = [
   "./",
   "./index.html",
@@ -28,8 +28,10 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   // 서버(Firebase)와 주고받는 요청은 건드리지 않음
   if (new URL(e.request.url).origin !== location.origin) return;
+  // 화면(html)·서비스워커는 항상 서버에 새 버전이 있는지 물어봄 (GitHub의 10분 저장을 건너뜀)
+  const fresh = e.request.mode === "navigate" || /\/(index\.html)?$/.test(new URL(e.request.url).pathname);
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, fresh ? { cache: "no-cache" } : undefined)
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));

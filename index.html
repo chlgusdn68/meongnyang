@@ -8769,7 +8769,20 @@
     // 홈 화면 앱(PWA) 등록
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(e => console.warn("서비스워커 등록 실패:", e));
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+          // 홈 화면 앱은 다시 열어도 새로 불러오지 않으니, 앱으로 돌아올 때마다 새 버전 확인
+          document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+        }).catch(e => console.warn("서비스워커 등록 실패:", e));
+      });
+      // 새 버전이 들어오면: 글 쓰는 중이 아니면 바로 새로고침, 쓰는 중이면 알려만 주기
+      let swReloaded = false;
+      const hadSw = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadSw || swReloaded) return;
+        const busy = (typeof w !== "undefined" && w) || document.querySelector("#write.show, #room.show, #sheet .sheet-panel, #crop");
+        const inp = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+        if (!busy && !inp) { swReloaded = true; location.reload(); }
+        else if (typeof toast === "function") toast("새 버전이 준비됐어요. 앱을 다시 열면 바뀌어요 ✨");
       });
     }
   </script>
