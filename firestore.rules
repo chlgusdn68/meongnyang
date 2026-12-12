@@ -355,6 +355,16 @@ service cloud.firestore {
     }
 
     // 알림함: 받은 사람만 보고, 보낸 사람은 자기 이름으로만
+    // 건강 수첩: 나만 읽고 쓰기
+    match /health/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && !request.auth.token.firebase.sign_in_provider.matches("anonymous")
+        && request.resource.data.items is list && request.resource.data.items.size() <= 40
+        && request.resource.data.remind is list && request.resource.data.remind.size() <= 80
+        && request.resource.data.at == request.time
+        && request.resource.data.keys().hasOnly(["items", "remind", "at"]);
+    }
+
     match /notes/{uid}/items/{nid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow update: if request.auth != null && request.auth.uid == uid

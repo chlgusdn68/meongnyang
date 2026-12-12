@@ -4054,6 +4054,30 @@
     .tk-like { display: inline-flex; align-items: center; gap: 5px; width: auto; margin: 0; padding: 8px 14px; border: 1px solid #e7e0d8; border-radius: 999px; background: #ffffff; color: #4e5968; font-size: 13.5px; font-weight: 600; }
     .tk-like.on { border-color: #ffd3d7; background: #fff1f2; color: #f04452; }
     .tk-wcats { margin: 0 0 10px; }
+    /* ===== 건강 수첩 ===== */
+    .hl-btn { display: flex; align-items: center; width: 100%; padding: 15px 16px; background: #ffffff; color: var(--ink); text-align: left; }
+    .hl-btn > span { display: grid; flex: 1; gap: 2px; }
+    .hl-btn b { font-size: 15px; }
+    .hl-btn small { color: var(--sub); font-size: 12.5px; }
+    .hl-btn em, .hl-d { font-style: normal; font-weight: 700; color: var(--main); }
+    .hl-btn em.soon, .hl-d.soon { color: #f04452; }
+    .hl-btn i { color: var(--sub); font-style: normal; }
+    .hl-t { margin: 2px 0 4px; font-size: 17px; }
+    .hl-push { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; padding: 10px 12px; border-radius: 14px; background: #fff4e5; color: #8a4b00; font-size: 12.5px; }
+    .hl-push button { width: auto; margin: 0; padding: 7px 12px; border-radius: 999px; background: var(--main); color: #ffffff; font-size: 12.5px; font-weight: 700; }
+    .hl-list { display: grid; gap: 8px; margin: 12px 0; }
+    .hl-i { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 4px 10px; padding: 12px 14px; border-radius: 16px; background: #f6f2ec; }
+    .hl-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; font-size: 18px; }
+    .hl-m { display: grid; min-width: 0; }
+    .hl-m b { font-size: 14.5px; }
+    .hl-m small { color: var(--sub); font-size: 12px; }
+    .hl-acts { display: flex; grid-column: 2 / 4; gap: 6px; }
+    .hl-acts button { width: auto; margin: 0; padding: 7px 12px; border-radius: 999px; background: var(--main); color: #ffffff; font-size: 12.5px; font-weight: 600; }
+    .hl-acts button.ghost { background: #ffffff; color: #4e5968; }
+    .hl-add { width: 100%; margin: 8px 0 0; padding: 14px; border-radius: 16px; background: var(--main); color: #ffffff; font-weight: 700; }
+    .hl .cancel { width: 100%; margin-top: 8px; padding: 12px; border-radius: 16px; background: none; color: var(--sub); font-weight: 600; }
+    .hl .warn-t { color: #f04452; }
+    .hl .chips { margin-bottom: 8px; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4923,6 +4947,7 @@
               </div>
             </div>
             ${startCard()}
+            ${healthBtn()}
             ${pushBox()}
             ${standalone ? "" : '<button type="button" class="my-prof" data-inst-open="1">📲 멍냥마을 앱으로 설치하기 ›</button>'}
             <button type="button" class="my-prof" data-user="${esc(myUid())}">👤 이웃에게 보이는 내 프로필 보기 ›</button>
@@ -7514,7 +7539,7 @@
 
     // 알림을 누르거나 링크로 들어왔을 때 해당 화면 열기
     function goLink(hash, tries = 0) {
-      const m = String(hash || "").match(/^#(room|p|notes|star|lost|talk)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
+      const m = String(hash || "").match(/^#(room|p|notes|star|lost|talk|health)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
       if (!m) return;
       const [, k, a, b] = m;
       const ready = app.auth && app.auth.uid && app.auth.uid();
@@ -7526,6 +7551,9 @@
       } else if (k === "notes") {
         if (!member()) return again();
         openNotes();
+      } else if (k === "health") {
+        if (!member()) return again();
+        openHealth();
       } else if (k === "talk" && a) {
         view = "이야기"; cur = "🏠 홈"; draw(); openStar(a, false, "talk");
       } else if (k === "star" && a) {
@@ -7537,7 +7565,7 @@
       }
       history.replaceState(null, "", location.pathname + location.search);
     }
-    if (/^#(room|p|notes)/.test(location.hash)) goLink(location.hash);
+    if (/^#(room|p|notes|talk|health)/.test(location.hash)) goLink(location.hash);
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => {
       const m = e.data || {};
       if (m.go) { closeSheet(); if (postOpen) closePost(); goLink(new URL(m.go).hash); }
@@ -7870,6 +7898,139 @@
             <label class="wr-field area"><textarea name="text" maxlength="2000" placeholder="예) 해운대에 밤늦게 여는 동물병원 있을까요?\n궁금한 것, 나누고 싶은 이야기를 적어 주세요 🐾">${esc(x ? vals(x)[0] || "" : "")}</textarea></label>
             <p class="wr-note">사진은 없어도 되고, 5장까지 올릴 수 있어요.</p>`;
 
+    // ===== 우리 아이 건강 수첩 (나만 보기) =====
+    const HT = {
+      vac: { ico: "💉", n: "예방접종", every: 365 },
+      heart: { ico: "❤️", n: "심장사상충", every: 30 },
+      worm: { ico: "🪱", n: "구충제", every: 90 },
+      check: { ico: "🩺", n: "건강검진", every: 365 },
+      groom: { ico: "✂️", n: "미용", every: 45 },
+      etc: { ico: "📌", n: "기타", every: 0 }
+    };
+    const EVERY = [[14, "2주마다"], [30, "한 달마다"], [45, "45일마다"], [90, "3달마다"], [180, "6달마다"], [365, "1년마다"], [0, "반복 안 함"]];
+    let health = null, healthAt = 0, he = null;
+    const dkey = ms => { const t = new Date(ms); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+    const dparse = k => { const [y, m, dd] = String(k).split("-").map(Number); return new Date(y, m - 1, dd).getTime(); };
+    const today0 = () => dparse(dkey(Date.now()));
+    const dLeft = next => Math.round((next - today0()) / DAY);
+    const dText = n => n === 0 ? "오늘" : n > 0 ? `D-${n}` : `${-n}일 지남`;
+    const mdText = ms => new Date(ms).toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
+    function loadHealth(force) {
+      if (!app.health || !member() || (!force && Date.now() - healthAt < 60000)) return;
+      healthAt = Date.now();
+      app.health.get().then(items => { health = items; if (document.querySelector(".hl")) renderHealth(); if ($("my") && $("my").classList.contains("show")) { const b = document.querySelector("[data-health]"); if (b) b.outerHTML = healthBtn(); } })
+        .catch(e => { console.warn("건강 수첩 실패:", e); healthAt = 0; });
+    }
+    const hSorted = () => (health || []).filter(x => x.next).sort((a, b) => a.next - b.next);
+    function healthBtn() {
+      if (!member()) return "";
+      loadHealth();
+      const n = hSorted()[0];
+      return `<button type="button" class="my-card hl-btn" data-health="1">
+        <span><b>💉 우리 아이 건강 수첩</b><small>${n ? `${esc(n.pet ? n.pet + " · " : "")}${esc(n.name)} <em class="${dLeft(n.next) <= 3 ? "soon" : ""}">${dText(dLeft(n.next))}</em>` : "예방접종 · 구충제 날짜를 알림으로 챙겨요"}</small></span><i>›</i>
+      </button>`;
+    }
+    function openHealth() {
+      if (!member()) return openGate("welcome", "건강 수첩은 회원만 쓸 수 있어요 🐾");
+      if (typeof closeMy === "function") closeMy();
+      openPanel(`<div class="hl"><div id="hlBox"><p class="sub-line">불러오는 중…</p></div></div>`);
+      loadHealth(true);
+      if (health) renderHealth();
+    }
+    function renderHealth() {
+      const box = $("hlBox");
+      if (!box) return;
+      const rows = hSorted();
+      const once = (health || []).filter(x => !x.next);
+      box.innerHTML = `
+        <h3 class="hl-t">💉 우리 아이 건강 수첩</h3>
+        <p class="sub-line">다음 날짜 하루 전과 당일 아침에 폰 알림으로 알려 드려요. 나만 볼 수 있어요.</p>
+        ${pushOn() ? "" : `<div class="hl-push">📲 폰 알림을 켜야 날짜를 알려 드릴 수 있어요 <button type="button" data-push-on="1">켜기</button></div>`}
+        <div class="hl-list">${rows.length || once.length ? [...rows, ...once].map(x => {
+          const t = HT[x.type] || HT.etc;
+          const n = x.next ? dLeft(x.next) : null;
+          return `<div class="hl-i">
+            <span class="hl-ico">${t.ico}</span>
+            <span class="hl-m"><b>${esc(x.pet ? x.pet + " · " : "")}${esc(x.name)}</b>
+              <small>${x.last ? `마지막 ${mdText(x.last)}` : ""}${x.next ? ` · 다음 ${mdText(x.next)}` : ""}</small></span>
+            ${n !== null ? `<em class="hl-d${n <= 3 ? " soon" : ""}">${dText(n)}</em>` : ""}
+            <span class="hl-acts">
+              ${x.every ? `<button type="button" data-h-done="${esc(x.id)}">✓ 했어요</button>` : ""}
+              <button type="button" class="ghost" data-h-edit="${esc(x.id)}">수정</button>
+            </span>
+          </div>`;
+        }).join("") : `<p class="empty">아직 기록이 없어요.<br>예방접종 · 심장사상충 날짜를 적어 두면 잊지 않게 알려 드려요 🐾</p>`}</div>
+        <button type="button" class="hl-add" data-h-edit="new">＋ 기록 추가하기</button>
+        <button type="button" class="cancel" data-sheet-close="1">닫기</button>`;
+    }
+    function healthForm(id) {
+      const x = id === "new" ? null : (health || []).find(y => y.id === id);
+      const pets = ((me.profile && me.profile.pets) || []).map(p => p.n).filter(Boolean);
+      he = { id: x ? x.id : "", type: x ? x.type : "vac", every: x ? x.every : 365 };
+      const box = $("hlBox");
+      box.innerHTML = `
+        <h3 class="hl-t">${x ? "기록 수정" : "기록 추가"}</h3>
+        <p class="wr-q">누구의 기록인가요?</p>
+        ${pets.length ? `<div class="chips">${pets.map(n => `<button type="button" class="chip${(x ? x.pet : pets[0]) === n ? " on" : ""}" data-h-pet="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
+        <label class="wr-field"><input id="hPet" maxlength="12" value="${esc(x ? x.pet || "" : pets[0] || "")}" placeholder="아이 이름 (예: 콩이)"></label>
+        <p class="wr-q">무엇을 했나요?</p>
+        <div class="chips">${Object.entries(HT).map(([k, t]) => `<button type="button" class="chip${he.type === k ? " on" : ""}" data-h-type="${k}">${t.ico} ${t.n}</button>`).join("")}</div>
+        <label class="wr-field"><input id="hName" maxlength="20" value="${esc(x ? x.name : HT.vac.n)}" placeholder="예) 종합백신 5차, 넥스가드"></label>
+        <p class="wr-q">마지막으로 한 날</p>
+        <label class="wr-field"><input id="hLast" type="date" value="${dkey(x && x.last ? x.last : Date.now())}" max="${dkey(Date.now() + 365 * DAY)}"></label>
+        <p class="wr-q">얼마마다 하나요?</p>
+        <div class="chips" id="hEvery">${EVERY.map(([d0, t]) => `<button type="button" class="chip${he.every === d0 ? " on" : ""}" data-h-every="${d0}">${t}</button>`).join("")}</div>
+        <p class="msg bad" id="hMsg"></p>
+        <button type="button" class="hl-add" data-h-save="1">저장하기</button>
+        ${x ? `<button type="button" class="cancel warn-t" data-h-del="${esc(x.id)}">이 기록 지우기</button>` : ""}
+        <button type="button" class="cancel" data-h-back="1">뒤로</button>`;
+    }
+    async function healthSave(list, msg) {
+      try { await app.health.save(list); health = list; renderHealth(); if (msg) toast(msg); }
+      catch (e) { console.warn("건강 수첩 저장 실패:", e); toast("저장하지 못했어요. 잠시 후 다시 해 주세요."); }
+    }
+    function healthClick(ds, btn) {
+      if (ds.health) { openHealth(); return true; }
+      if (!document.querySelector(".hl")) return false;
+      if (ds.hEdit) { healthForm(ds.hEdit); return true; }
+      if (ds.hBack) { renderHealth(); return true; }
+      if (ds.hPet) { $("hPet").value = ds.hPet; btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn)); return true; }
+      if (ds.hType) {
+        const old = HT[he.type] || HT.etc;
+        he.type = ds.hType;
+        const t = HT[he.type];
+        if (!$("hName").value.trim() || $("hName").value === old.n) $("hName").value = t.n === "기타" ? "" : t.n;
+        he.every = t.every;
+        btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+        $("hEvery").querySelectorAll("button").forEach(b => b.classList.toggle("on", Number(b.dataset.hEvery) === he.every));
+        return true;
+      }
+      if (ds.hEvery !== undefined) { he.every = Number(ds.hEvery); btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn)); return true; }
+      if (ds.hSave) {
+        const name = $("hName").value.trim(), pet = $("hPet").value.trim(), last = $("hLast").value;
+        if (!name) { $("hMsg").textContent = "무엇을 했는지 적어 주세요."; return true; }
+        if (!last) { $("hMsg").textContent = "날짜를 골라 주세요."; return true; }
+        const l = dparse(last);
+        const item = { id: he.id || Math.random().toString(36).slice(2, 10), pet: pet.slice(0, 12), type: he.type, name: name.slice(0, 20), last: l, every: he.every, next: he.every ? l + he.every * DAY : 0 };
+        const list = (health || []).filter(y => y.id !== item.id).concat(item).slice(-40);
+        healthSave(list, he.id ? "고쳤어요." : item.next ? `${mdText(item.next)}에 알려 드릴게요 🔔` : "기록했어요.");
+        return true;
+      }
+      if (ds.hDone) {
+        const x = (health || []).find(y => y.id === ds.hDone);
+        if (!x) return true;
+        const l = today0();
+        healthSave(health.map(y => y.id === x.id ? { ...y, last: l, next: y.every ? l + y.every * DAY : 0 } : y), `잘했어요! 다음은 ${mdText(l + x.every * DAY)}이에요 🐾`);
+        return true;
+      }
+      if (ds.hDel) {
+        if (!confirm("이 기록을 지울까요?")) return true;
+        healthSave((health || []).filter(y => y.id !== ds.hDel), "지웠어요.");
+        return true;
+      }
+      return false;
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -8057,6 +8218,7 @@
       const ds = btn.dataset;
 
       if (ds.welcome) { closeMy(); openWelcome(); }
+      if (healthClick(ds, btn)) return;
 
       // 앱 설치 안내
       if (ds.instOpen) { closeMy(); openInstall(true); }
@@ -9333,6 +9495,19 @@
         ...social("star")
       };
       app.talk = social("talk");
+
+      // 건강 수첩: 나만 읽고 쓰기. remind = 알림 보낼 날짜(전날·당일)
+      app.health = {
+        get: async () => {
+          const s = await getDoc(doc(db, "health", auth.currentUser.uid));
+          return s.exists() ? (s.get("items") || []) : [];
+        },
+        save: items => {
+          const k = ms => { const t = new Date(ms); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+          const remind = [...new Set(items.filter(x => x.next).flatMap(x => [k(x.next - 86400000), k(x.next)]))].slice(0, 80);
+          return setDoc(doc(db, "health", auth.currentUser.uid), { items, remind, at: serverTimestamp() });
+        }
+      };
 
       // 알림 보내기 · 읽음
       const mini = () => ({ nick: profile?.nick || "", ava: profile?.ava || "🐾", ...(profile?.photo ? { pic: profile.photo } : {}) });

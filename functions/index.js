@@ -142,3 +142,23 @@ exports.adminStats = onCall(async req => {
     at: now
   };
 });
+
+// 건강 수첩: 매일 아침 9시, 오늘·내일이 날짜인 기록을 알려 줌
+const { onSchedule } = require("firebase-functions/v2/scheduler");
+const kstKey = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
+exports.healthDaily = onSchedule({ schedule: "0 9 * * *", timeZone: "Asia/Seoul" }, async () => {
+  const today = kstKey(Date.now());
+  const tomorrow = kstKey(Date.now() + 86400000);
+  const snap = await db.collection("health").where("remind", "array-contains", today).limit(500).get();
+  await Promise.all(snap.docs.map(async d => {
+    const items = d.get("items") || [];
+    const now = items.filter(x => x.next && kstKey(x.next) === today);
+    const soon = items.filter(x => x.next && kstKey(x.next) === tomorrow);
+    const pick = now.length ? now : soon;
+    if (!pick.length) return;
+    const who = x => (x.pet ? x.pet + " " : "") + x.name;
+    const title = now.length ? `💉 오늘은 ${who(pick[0])} 날이에요` : `💉 내일은 ${who(pick[0])} 날이에요`;
+    const body = pick.length > 1 ? `외 ${pick.length - 1}개 일정이 있어요. 눌러서 확인해 보세요` : "잊지 말고 챙겨 주세요 🐾 다 하면 ‘했어요’를 눌러 주세요";
+    await pushTo(d.id, { title, body, url: "./#health", tag: "health" });
+  }));
+});
