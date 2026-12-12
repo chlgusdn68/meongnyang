@@ -162,3 +162,23 @@ exports.healthDaily = onSchedule({ schedule: "0 9 * * *", timeZone: "Asia/Seoul"
     await pushTo(d.id, { title, body, url: "./#health", tag: "health" });
   }));
 });
+
+// 카카오 로그인: 카카오가 준 코드 → 카카오 회원번호 확인 → 멍냥마을 출입증(커스텀 토큰)
+// 키는 functions/.env 의 KAKAO_REST_KEY (깃허브에 올리지 않음)
+const OK_BACK = ["https://chlgusdn68.github.io/meongnyang/", "http://localhost:8123/"];
+exports.kakaoLogin = onCall(async req => {
+  const { code, redirectUri } = req.data || {};
+  const key = process.env.KAKAO_REST_KEY;
+  if (!key) throw new HttpsError("failed-precondition", "카카오 로그인 준비 중이에요");
+  if (typeof code !== "string" || code.length > 512 || !OK_BACK.includes(redirectUri)) throw new HttpsError("invalid-argument", "잘못된 요청이에요");
+  const form = new URLSearchParams({ grant_type: "authorization_code", client_id: key, redirect_uri: redirectUri, code });
+  if (process.env.KAKAO_SECRET) form.set("client_secret", process.env.KAKAO_SECRET);
+  const t = await fetch("https://kauth.kakao.com/oauth/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" }, body: form });
+  const tj = await t.json();
+  if (!t.ok || !tj.access_token) throw new HttpsError("unauthenticated", "카카오 확인에 실패했어요");
+  const u = await fetch("https://kapi.kakao.com/v2/user/me", { headers: { Authorization: "Bearer " + tj.access_token } });
+  const uj = await u.json();
+  if (!u.ok || !uj.id) throw new HttpsError("unauthenticated", "카카오 확인에 실패했어요");
+  const token = await admin.auth().createCustomToken("kakao:" + uj.id);
+  return { token, nick: cut((uj.properties && uj.properties.nickname) || "", 12) };
+});

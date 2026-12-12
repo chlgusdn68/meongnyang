@@ -4328,7 +4328,7 @@
           </div>
           <div class="or">간편 로그인</div>
           <div class="easy">
-            <div class="soon"><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인 (준비 중)">${K_ICON}</button>준비 중</div>
+            ${KAKAO_REST ? `<button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인">${K_ICON}</button>` : `<div class="soon"><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인 (준비 중)">${K_ICON}</button>준비 중</div>`}
             <div><button type="button" class="gg" data-social="google" aria-label="Google로 로그인">${G_ICON}</button>Google</div>
           </div>
           <p class="foot" style="margin-top:auto;padding-top:28px">아직 회원이 아니신가요?<button type="button" data-go="join">회원가입</button></p>
@@ -4408,7 +4408,7 @@
           <h2 class="screen-title">멍냥마을 회원가입</h2>
           <p class="screen-sub">간편 가입으로 빠르게 시작하거나,<br>아이디를 만들어 가입할 수 있어요.</p>
           ${agreeBox()}
-          <button type="button" class="k-btn soon" data-social="kakao">${K_ICON}카카오로 가입하기 <small>준비 중</small></button>
+          <button type="button" class="k-btn${KAKAO_REST ? "" : " soon"}" data-social="kakao">${K_ICON}카카오로 가입하기${KAKAO_REST ? "" : " <small>준비 중</small>"}</button>
           <button type="button" class="g-btn" data-social="google">${G_ICON}Google로 가입하기</button>
           <div class="or">또는</div>
           <button type="button" class="line-btn" data-go="join-id">아이디로 가입하기</button>
@@ -4551,9 +4551,43 @@
       timerHandle = null;
     }
 
-    // 소셜 로그인·가입 (지금은 구글만, 카카오는 준비 중)
+    // 카카오 앱 REST API 키 (developers.kakao.com → 내 애플리케이션 → 앱 키). 비어 있으면 '준비 중'
+    const KAKAO_REST = "";
+    const kakaoBack = () => location.origin + location.pathname;
+    function kakaoGo() {
+      const st = Math.random().toString(36).slice(2, 12);
+      try { sessionStorage.setItem("kkState", st); } catch (_) {}
+      location.href = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_REST}&redirect_uri=${encodeURIComponent(kakaoBack())}&response_type=code&state=${st}`;
+    }
+    // 카카오에서 돌아왔을 때 (주소에 ?code= 가 붙어 옴)
+    (function kakaoReturn() {
+      const q = new URLSearchParams(location.search);
+      const code = q.get("code"), st = q.get("state");
+      if (!code && !q.get("error")) return;
+      history.replaceState(null, "", location.pathname + location.hash);
+      let saved = "";
+      try { saved = sessionStorage.getItem("kkState") || ""; sessionStorage.removeItem("kkState"); } catch (_) {}
+      if (!code) return toast("카카오 로그인을 취소했어요.");
+      if (!st || st !== saved) return;
+      let n = 0;
+      const t = setInterval(async () => {
+        if (!(app.auth && app.auth.kakao && me.ready)) { if (++n > 60) clearInterval(t); return; }
+        clearInterval(t);
+        toast("카카오로 로그인하는 중이에요…");
+        try {
+          const r = await app.auth.kakao(code, kakaoBack(), store.get("autoLogin") !== "0");
+          if (r.hasProfile) { gate = null; renderGate(); toast("로그인했어요. 반가워요! 🐾"); }
+          else { toast("처음 오셨네요! 휴대폰 인증만 하면 가입이 끝나요."); startJoin("google"); }
+        } catch (err) {
+          console.warn("카카오 로그인 실패:", err);
+          toast("카카오 로그인에 실패했어요. 잠시 후 다시 해 주세요.");
+        }
+      }, 250);
+    })();
+
+    // 소셜 로그인·가입 (구글 · 카카오)
     async function social(kind, btn) {
-      if (kind === "kakao") return toast("카카오 로그인은 곧 열려요. 조금만 기다려 주세요! 🐾");
+      if (kind === "kakao") return KAKAO_REST ? kakaoGo() : toast("카카오 로그인은 곧 열려요. 조금만 기다려 주세요! 🐾");
       if (!app.auth) return toast("서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요.");
       const msgId = gate === "login" ? "loginMsg" : "joinMsg";
       btn.disabled = true;
@@ -5521,7 +5555,7 @@
     // 글에서 채팅하기
     async function startDm(kind, id) {
       if (!member()) {
-        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
         else openGate("welcome", "채팅하려면 회원가입이나 로그인을 해 주세요 🐾");
         return;
       }
@@ -6676,7 +6710,7 @@
     // 발바닥(좋아요) 꾹
     function starLike(id, only = false) {
       if (!member()) {
-        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
         else openGate("welcome", "발바닥을 누르려면 회원가입이나 로그인을 해 주세요 🐾");
         return;
       }
@@ -7125,7 +7159,7 @@
 
     async function walkJoin(id) {
       if (!member()) {
-        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
         else openGate("welcome", "모임에 참여하려면 회원가입이나 로그인을 해 주세요 🐾");
         return;
       }
@@ -7857,7 +7891,7 @@
     }
     function talkLike(id) {
       if (!member()) {
-        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
         else openGate("welcome", "공감하려면 회원가입이나 로그인을 해 주세요 🐾");
         return;
       }
@@ -8203,7 +8237,7 @@
 
       // 헤더의 로그인 버튼 · 내 프로필 시트
       if (btn.dataset.gate) {
-        if (me.anon === false && !member()) startJoin(me.hasGoogle ? "google" : "id");
+        if (me.anon === false && !member()) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
         else openGate("welcome");
       }
       if (btn.dataset.more && app.more) {
@@ -8266,7 +8300,7 @@
       }
       if (ds.placeNew) {
         if (!member()) {
-          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "장소를 추천하려면 회원가입이나 로그인을 해 주세요 🐾");
         } else if (me.banned) toast("이용이 정지된 계정이라 추천할 수 없어요.");
         else openPlaceForm(ds.placeNew);
@@ -8309,7 +8343,7 @@
       if (ds.peDel) savePet(true);
       if (ds.walkNew) {
         if (!member()) {
-          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "모임을 만들려면 회원가입이나 로그인을 해 주세요 🐾");
         } else if (me.banned) toast("이용이 정지된 계정이라 모임을 만들 수 없어요.");
         else openWalkForm();
@@ -8398,7 +8432,7 @@
       if (ds.reportStart) {
         if (!member()) {
           closeSheet();
-          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "신고하려면 회원가입이나 로그인을 해 주세요 🐾");
           return;
         }
@@ -8492,7 +8526,7 @@
       }
       if (btn.dataset.write) {
         if (!member()) {
-          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "글을 올리려면 회원가입이나 로그인을 해 주세요 🐾");
         } else if (me.banned) toast("이용이 정지된 계정이라 글을 쓸 수 없어요.");
         else openWrite(btn.dataset.write);
@@ -8627,7 +8661,7 @@
       if (btn.dataset.verifyPhone) {
         closeSheet();
         agree = { age: true, terms: true, privacy: true };   // 이미 가입한 회원
-        startJoin(me.hasGoogle ? "google" : "id");
+        startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
       }
       if (editProfile) {
         closeSheet();
@@ -8739,7 +8773,7 @@
         } else if (!me.anon) {
           // 로그인은 했는데 가입을 덜 마침 → 남은 단계로
           if (gate !== "join" && gate !== "find" && !browsing) {
-            startJoin(me.hasGoogle ? "google" : "id");
+            startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
             draw();
             return;
           }
@@ -8897,7 +8931,7 @@
         if (!postOpen || !["star", "talk"].includes(postOpen.kind)) return;
         const pk = postOpen.kind;
         if (!member()) {
-          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "댓글을 달려면 회원가입이나 로그인을 해 주세요 🐾");
           return;
         }
@@ -9024,7 +9058,7 @@
         const text = input.value.trim();
         if (!text || !room) return;
         if (!member()) {
-          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "대화하려면 회원가입이나 로그인을 해 주세요 🐾");
           return;
         }
@@ -9082,7 +9116,7 @@
 
       // 글쓰기는 회원만
       if (!form.dataset.id && app.remote && !member()) {
-        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
         else openGate("welcome", "글을 올리려면 회원가입이나 로그인을 해 주세요 🐾");
         return;
       }
@@ -9183,7 +9217,7 @@
       const { getStorage, ref: sref, uploadBytes, uploadBytesResumable, getDownloadURL, deleteObject } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-storage.js`);
       const {
         getAuth, signInAnonymously, onAuthStateChanged, signOut,
-        GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential,
+        GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential, signInWithCustomToken,
         EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword,
         RecaptchaVerifier, PhoneAuthProvider, linkWithPhoneNumber, signInWithPhoneNumber, getAdditionalUserInfo, updatePassword,
         reauthenticateWithCredential,
@@ -9235,6 +9269,7 @@
           phone: !!u?.phoneNumber,
           hasPw: ps.includes("password"),
           hasGoogle: ps.includes("google.com"),
+          hasKakao: !!u && /^kakao:/.test(u.uid),
           idName: pwEmail.endsWith(ID_DOMAIN) ? pwEmail.slice(0, -ID_DOMAIN.length) : "",
           email: ps.includes("google.com") ? (u?.email || "") : "",
           admin: u?.uid === ADMIN_UID,
@@ -10128,6 +10163,16 @@
           await u.getIdToken(true);
           await setDoc(doc(db, "usernames", id), { uid: u.uid });
           tell();
+        },
+
+        // 카카오: 카카오가 준 코드를 우리 서버에 보내 멍냥마을 출입증을 받아 로그인
+        kakao: async (code, redirectUri, keep) => {
+          await setPersistence(auth, keep ? browserLocalPersistence : browserSessionPersistence);
+          const { getFunctions, httpsCallable } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-functions.js`);
+          const r = await httpsCallable(getFunctions(fb, "asia-northeast3"), "kakaoLogin")({ code, redirectUri });
+          await signInWithCustomToken(auth, r.data.token);
+          const snap = await getDoc(doc(db, "users", auth.currentUser.uid));
+          return { hasProfile: snap.exists(), nick: r.data.nick || "" };
         },
 
         // 아이디로 로그인 (자동 로그인을 끄면 브라우저를 닫을 때 로그아웃)
