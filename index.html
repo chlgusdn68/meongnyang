@@ -3989,6 +3989,33 @@
     .stt-row b.red { color: #e5483d; }
     .stt-row em { min-width: 58px; color: #2e9e5b; font-size: 12px; font-style: normal; font-weight: 700; text-align: right; }
     .stats .menu-list { margin-top: 12px; }
+    /* ===== 인기 펫스타 ===== */
+    .hot-row .hot { position: relative; flex: 0 0 34%; aspect-ratio: 3 / 4; margin: 0; padding: 0; overflow: hidden; border-radius: 18px; background: var(--soft); font-size: 30px; scroll-snap-align: start; }
+    .hot img { width: 100%; height: 100%; object-fit: cover; }
+    .hot-n { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f04452; color: #ffffff; font-size: 12.5px; font-style: normal; font-weight: 800; }
+    .hot-by { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 22px 9px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); color: #ffffff; font-size: 12px; font-weight: 600; text-align: left; }
+    .hot-by em { font-style: normal; }
+
+    /* ===== 가입 환영 · 시작하기 ===== */
+    .wel-top { display: grid; justify-items: center; gap: 4px; margin: 4px 0 14px; text-align: center; }
+    .wel-top span { font-size: 40px; }
+    .wel-top b { font-size: 17px; line-height: 1.4; }
+    .wel-top p { margin: 0; color: var(--sub); font-size: 13.5px; }
+    .wel-list { display: grid; gap: 8px; }
+    .wel-i { display: flex; align-items: center; gap: 12px; margin: 0; padding: 13px 14px; border-radius: 16px; background: #f6f2ec; color: var(--ink); font-weight: 400; text-align: left; }
+    .wel-i > span:nth-child(2) { flex: 1; }
+    .wel-i b { display: block; font-size: 14.5px; }
+    .wel-i small { color: var(--sub); font-size: 12.5px; }
+    .wel-i em { color: var(--main); font-style: normal; font-weight: 700; }
+    .wel-i.done { opacity: 0.55; }
+    .wel-i.done em { color: #2e9e5b; }
+    .wel-ico { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; font-size: 18px; }
+    .wel-i.done .wel-ico { background: #2e9e5b; color: #ffffff; font-weight: 800; }
+    .wel .cancel { width: 100%; margin-top: 10px; padding: 13px; border-radius: 16px; background: none; color: var(--sub); font-weight: 600; }
+    .start-card { position: relative; display: block; width: 100%; overflow: hidden; padding: 16px; background: #fff6ee; color: var(--ink); text-align: left; }
+    .start-card b { display: block; font-size: 15px; }
+    .start-card small { color: #4e5968; font-size: 13px; }
+    .start-card i { position: absolute; left: 0; bottom: 0; width: var(--p); height: 4px; background: var(--main); }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4711,9 +4738,11 @@
         if (timerHandle === null) return say("phoneMsg", "인증 시간이 지났어요. 인증문자를 다시 받아 주세요.", "bad");
         btn.disabled = true;
         try {
-          await app.auth.confirmCode(code);
-          toast("휴대폰 인증 완료! ✓");
-          nextStep();
+          const r = (await app.auth.confirmCode(code)) || {};
+          toast(r.member ? "이미 가입된 번호라 그 계정으로 로그인했어요 🐾"
+            : r.resumed ? "가입하던 계정을 찾았어요! 남은 단계만 하면 돼요 🐾"
+            : "휴대폰 인증 완료! ✓");
+          if (r.member) { gate = null; renderGate(); draw(); } else nextStep();
         } catch (err) {
           console.warn("인증 실패:", err);
           say("phoneMsg", authMsg(err), "bad");
@@ -4854,6 +4883,7 @@
                 <p>📍 ${esc(p.town)} ${townBadge(p.townAt)}</p>
               </div>
             </div>
+            ${startCard()}
             ${pushBox()}
             ${standalone ? "" : '<button type="button" class="my-prof" data-inst-open="1">📲 멍냥마을 앱으로 설치하기 ›</button>'}
             <button type="button" class="my-prof" data-user="${esc(myUid())}">👤 이웃에게 보이는 내 프로필 보기 ›</button>
@@ -6380,6 +6410,7 @@
         <div class="row"><h2>인기 상품</h2>${storeColsBtns()}</div>
         ${prodGrid(homeProds())}
         <button type="button" class="see-all" data-shop-open="1">상품 전체 보기 (${PRODS.length}개) ›</button>
+        ${hotRow()}
         <div class="row"><h2>가족을 기다려요</h2><button type="button" class="link" data-t="🐾 유기펫">더 보기 ›</button></div>
         <div class="h-scroll">${list("pets", d.pets.slice(0, 8), petCard)}</div>
         <div class="row"><h2>우리 동네 새 물건</h2><button type="button" class="link" data-t="🛍️ 마켓">더 보기 ›</button></div>
@@ -7605,6 +7636,67 @@
       }
     }
 
+    // ===== 이번 주 인기 펫스타 (홈) =====
+    let hot = null, hotAt = 0;
+    function loadHot() {
+      if (!app.star || !app.star.hot || Date.now() - hotAt < 10 * 60000) return;
+      hotAt = Date.now();
+      app.star.hot().then(rows => { hot = rows; rows.forEach(x => remember("star", x)); if (cur === "🏠 홈" && view !== "펫스타") draw(); })
+        .catch(e => { console.warn("인기글 실패:", e); hotAt = 0; });
+    }
+    function hotRow() {
+      loadHot();
+      const rows = (hot || []).filter(x => !x.u || !blocked[x.u]).slice(0, 8);
+      if (!rows.length) return "";
+      return `
+        <div class="row"><h2>🔥 이번 주 인기 펫스타</h2><button type="button" class="link" data-v="펫스타">더 보기 ›</button></div>
+        <div class="h-scroll hot-row">${rows.map((x, i) => {
+          const p = (x.photos || [])[0];
+          return `<button type="button" class="hot" data-star-open="${esc(x.id)}">
+            ${p ? `<img src="${esc(p.t || p.u)}" alt="" loading="lazy">` : "📸"}
+            ${i < 3 ? `<i class="hot-n">${i + 1}</i>` : ""}
+            <span class="hot-by">${esc(x.nick || "이웃")}<em>🐾 ${(x.likes || []).length}</em></span>
+          </button>`;
+        }).join("")}</div>`;
+    }
+
+    // ===== 가입 환영 · 시작하기 =====
+    const startTodo = () => {
+      const p = me.profile || {};
+      return [
+        { k: "pet", ico: "🐾", t: "우리 아이 등록하기", s: "이웃에게 우리 아이를 소개해요", done: !!(p.pets && p.pets.length), attr: 'data-mypet="new"' },
+        { k: "town", ico: "📍", t: "동네 인증하기", s: "인증 배지가 붙어 믿음이 가요", done: !!p.townAt, attr: 'data-town-verify="1"' },
+        { k: "push", ico: "📲", t: "폰 알림 켜기", s: "새 채팅 · 실종 소식을 바로 받아요", done: pushOn(), attr: 'data-push-on="1"' },
+        { k: "star", ico: "📸", t: "첫 펫스타 올리기", s: "우리 아이 사진을 자랑해요", done: false, attr: 'data-write="star"' }
+      ];
+    };
+    function openWelcome() {
+      const todo = startTodo();
+      openPanel(`
+        <div class="wel">
+          <div class="wel-top"><span>🎉</span><b>${esc((me.profile && me.profile.nick) || "이웃")}님, 멍냥마을에 오신 걸 환영해요!</b><p>이것만 해 두면 멍냥마을을 200% 즐길 수 있어요</p></div>
+          <div class="wel-list">${todo.map(x => `
+            <button type="button" class="wel-i${x.done ? " done" : ""}" ${x.done ? "disabled" : x.attr} data-sheet-close="1">
+              <span class="wel-ico">${x.done ? "✓" : x.ico}</span>
+              <span><b>${x.t}</b><small>${x.s}</small></span>
+              <em>${x.done ? "완료" : "›"}</em>
+            </button>`).join("")}</div>
+          <button type="button" class="cancel" data-sheet-close="1">나중에 할게요</button>
+        </div>`);
+    }
+    // 나의 멍냥: 다 끝낼 때까지 보이는 작은 카드
+    function startCard() {
+      if (!member() || localStorage.getItem("startHide") === myUid()) return "";
+      const todo = startTodo().slice(0, 3);
+      const n = todo.filter(x => x.done).length;
+      if (n === todo.length) return "";
+      return `
+        <button type="button" class="my-card start-card" data-welcome="1">
+          <span><b>멍냥마을 시작하기 ${n}/${todo.length}</b><small>${todo.find(x => !x.done).t}부터 해 볼까요?</small></span>
+          <i style="--p:${Math.round(n / todo.length * 100)}%"></i>
+        </button>`;
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -7772,6 +7864,8 @@
 
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
+
+      if (ds.welcome) { closeMy(); openWelcome(); }
 
       // 앱 설치 안내
       if (ds.instOpen) { closeMy(); openInstall(true); }
@@ -8272,6 +8366,7 @@
         app.hadProfile = !!me.profile;
         store.set("member", me.profile ? "1" : null);
         if (me.profile) {
+          if (gate === "join" && join.via !== "edit" && !had) setTimeout(openWelcome, 700);   // 방금 가입 끝!
           // 회원: 시작·로그인 화면은 닫고, 방금 가입을 마쳤으면 가입 화면도 닫기
           if (gate === "welcome" || gate === "login" || (gate === "join" && join.via !== "edit" && !had)) gate = null;
         } else if (!me.anon) {
@@ -8699,7 +8794,7 @@
         getAuth, signInAnonymously, onAuthStateChanged, signOut,
         GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential,
         EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword,
-        RecaptchaVerifier, linkWithPhoneNumber, signInWithPhoneNumber, getAdditionalUserInfo, updatePassword,
+        RecaptchaVerifier, PhoneAuthProvider, linkWithPhoneNumber, signInWithPhoneNumber, getAdditionalUserInfo, updatePassword,
         reauthenticateWithCredential,
         setPersistence, browserLocalPersistence, browserSessionPersistence
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
@@ -8956,6 +9051,15 @@
 
       // 펫스타: 발바닥(좋아요) · 댓글
       app.star = {
+        // 이번 주 발바닥 많이 받은 펫스타
+        hot: async () => {
+          const since = new Date(Date.now() - 7 * 86400000);
+          const s0 = await getDocs(query(collection(db, "star"), where("createdAt", ">=", since), orderBy("createdAt", "desc"), limit(80)));
+          return s0.docs.map(x => toRow("star", x))
+            .filter(x => (x.likes || []).length + (x.cmt || 0) > 0)
+            .sort((a, b) => ((b.likes || []).length * 2 + (b.cmt || 0)) - ((a.likes || []).length * 2 + (a.cmt || 0)))
+            .slice(0, 8);
+        },
         get: async id => {
           const s = await getDoc(doc(db, "star", id));
           return s.exists() ? toRow("star", s) : null;
@@ -9589,8 +9693,19 @@
           }
         },
         confirmCode: async code => {
-          await confirmation.confirm(code);
+          try {
+            await confirmation.confirm(code);
+          } catch (e) {
+            // 이 번호로 예전에 가입하다 멈춘 계정(또는 이미 가입한 계정)이 있으면 그 계정으로 들어가서 이어서 하기
+            const cred = e.code === "auth/credential-already-in-use" ? PhoneAuthProvider.credentialFromError(e) : null;
+            if (!cred) throw e;
+            await signInWithCredential(auth, cred);
+            const snap = await getDoc(doc(db, "users", auth.currentUser.uid));
+            await refresh();
+            return { resumed: true, member: snap.exists() };
+          }
           await refresh();
+          return {};
         },
 
         // 아이디·비밀번호를 지금 계정에 이어 붙이고, 아이디 자리를 차지
