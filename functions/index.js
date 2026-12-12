@@ -42,8 +42,8 @@ exports.onDm = onDocumentCreated("rooms/{roomId}/msgs/{msgId}", async e => {
 
 // 알림함에 새 알림 → 그 사람에게
 const NOTE = {
-  cmt: n => `💬 ${n.nick}님이 펫스타에 댓글을 남겼어요`,
-  like: n => `🐾 ${n.nick}님이 펫스타에 발바닥을 눌렀어요`,
+  cmt: n => `💬 ${n.nick}님이 ${/^talk:/.test(n.ref || "") ? "이야기" : "펫스타"}에 댓글을 남겼어요`,
+  like: n => /^talk:/.test(n.ref || "") ? `🤍 ${n.nick}님이 이야기에 공감했어요` : `🐾 ${n.nick}님이 펫스타에 발바닥을 눌렀어요`,
   review: n => `⭐ ${n.nick}님이 거래 후기를 보냈어요`,
   walk: n => `🦮 ${n.nick}님이 모임에 참여했어요`
 };
@@ -51,7 +51,7 @@ exports.onNote = onDocumentCreated("notes/{uid}/items/{id}", async e => {
   const n = e.data && e.data.data();
   if (!n || !NOTE[n.type]) return;
   const [k, id] = String(n.ref || "").split(":");
-  const url = k === "star" && id ? "./#star/" + id : "./#notes";
+  const url = (k === "star" || k === "talk") && id ? `./#${k}/${id}` : "./#notes";
   await pushTo(e.params.uid, { title: NOTE[n.type](n), body: n.text || "눌러서 확인해 보세요", url, tag: n.type === "like" ? "like_" + id : "note" });
 });
 

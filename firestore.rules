@@ -105,7 +105,7 @@ service cloud.firestore {
         && id == request.resource.data.postId + "_" + request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
-        && request.resource.data.kind in ["used", "pets", "chat", "dm", "star", "walk", "lost", "places"]
+        && request.resource.data.kind in ["used", "pets", "chat", "dm", "star", "walk", "lost", "places", "talk"]
         && okText("reason", 30)
         && request.resource.data.postId is string && request.resource.data.postId.size() <= 40
         && request.resource.data.target is string && request.resource.data.target.size() <= 128
@@ -269,6 +269,45 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
         allow delete: if request.auth != null
           && (resource.data.uid == request.auth.uid || get(path("star", id)).data.uid == request.auth.uid || admin());
+      }
+    }
+
+    // 동네 이야기: 글(사진은 없어도 됨) + 주제, 공감은 내 것만 넣고 빼기, 댓글 수는 1씩
+    function okTalk() {
+      let d = request.resource.data;
+      return d.text is string && d.text.size() >= 1 && d.text.size() <= 2000
+        && d.cat in ["q", "day", "info", "worry"]
+        && (!("photos" in d) || (d.photos is list && d.photos.size() <= 5));
+    }
+    match /talk/{id} {
+      allow read: if true;
+      allow create: if base() && !("demo" in request.resource.data)
+        && okTalk() && okExtra()
+        && request.resource.data.likes == [] && request.resource.data.cmt == 0
+        && request.resource.data.keys().hasOnly(["text", "cat", "photos", "town", "likes", "cmt", "uid", "createdAt", "nick", "ava", "pic"]);
+      allow update: if (mineEdit() && okTalk()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["text", "cat", "photos", "updatedAt"]))
+        || (member() && !banned()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["likes"])
+            && request.resource.data.likes is list && request.resource.data.likes.size() <= 20000
+            && request.resource.data.likes.toSet().difference(resource.data.likes.toSet()).hasOnly([request.auth.uid])
+            && resource.data.likes.toSet().difference(request.resource.data.likes.toSet()).hasOnly([request.auth.uid]))
+        || (member() && !banned()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["cmt"])
+            && (request.resource.data.cmt == resource.data.cmt + 1 || request.resource.data.cmt == resource.data.cmt - 1));
+      allow delete: if mine() || admin();
+
+      match /cmts/{cid} {
+        allow read: if true;
+        allow create: if member() && !banned()
+          && exists(path("talk", id))
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && okText("text", 300) && okText("nick", 12) && okText("ava", 8)
+          && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
+          && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
+        allow delete: if request.auth != null
+          && (resource.data.uid == request.auth.uid || get(path("talk", id)).data.uid == request.auth.uid || admin());
       }
     }
 
