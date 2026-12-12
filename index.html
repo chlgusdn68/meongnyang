@@ -4028,6 +4028,7 @@
     /* ===== 사기 경고 ===== */
     .scam-tip { display: grid; gap: 3px; margin: 8px 4px 12px; padding: 12px 14px; border-radius: 16px; background: #fff4e5; color: #8a4b00; font-size: 12.5px; line-height: 1.5; }
     .scam-tip b { font-size: 13.5px; }
+    .avu { display: contents; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4134,7 +4135,7 @@
           ? `<button type="button" class="dots-btn" data-act="${kind}:${esc(x.id)}" aria-label="더 보기 메뉴">⋯</button>`
           : "";
       const badge = x.admin ? '<span class="badge">관리자</span>' : "";
-      const by = x.nick ? `<div class="by"><span class="ava">${av(x.ava, x.pic)}</span>${esc(x.nick)}${badge}</div>` : "";
+      const by = x.nick ? `<div class="by"><span class="ava">${avU(x)}</span>${esc(x.nick)}${badge}</div>` : "";
       const talk = !x.mine && x.u && kind !== "chat"
         ? `<button type="button" class="chat-btn" data-dm-start="${kind}:${esc(x.id)}">💬 채팅하기</button>`
         : "";
@@ -5179,7 +5180,7 @@
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
-        const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${av(x.ava, x.pic)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
+        const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${avU(x)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
         return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
       }).join("");
@@ -5366,7 +5367,7 @@
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
-        const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${av(x.ava, x.pic)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
+        const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${avU(x)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
         return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>` + tip;
       }).join("");
@@ -5657,7 +5658,7 @@
           </div>
 
           <${x.u ? `button type="button" data-user="${esc(x.u)}"` : "div"} class="pd-prof">
-            <span class="pd-ava">${av(x.ava, x.pic)}</span>
+            <span class="pd-ava">${avU(x)}</span>
             <div class="pd-who">
               <b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b>
               <small><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor" opacity=".9"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>${esc(used ? v[1] || "우리 동네" : x.town || "우리 동네")}</small>
@@ -6532,7 +6533,7 @@
         <article class="st-card${full ? " full" : ""}" data-star-card="${id}">
           <div class="st-head">
             <button type="button" class="st-who" data-user="${esc(x.u)}">
-              <span class="st-ava">${av(x.ava, x.pic)}</span>
+              <span class="st-ava">${avU(x)}</span>
               <span class="st-name"><b>${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</b><small>${esc(x.town || "우리 동네")}${x.t ? " · " + ago(x.t) : ""}</small></span>
             </button>
             <button type="button" class="st-more" data-star-menu="${id}" aria-label="메뉴">${ICON.more}</button>
@@ -6611,7 +6612,7 @@
       const rows = (cmts || []).filter(c => !c.u || !blocked[c.u]);
       box.innerHTML = rows.length ? rows.map(c => `
         <div class="st-c">
-          <button type="button" class="st-ava" data-user="${esc(c.u)}">${av(c.ava, c.pic)}</button>
+          <button type="button" class="st-ava" data-user="${esc(c.u)}">${avU(c)}</button>
           <div class="st-cb">
             <p><button type="button" class="st-cn" data-user="${esc(c.u)}">${esc(c.nick || "이웃")}</button>${c.u === x.u ? '<span class="st-writer">작성자</span>' : ""} ${clean(esc(c.text))}</p>
             <small>${ago(c.t)}${c.mine || x.mine || me.admin ? ` · <button type="button" class="st-cdel" data-cmt-del="${esc(c.id)}">삭제</button>` : ""}</small>
@@ -7815,6 +7816,24 @@
 
     // 프로필: 사진이 있으면 사진, 없으면 이모지
     const av = (ava, pic) => pic ? `<img class="ava-img" src="${esc(pic)}" alt="" loading="lazy">` : esc(ava || "🐾");
+    // 글쓴이 사진은 글을 쓸 때 저장된 걸 쓰니, 나중에 바꾼 프사가 안 보였음 → 지금 프로필로 보여 주기
+    const ucache = {};
+    function avU(x) {
+      if (!x) return av();
+      const uid = x.u;
+      if (x.mine || (uid && uid === myUid())) { const p = me.profile || {}; return av(p.ava || x.ava, p.photo || ""); }
+      if (!uid || uid === "local") return av(x.ava, x.pic);
+      const c = ucache[uid];
+      if (c === undefined && app.users) {
+        ucache[uid] = null;
+        app.users.get(uid).then(u => {
+          ucache[uid] = u || {};
+          if (!u) return;
+          document.querySelectorAll(`[data-avu="${CSS.escape(uid)}"]`).forEach(el => { el.innerHTML = av(u.ava, u.photo); });
+        }).catch(() => { delete ucache[uid]; });
+      }
+      return `<span class="avu" data-avu="${esc(uid)}">${c && (c.photo || c.ava) ? av(c.ava || x.ava, c.photo) : av(x.ava, x.pic)}</span>`;
+    }
 
     // 하단 5개 탭 화면 정의
     const tabs = {
