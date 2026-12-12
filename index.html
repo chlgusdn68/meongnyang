@@ -3945,6 +3945,30 @@
     .push-box button { width: auto; flex-shrink: 0; margin: 0; padding: 8px 14px; border-radius: 99px; background: #ffffff; color: #4e5968; font-size: 13px; font-weight: 700; }
     .push-box button.on { background: #3a7bd5; color: #ffffff; }
     .push-box.on { background: #edf8f1; color: #2e7d4f; font-weight: 700; }
+    /* ===== 칭찬 배지 ===== */
+    .bdg-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+    .bdg { padding: 5px 10px; border-radius: 99px; background: #fff4dc; color: #8a5a00; font-size: 12.5px; font-weight: 700; }
+    .bdg i { margin-left: 2px; color: #c98a00; font-style: normal; }
+    .bdg.first { background: #eaf6ee; color: #2e7d4f; }
+    .bdg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .bdg-grid span { position: relative; display: grid; justify-items: center; gap: 1px; overflow: hidden; padding: 10px 4px 12px; border-radius: 14px; background: #f6f2ec; text-align: center; }
+    .bdg-grid em { font-size: 22px; font-style: normal; filter: grayscale(0.7); opacity: 0.75; }
+    .bdg-grid b { font-size: 12px; }
+    .bdg-grid small { color: var(--sub); font-size: 11px; }
+    .bdg-grid i { position: absolute; left: 0; bottom: 0; height: 3px; background: #f0b400; }
+
+    /* ===== 앱 설치 안내 ===== */
+    #inst { position: fixed; left: 10px; right: 10px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 140; max-width: 440px; margin: auto; opacity: 0; transform: translateY(16px); transition: opacity 0.25s, transform 0.25s; }
+    #inst.show { opacity: 1; transform: none; }
+    .inst-card { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 16px; border-radius: 22px; background: #ffffff; box-shadow: 0 12px 40px rgba(25, 31, 40, 0.18); }
+    .inst-ico { width: 48px; height: 48px; border-radius: 12px; }
+    .inst-tx b { font-size: 15.5px; }
+    .inst-tx p { margin: 4px 0 0; color: #4e5968; font-size: 13px; line-height: 1.5; }
+    .inst-tx ol { margin: 8px 0 0; padding-left: 18px; color: var(--ink); font-size: 13px; line-height: 1.7; }
+    .inst-btns { grid-column: 1 / -1; display: flex; gap: 8px; }
+    .inst-btns button { flex: 1; margin: 0; padding: 12px; border-radius: 14px; font-size: 14.5px; font-weight: 700; }
+    .inst-btns .later { background: #f2f4f6; color: #4e5968; }
+    .inst-btns .go { background: var(--main); color: #ffffff; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4811,6 +4835,7 @@
               </div>
             </div>
             ${pushBox()}
+            ${standalone ? "" : '<button type="button" class="my-prof" data-inst-open="1">📲 멍냥마을 앱으로 설치하기 ›</button>'}
             <button type="button" class="my-prof" data-user="${esc(myUid())}">👤 이웃에게 보이는 내 프로필 보기 ›</button>
             <button type="button" class="my-town" data-town-verify="1">${p.townAt ? "📍 동네 다시 인증하기" : "📍 지금 위치로 동네 인증하기"}<small>${p.townAt ? "이사했다면 다시 인증해 주세요" : "GPS로 우리 동네를 확인하고 '인증' 표시를 받아요"}</small></button>
             ${me.banned ? '<p class="msg bad" style="margin:12px 0 0">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
@@ -7420,6 +7445,101 @@
       if (m.push && !(room && m.push.tag === "room_" + room.id)) toast(`${m.push.title || ""}${m.push.body ? " · " + m.push.body : ""}`);
     });
 
+    // ===== 칭찬 배지: 같은 칭찬을 3번 받으면 배지 =====
+    const BADGE_NEED = 3;
+    const BADGES = [
+      ["친절하고 매너가 좋아요", "💝", "친절왕"],
+      ["시간 약속을 잘 지켜요", "⏰", "약속 지킴이"],
+      ["응답이 빨라요", "⚡", "답장 번개"],
+      ["물건 상태가 설명과 같아요", "✅", "정직한 판매자"],
+      ["좋은 물건을 싸게 줬어요", "🎁", "착한 가격"],
+      ["다시 거래하고 싶어요", "🤝", "단골 이웃"],
+      ["아이를 정말 아껴요", "🧡", "따뜻한 보호자"],
+      ["입양 절차가 꼼꼼해요", "📋", "꼼꼼 보호자"],
+      ["아이 정보가 정확해요", "🔎", "정확한 보호자"],
+      ["믿을 수 있는 분이에요", "🛡️", "믿음 이웃"]
+    ];
+    function badgesOf(list) {
+      const cnt = {};
+      (list || []).forEach(r => (r.tags || []).forEach(t => (cnt[t] = (cnt[t] || 0) + 1)));
+      const out = BADGES.map(([tag, ico, name]) => ({ ico, name, n: cnt[tag] || 0, got: (cnt[tag] || 0) >= BADGE_NEED }));
+      if ((list || []).length) out.unshift({ ico: "🌱", name: "첫 거래", n: list.length, got: true, first: true });
+      return out;
+    }
+    const badgeRow = list => {
+      const got = badgesOf(list).filter(b => b.got);
+      return got.length ? `<div class="bdg-row">${got.map(b => `<span class="bdg${b.first ? " first" : ""}">${b.ico} ${b.name}${b.first ? "" : ` <i>${b.n}</i>`}</span>`).join("")}</div>` : "";
+    };
+    // 내 프로필에서만: 아직 못 받은 배지와 남은 칭찬 수
+    const badgeTodo = list => {
+      const todo = badgesOf(list).filter(b => !b.got).sort((a, b) => b.n - a.n).slice(0, 6);
+      return `
+        <div class="rv-box bdg-todo">
+          <b>모을 수 있는 배지</b>
+          <p class="rv-none">같은 칭찬을 ${BADGE_NEED}번 받으면 배지가 생겨요. 거래가 끝나면 서로 후기를 남겨 보세요!</p>
+          <div class="bdg-grid">${todo.map(b => `<span><em>${b.ico}</em><b>${b.name}</b><small>${b.n}/${BADGE_NEED}</small><i style="width:${Math.round(b.n / BADGE_NEED * 100)}%"></i></span>`).join("")}</div>
+        </div>`;
+    };
+
+    // ===== 앱 설치 안내 =====
+    let installEvt = null;   // 안드로이드 크롬: 바로 설치 창
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+    window.addEventListener("appinstalled", () => { installEvt = null; closeInstall(); toast("멍냥마을을 설치했어요! 홈 화면에서 열어 보세요 🐾"); });
+    const SHARE_ICO = `<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+    function openInstall(force) {
+      if (standalone || $("inst")) return;
+      if (!force) {
+        if (+(localStorage.getItem("instHide") || 0) > Date.now()) return;
+        if ($("gate") && $("gate").offsetParent !== null) return;   // 시작 화면이 떠 있으면 나중에
+        if (postOpen || room || prof || document.body.classList.contains("in-post")) return;
+      }
+      const how = isIOS
+        ? `<ol><li>아래쪽 <b>공유 버튼</b> ${SHARE_ICO} 을 눌러요</li><li><b>홈 화면에 추가</b>를 눌러요</li><li>홈 화면의 <b>멍냥마을</b>로 들어오면 끝!</li></ol>`
+        : installEvt ? ""
+        : `<ol><li>브라우저 메뉴 <b>⋮</b> 를 눌러요</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요</li></ol>`;
+      const el = document.createElement("div");
+      el.id = "inst";
+      el.innerHTML = `
+        <div class="inst-card">
+          <img src="icon-192.png" alt="" class="inst-ico">
+          <div class="inst-tx">
+            <b>멍냥마을을 앱으로 써 보세요</b>
+            <p>홈 화면에서 바로 열리고${isIOS ? ", 아이폰은 이렇게 해야" : ""} 새 채팅 · 우리 동네 실종 소식을 폰 알림으로 받을 수 있어요.</p>
+            ${how}
+          </div>
+          <div class="inst-btns">
+            <button type="button" class="later" data-inst-later="1">다음에</button>
+            ${installEvt ? '<button type="button" class="go" data-inst-go="1">설치하기</button>' : '<button type="button" class="go" data-inst-later="1">알겠어요</button>'}
+          </div>
+        </div>`;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => el.classList.add("show"));
+    }
+    function closeInstall(later) {
+      const el = $("inst");
+      if (later) localStorage.setItem("instHide", String(Date.now() + 7 * DAY));   // 일주일 동안 안 보이기
+      if (el) { el.classList.remove("show"); setTimeout(() => el.remove(), 250); }
+    }
+    async function doInstall() {
+      if (!installEvt) return closeInstall(true);
+      installEvt.prompt();
+      const r = await installEvt.userChoice.catch(() => null);
+      installEvt = null;
+      closeInstall(!r || r.outcome !== "accepted");
+    }
+    // 처음 들어오고 20초 뒤 (시작 화면이 닫힌 다음) 한 번 안내
+    if (!standalone) {
+      let tries = 0;
+      const t = setInterval(() => {
+        if (++tries > 30 || $("inst")) return clearInterval(t);
+        if (me.ready && !($("gate") && $("gate").offsetParent !== null) && !document.body.classList.contains("in-post") && !room) {
+          clearInterval(t);
+          openInstall(false);
+        }
+      }, 20000);
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -7478,11 +7598,13 @@
             <span class="pf-ava">${u.gone ? "🐾" : av(u.ava, u.photo)}</span>
             <b class="pf-nick">${u.gone ? "찾을 수 없는 이웃" : esc(u.nick || "…")}${u.admin ? '<span class="badge">관리자</span>' : ""}</b>
             <p class="pf-town">${u.gone ? "탈퇴했거나 정보를 볼 수 없어요" : `📍 ${esc(u.town || "우리 동네")} ${townBadge(u.townAt)}`}</p>
+            ${badgeRow(prof.reviews)}
             <div class="pf-stats">${tabs.map(([k, t]) => `<button type="button" class="${prof.tab === k ? "on" : ""}" data-prof-tab="${k}"><b>${n(k)}</b><span>${t}</span></button>`).join("")}</div>
             ${u.pets && u.pets.length ? petChips(u.pets, false) : ""}
             ${isMe ? '<button type="button" class="pf-btn" data-my="1">나의 멍냥으로 가기</button>' : ""}
           </div>
           ${reviewBox(prof.reviews)}
+          ${isMe && prof.reviews ? badgeTodo(prof.reviews) : ""}
           <div class="pf-body">${body}</div>
         </div>`;
     }
@@ -7585,6 +7707,11 @@
 
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
+
+      // 앱 설치 안내
+      if (ds.instOpen) { closeMy(); openInstall(true); }
+      if (ds.instLater) closeInstall(true);
+      if (ds.instGo) doInstall();
 
       // 폰 알림
       if (ds.pushOn) pushEnable(btn);
