@@ -4328,7 +4328,7 @@
           </div>
           <div class="or">간편 로그인</div>
           <div class="easy">
-            ${KAKAO_REST ? `<button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인">${K_ICON}</button>` : `<div class="soon"><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인 (준비 중)">${K_ICON}</button>준비 중</div>`}
+            ${KAKAO_REST ? `<div><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인">${K_ICON}</button>카카오</div>` : `<div class="soon"><button type="button" class="kk" data-social="kakao" aria-label="카카오로 로그인 (준비 중)">${K_ICON}</button>준비 중</div>`}
             <div><button type="button" class="gg" data-social="google" aria-label="Google로 로그인">${G_ICON}</button>Google</div>
           </div>
           <p class="foot" style="margin-top:auto;padding-top:28px">아직 회원이 아니신가요?<button type="button" data-go="join">회원가입</button></p>
@@ -10311,7 +10311,10 @@
           if (idName) b.delete(doc(db, "usernames", idName));
           if (profile?.nick) b.delete(doc(db, "nicknames", profile.nick.toLowerCase()));
           b.delete(doc(db, "users", u.uid));
+          // 나만 보는 정보: 건강 수첩 · 키워드 · 찜
+          ["health", "alerts", "wish"].forEach(c => b.delete(doc(db, c, u.uid)));
           await b.commit();
+          try { if (app.push) await app.push.off(); } catch (_) {}
           await u.delete();
         },
 

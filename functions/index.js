@@ -182,3 +182,41 @@ exports.kakaoLogin = onCall(async req => {
   const token = await admin.auth().createCustomToken("kakao:" + uj.id);
   return { token, nick: cut((uj.properties && uj.properties.nickname) || "", 12) };
 });
+
+// 카카오 연결 끊기: 카카오에서 멍냥마을 연결을 끊으면 탈퇴와 똑같이 지움
+// 카카오가 보낸 요청인지 어드민 키로 확인 (functions/.env 의 KAKAO_ADMIN_KEY)
+const { onRequest } = require("firebase-functions/v2/https");
+const POST_KINDS = ["used", "pets", "chat", "star", "walk", "lost", "places", "talk"];
+async function wipeUser(uid) {
+  for (const k of POST_KINDS) {
+    const s = await db.collection(k).where("uid", "==", uid).limit(400).get();
+    if (!s.empty) { const b = db.batch(); s.docs.forEach(d => b.delete(d.ref)); await b.commit(); }
+  }
+  const u = await db.doc("users/" + uid).get();
+  const nick = u.exists ? String(u.get("nick") || "").toLowerCase() : "";
+  const b = db.batch();
+  if (nick) {
+    const n = await db.doc("nicknames/" + nick).get();
+    if (n.exists && n.get("uid") === uid) b.delete(n.ref);
+  }
+  ["users", "health", "alerts", "wish"].forEach(c => b.delete(db.doc(`${c}/${uid}`)));
+  await b.commit();
+  await db.recursiveDelete(db.collection("push").doc(uid));
+  await db.recursiveDelete(db.collection("notes").doc(uid));
+  await admin.auth().deleteUser(uid).catch(e => { if (e.code !== "auth/user-not-found") throw e; });
+}
+exports.kakaoUnlink = onRequest(async (req, res) => {
+  const key = process.env.KAKAO_ADMIN_KEY;
+  if (!key || req.get("Authorization") !== "KakaoAK " + key) { res.status(401).send("no"); return; }
+  const q = { ...(req.query || {}), ...(typeof req.body === "object" ? req.body : {}) };
+  const id = String(q.user_id || "");
+  if (!/^[0-9]{1,20}$/.test(id)) { res.status(400).send("bad"); return; }
+  try {
+    await wipeUser("kakao:" + id);
+    console.log("카카오 연결 끊기 처리:", q.referrer_type || "");
+    res.status(200).send("ok");
+  } catch (e) {
+    console.error("카카오 연결 끊기 실패:", e);
+    res.status(500).send("error");
+  }
+});
