@@ -6,6 +6,15 @@
   <title>멍냥마을</title>
   <meta name="theme-color" content="#f8f5f0">
   <meta name="description" content="우리 동네 반려생활 — 용품, 중고마켓, 유기펫, 펫스타">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="멍냥마을">
+  <meta property="og:title" content="멍냥마을 — 우리 동네 반려생활">
+  <meta property="og:description" content="반려용품 중고거래, 유기펫 입양, 실종 동물 찾기, 펫스타까지. 우리 동네 이웃과 함께해요 🐾">
+  <meta property="og:url" content="https://chlgusdn68.github.io/meongnyang/">
+  <meta property="og:image" content="https://chlgusdn68.github.io/meongnyang/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -4016,6 +4025,9 @@
     .start-card b { display: block; font-size: 15px; }
     .start-card small { color: #4e5968; font-size: 13px; }
     .start-card i { position: absolute; left: 0; bottom: 0; width: var(--p); height: 4px; background: var(--main); }
+    /* ===== 사기 경고 ===== */
+    .scam-tip { display: grid; gap: 3px; margin: 8px 4px 12px; padding: 12px 14px; border-radius: 16px; background: #fff4e5; color: #8a4b00; font-size: 12.5px; line-height: 1.5; }
+    .scam-tip b { font-size: 13.5px; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -5160,7 +5172,7 @@
         const next = rows[i + 1];
         const start = !near(prev, x);
         const end = !near(x, next);
-        const text = esc(vals(x)[0] || "");
+        const text = x.mine ? esc(vals(x)[0] || "") : clean(esc(vals(x)[0] || ""));
         const time = end && x.t ? `<span class="msg-time">${hm(x.t)}</span>` : "";
         const day = x.t && (!prev || !prev.t || !sameDay(prev.t, x.t)) ? `<div class="day"><span>${dayLabel(x.t)}</span></div>` : "";
         const bubble = `<button type="button" class="bubble" ${x.id ? `data-chat="${esc(x.id)}"` : ""}>${text}${x.edited ? "<small>수정됨</small>" : ""}</button>`;
@@ -5335,13 +5347,16 @@
 
     // ===== 대화방 =====
     function msgsHTML(rows, kind) {
+      let warned = false;
       const near = (a, b) => a && b && a.u === b.u && Math.abs(b.t - a.t) < 60000 && sameDay(a.t, b.t);
       return rows.map((x, i) => {
         const prev = rows[i - 1];
         const next = rows[i + 1];
         const start = !near(prev, x);
         const end = !near(x, next);
-        const text = esc(x.text != null ? x.text : (vals(x)[0] || ""));
+        const raw = x.text != null ? x.text : (vals(x)[0] || "");
+        const text = x.mine ? esc(raw) : clean(esc(raw));
+        const tip = !x.mine && !warned && kind !== "group" && !x.plan && isScam(raw) ? (warned = true, scamTip()) : "";
         const time = end && x.t ? `<span class="msg-time">${hm(x.t)}</span>` : "";
         const day = x.t && (!prev || !prev.t || !sameDay(prev.t, x.t)) ? `<div class="day"><span>${dayLabel(x.t)}</span></div>` : "";
         const attr = x.id ? (kind === "group" ? `data-chat="${esc(x.id)}"` : `data-dm="${esc(x.id)}"`) : "";
@@ -5353,7 +5368,7 @@
         }
         const ava = start ? (x.u && x.u !== "local" ? `<button type="button" class="ava" data-user="${esc(x.u)}">${av(x.ava, x.pic)}</button>` : `<span class="ava">${av(x.ava, x.pic)}</span>`) : '<span class="ava-sp"></span>';
         const who = start ? `<span class="who">${esc(x.nick || "이웃")}${x.admin ? '<span class="badge">관리자</span>' : ""}</span>` : "";
-        return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>`;
+        return day + `<div class="msg-row${start ? " start" : ""}">${ava}<div class="msg-col">${who}<div class="msg-line">${bubble}${time}</div></div></div>` + tip;
       }).join("");
     }
 
@@ -6598,7 +6613,7 @@
         <div class="st-c">
           <button type="button" class="st-ava" data-user="${esc(c.u)}">${av(c.ava, c.pic)}</button>
           <div class="st-cb">
-            <p><button type="button" class="st-cn" data-user="${esc(c.u)}">${esc(c.nick || "이웃")}</button>${c.u === x.u ? '<span class="st-writer">작성자</span>' : ""} ${esc(c.text)}</p>
+            <p><button type="button" class="st-cn" data-user="${esc(c.u)}">${esc(c.nick || "이웃")}</button>${c.u === x.u ? '<span class="st-writer">작성자</span>' : ""} ${clean(esc(c.text))}</p>
             <small>${ago(c.t)}${c.mine || x.mine || me.admin ? ` · <button type="button" class="st-cdel" data-cmt-del="${esc(c.id)}">삭제</button>` : ""}</small>
           </div>
         </div>`).join("") : '<p class="st-cl-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요 💬</p>';
@@ -7697,6 +7712,27 @@
         </button>`;
     }
 
+    // ===== 나쁜 말 가리기 · 사기 경고 =====
+    // 글자 사이에 띄어쓰기·기호를 넣어도 잡히게
+    const SEP = "[\\s._\\-*~!@#^·ㆍ]*";
+    const loose = w => [...w].join(SEP);
+    const BAD_WORDS = ["시발", "씨발", "쉬발", "씨팔", "시팔", "ㅅㅂ", "ㅆㅂ", "병신", "븅신", "ㅂㅅ", "개새끼", "개새기", "개색기", "개색히", "새끼야", "좆", "좃같", "존나", "ㅈㄴ", "지랄", "ㅈㄹ", "미친놈", "미친년", "미친새", "닥쳐", "느금", "니애미", "니애비", "엠창", "썅", "염병", "등신", "호로새", "호로자식", "쌍놈", "쌍년", "걸레년", "또라이"];
+    const BAD_RE = new RegExp("(" + BAD_WORDS.map(loose).join("|") + ")(?!점|역|하다)", "gi");
+    // 사기에 자주 나오는 말
+    const SCAM_RE = /(선\s*입금|입금\s*(을|부터|먼저)\s*(먼저|해|하|주)|먼저\s*입금|택배비\s*(먼저|선)|텔레그램|텔레|오픈\s*채팅|오픈톡|카톡\s*(아이디|id|친추|으로\s*연락)|라인\s*아이디|문화\s*상품권|구글\s*기프트|기프트\s*카드|안전\s*결제\s*링크|계좌\s*번호\s*(는|알려|보내|줄게|드릴))/i;
+    // 계좌번호처럼 보이는 숫자 (10~16자리, 휴대폰 번호·날짜는 빼고)
+    const acctLike = t => (String(t || "").match(/\d[\d\s-]{8,22}\d/g) || []).some(m => {
+      const n = m.replace(/\D/g, "");
+      return n.length >= 10 && n.length <= 16 && !/^01[016789]/.test(n) && /[-\s]/.test(m);
+    });
+    const isBad = t => { BAD_RE.lastIndex = 0; return BAD_RE.test(String(t || "")); };
+    const isScam = t => SCAM_RE.test(String(t || "")) || acctLike(t);
+    // 남의 글에 있는 욕은 ***로 (이미 esc된 글에 써요)
+    const clean = h => String(h).replace(BAD_RE, m => "*".repeat(Math.min(4, [...m.replace(/\s/g, "")].length)));
+    const BAD_MSG = "고운 말을 써 주세요 🙏 욕설이 들어간 글은 올릴 수 없어요.";
+    const SCAM_POST_MSG = "선입금 · 계좌번호 · 다른 메신저로 옮기자는 말은 글에 쓸 수 없어요. 거래 이야기는 멍냥마을 채팅으로 해 주세요.";
+    const scamTip = () => `<div class="scam-tip">⚠️ <b>잠깐! 사기일 수 있어요</b><span>입금을 먼저 해 달라거나, 다른 메신저(카톡 · 텔레그램)로 옮기자고 하면 사기일 확률이 높아요. 꼭 직접 만나서 물건을 보고 거래하세요.</span></div>`;
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -8535,6 +8571,7 @@
         }
         if (me.banned) return toast("이용이 정지된 계정이라 댓글을 달 수 없어요.");
         if (!text) return;
+        if (isBad(text)) return toast(BAD_MSG);
         const pid = postOpen.id;
         input.value = "";
         input.disabled = true;
@@ -8590,6 +8627,9 @@
         const num = String(f.get("price") || "").replace(/[^0-9]/g, "");
         const msg = t => { $("wMsg").textContent = t; };
         if (!title) return msg(used ? "제목을 입력해 주세요." : "이름 · 품종 · 나이를 입력해 주세요.");
+        const allText = [title, stext, place, town, desc, body].join(" ");
+        if (isBad(allText)) return msg(BAD_MSG);
+        if (isScam(allText)) return msg(SCAM_POST_MSG);
         if (used && !w.free && !num) return msg("가격을 입력하거나 나눔을 골라 주세요.");
         if (used && !town) return msg("거래 희망 동네를 입력해 주세요.");
         const lwhen = isLost ? (w.id ? String(f.get("when") || "").trim() : whenText(String(f.get("day") || ""), String(f.get("time") || ""))) : "";
@@ -8652,6 +8692,7 @@
           return;
         }
         if (me.banned) return toast("이용이 정지된 계정이라 메시지를 보낼 수 없어요.");
+        if (isBad(text)) return toast(BAD_MSG);
         input.value = "";
         roomStick = true;
         try {
