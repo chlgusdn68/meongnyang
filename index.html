@@ -7991,6 +7991,17 @@
         tell();
       };
 
+      // 프로필 저장 (닉네임 자리 기록이 빠진 옛 계정이면 같이 채움)
+      const saveUser = async data => {
+        const uid = auth.currentUser.uid;
+        const key = data.nick.toLowerCase();
+        const b = writeBatch(db);
+        b.set(doc(db, "users", uid), data);
+        const own = await getDoc(doc(db, "nicknames", key));
+        if (!own.exists()) b.set(doc(db, "nicknames", key), { uid });
+        await b.commit();
+      };
+
       app.auth = {
         info,
         uid: () => auth.currentUser?.uid || "",
@@ -8069,14 +8080,14 @@
           }
           const { nick, town, ava } = profile;
           const keepTown = profile.townAt ? { townAt: profile.townAt } : {};
-          await setDoc(doc(db, "users", uid), url ? { nick, town, ava, photo: url, ...keepTown } : { nick, town, ava, ...keepTown });
+          await saveUser(url ? { nick, town, ava, photo: url, ...keepTown } : { nick, town, ava, ...keepTown });
           if (old) deleteObject(sref(storage, old)).catch(() => {});
         },
 
         // 동네 인증: GPS로 찾은 동네로 바꾸고 인증 시각 남기기
         setTown: async town => {
           const { nick, ava } = profile;
-          await setDoc(doc(db, "users", auth.currentUser.uid), {
+          await saveUser({
             nick, ava, town,
             ...(profile.photo ? { photo: profile.photo } : {}),
             townAt: serverTimestamp()
