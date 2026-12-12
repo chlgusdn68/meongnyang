@@ -3708,6 +3708,151 @@
     .pd-map-btns a { padding: 10px; border-radius: 12px; background: #f6f2ec; color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: center; text-decoration: none; }
     .pd-map-btns a:first-child { background: #fee500; color: #191919; }
     .pd-map-btns a:last-child { background: #03c75a; color: #ffffff; }
+    /* ===== 거래 상태 ===== */
+    .m-thumb, .p-photo { position: relative; }
+    .st-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #3a7bd5;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-style: normal;
+      font-weight: 700;
+    }
+    .st-badge.sold, .st-badge.done { background: rgba(30, 30, 34, 0.78); }
+    .m-item.dim .m-thumb img, .p-card.dim .p-photo img { filter: grayscale(0.6) brightness(0.92); }
+    .m-item.dim b, .m-item.dim strong { color: #9a9aa0; }
+    .pd-chip.st { margin-left: 6px; background: #eaf1fc; color: #3a7bd5; }
+    .pd-chip.st.sold, .pd-chip.st.done { background: #ececef; color: #555; }
+    .menu-list .on-st { color: var(--main); font-weight: 800; }
+    .menu-list button small { color: var(--sub); font-weight: 500; }
+
+    /* ===== 후기 ===== */
+    .rv-in { display: grid; justify-items: center; text-align: center; }
+    .rv-in .sheet-title, .rv-in .sheet-sub { text-align: center; }
+    .rv-ava { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 10px; overflow: hidden; border-radius: 50%; background: var(--soft); font-size: 32px; }
+    .rv-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 8px 0 12px; }
+    .rv-tags button { width: auto; margin: 0; padding: 9px 13px; border-radius: 99px; background: #f6f2ec; color: var(--ink); font-size: 13.5px; font-weight: 600; }
+    .rv-tags button.on { background: var(--soft); color: var(--main); box-shadow: inset 0 0 0 1.5px var(--main); }
+    .rv-in textarea, .pe input {
+      width: 100%;
+      margin: 0;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 14px;
+      background: #f6f2ec;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      resize: none;
+    }
+    .rv-in textarea { min-height: 76px; }
+    .rv-send { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--main); color: #ffffff; font-size: 15.5px; font-weight: 800; }
+    .rv-box { margin: 12px 12px 0; padding: 16px; border-radius: 22px; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+    .rv-box > b { font-size: 15px; }
+    .rv-box > b em { margin-left: 4px; color: var(--main); font-style: normal; }
+    .rv-none { margin: 8px 0 0; color: var(--sub); font-size: 13.5px; }
+    .rv-top { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .rv-top span { padding: 6px 10px; border-radius: 99px; background: #f6f2ec; font-size: 13px; }
+    .rv-top i { margin-left: 2px; color: var(--main); font-style: normal; font-weight: 800; }
+    .rv-q { display: flex; gap: 8px; margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; }
+    .rv-q > span:first-child { display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; overflow: hidden; border-radius: 50%; background: var(--soft); font-size: 14px; }
+
+    /* ===== 알림 ===== */
+    .bell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin: 0 6px 0 0;
+      padding: 0;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .bell i {
+      position: absolute;
+      top: -3px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: #f04452;
+      color: #ffffff;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 800;
+      line-height: 18px;
+    }
+    #mebox { display: inline-flex; align-items: center; }
+    .nt-chat { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--soft); color: var(--ink); font-size: 14.5px; font-weight: 600; text-align: left; }
+    .nt-chat b { color: var(--main); }
+    .nt-list { max-height: 60vh; overflow-y: auto; }
+    .nt { display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 0; padding: 12px 4px; border-radius: 0; border-bottom: 1px solid #f1ece5; background: none; color: var(--ink); font-weight: 400; text-align: left; }
+    .nt.new { background: #fff8f4; }
+    .nt-ava { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; overflow: hidden; border-radius: 50%; background: var(--soft); font-size: 19px; }
+    .nt-txt { flex: 1; min-width: 0; font-size: 14px; line-height: 1.45; word-break: break-word; }
+    .nt-txt small { display: block; margin-top: 2px; color: var(--sub); font-size: 12px; }
+    .nt-empty { padding: 30px 0; color: var(--sub); font-size: 14px; text-align: center; }
+
+    /* ===== 우리 아이 ===== */
+    .mp-list { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 2px; scrollbar-width: none; }
+    .pf-card .mp-list { width: 100%; justify-content: center; margin-top: 16px; }
+    .mp { display: grid; justify-items: center; flex: 0 0 76px; gap: 2px; width: 76px; margin: 0; padding: 0; background: none; color: var(--ink); font-weight: 400; text-align: center; }
+    .mp-ph { display: grid; place-items: center; width: 62px; height: 62px; overflow: hidden; border-radius: 50%; background: var(--soft); font-size: 30px; box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #e9b8a6; }
+    .mp-ph img { width: 100%; height: 100%; object-fit: cover; }
+    .mp.add .mp-ph { background: #f6f2ec; color: var(--sub); font-size: 26px; box-shadow: inset 0 0 0 1.5px #ddd5cb; }
+    .mp b { margin-top: 6px; overflow: hidden; max-width: 76px; font-size: 13.5px; white-space: nowrap; text-overflow: ellipsis; }
+    .mp small { overflow: hidden; max-width: 76px; color: var(--sub); font-size: 11.5px; white-space: nowrap; text-overflow: ellipsis; }
+    .pe { display: grid; gap: 10px; }
+    .pe-ph { position: relative; justify-self: center; display: grid; place-items: center; width: 88px; height: 88px; margin: 4px 0; padding: 0; overflow: visible; border-radius: 50%; background: var(--soft); font-size: 44px; }
+    .pe-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .pe-ph i { position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffffff; font-size: 14px; font-style: normal; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+    .pe-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pe-seg button, .wk-max button { margin: 0; padding: 10px 4px; border-radius: 12px; background: #f6f2ec; color: var(--ink); font-size: 14px; font-weight: 600; }
+    .pe-seg button.on, .wk-max button.on { background: var(--main); color: #ffffff; }
+    .pe-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pe-del { margin: 0; padding: 8px; background: none; color: #d64545; font-size: 13.5px; font-weight: 600; }
+    .my-prof { margin-top: 12px; padding: 11px 14px; border-radius: 14px; background: #f6f2ec; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; }
+
+    .rv-in > .cancel, .pe > .cancel, .sheet-panel > .cancel { width: 100%; margin-top: 8px; padding: 13px; border-radius: 16px; background: #f6f2ec; color: var(--ink); font-weight: 600; }
+
+    /* ===== 산책 모임 ===== */
+    .wk-head { margin: 6px 2px 12px; }
+    .wk-head h2 { margin: 0; font-size: 22px; }
+    .wk-head .sub-line { margin: 4px 0 0; }
+    .wk-list { display: grid; gap: 12px; }
+    .wk { padding: 14px 16px 14px; border-radius: 22px; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(25, 31, 40, 0.06); }
+    .wk-top { display: flex; align-items: center; justify-content: space-between; }
+    .wk-top .st-more { width: auto; margin: 0; padding: 4px !important; background: none; }
+    .wk-when { padding: 4px 10px; border-radius: 8px; background: #eef6f0; color: #2e7d4f; font-size: 12.5px; font-weight: 700; }
+    .wk-title { display: block; margin-top: 10px; font-size: 17px; font-weight: 800; }
+    .wk-place { margin: 4px 0 0; color: var(--sub); font-size: 13.5px; }
+    .wk-body { display: -webkit-box; margin: 8px 0 0; overflow: hidden; font-size: 14px; line-height: 1.5; white-space: pre-wrap; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+    .wk-people { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .wk-avas { display: flex; }
+    .wk-avas .st-ava { flex-basis: 30px; width: 30px; height: 30px; margin: 0 0 0 -6px; padding: 0; font-size: 15px; }
+    .wk-avas .st-ava:first-child { margin-left: 0; }
+    .wk-n { color: var(--sub); font-size: 13px; }
+    .wk-n b { color: var(--main); font-size: 15px; }
+    .wk-btns { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f1ece5; }
+    .wk-host { display: flex; align-items: center; flex: 1; gap: 8px; min-width: 0; width: auto; margin: 0; padding: 0; background: none; color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: left; }
+    .wk-host > .ava-img, .wk-host > :first-child:not(span) { flex: 0 0 26px; width: 26px; height: 26px; }
+    .wk-host span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .wk-me { color: var(--sub); font-size: 13px; }
+    .wk-join, .wk-chat { width: auto; margin: 0; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 700; }
+    .wk-join { background: var(--main); color: #ffffff; }
+    .wk-join.on, .wk-chat { background: #f6f2ec; color: var(--ink); }
+    .wk-join:disabled { background: #e8e4de; color: #9a9aa0; }
+    .wk-dt { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+    .wk-max { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -3747,7 +3892,8 @@
         ["🧶 고양이 장난감 묶음", "수영구", "나눔"]
       ],
       chat: ["안녕하세요! 아직 판매 중인가요?"],
-      star: []
+      star: [],
+      walk: []
     };
 
     // 로컬 스토리지에서 저장된 데이터 불러오기
@@ -3756,7 +3902,7 @@
       if (saved) {
         const old = JSON.parse(saved);
         // 예전 데이터에 항목이 빠져 있어도 멈추지 않도록 기본값과 합치기
-        d = { pets: old.pets || d.pets, used: old.used || d.used, chat: old.chat || d.chat, star: [] };
+        d = { pets: old.pets || d.pets, used: old.used || d.used, chat: old.chat || d.chat, star: [], walk: [] };
       }
     } catch (e) {
       console.warn("로컬 스토리지 읽기 실패:", e);
@@ -4570,6 +4716,7 @@
                 <p>📍 ${esc(p.town)} ${townBadge(p.townAt)}</p>
               </div>
             </div>
+            <button type="button" class="my-prof" data-user="${esc(myUid())}">👤 이웃에게 보이는 내 프로필 보기 ›</button>
             <button type="button" class="my-town" data-town-verify="1">${p.townAt ? "📍 동네 다시 인증하기" : "📍 지금 위치로 동네 인증하기"}<small>${p.townAt ? "이사했다면 다시 인증해 주세요" : "GPS로 우리 동네를 확인하고 '인증' 표시를 받아요"}</small></button>
             ${me.banned ? '<p class="msg bad" style="margin:12px 0 0">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
             <div class="my-edits">
@@ -4577,6 +4724,11 @@
               <button type="button" class="my-edit" data-edit-profile="1">✏️ 프로필 수정</button>
             </div>
             ${p.photo ? '<button type="button" class="my-photo-del" data-ava-photo-del="1">사진 지우고 이모지로 돌아가기</button>' : ""}
+          </div>
+
+          <div class="my-card">
+            <h3>🐾 우리 아이</h3>
+            ${petChips(p.pets || [], true)}
           </div>
 
           <div class="my-card">
@@ -4866,7 +5018,7 @@
     let rooms = [];        // 내가 들어간 1:1 대화방
     let room = null;       // 지금 열려 있는 대화방 ({ id: "group" } 이면 수다방)
     let roomRows = [];     // 열린 1:1 대화방의 메시지
-    const POST_ICON = { used: "🛍️", pets: "🐾" };
+    const POST_ICON = { used: "🛍️", pets: "🐾", walk: "🦮", star: "📸" };
 
     // 목록 시간: 오늘은 시각, 어제는 "어제", 그 전은 날짜
     const listTime = t => {
@@ -5103,6 +5255,8 @@
       const p = peerOf(room);
       openPanel(`
         <div class="menu-list">
+          ${room.post && room.post.kind !== "walk" ? `<button type="button" data-review-room="${esc(room.id)}">⭐ 거래 후기 남기기</button>` : ""}
+          <button type="button" data-user="${esc(p.id)}">👤 ${esc(p.nick || "이웃")} 님 프로필 보기</button>
           <button type="button" data-block="${esc(p.id)}" data-block-nick="${esc(p.nick || "이웃")}">🙈 ${esc(p.nick || "이웃")} 님 차단하기</button>
           ${me.admin && !room.demo ? `<button type="button" class="warn" data-ban="${esc(p.id)}" data-ban-nick="${esc(p.nick || "이웃")}">⛔ 이용 정지 (관리자)</button>` : ""}
           <button type="button" class="cancel" data-sheet-close="1">취소</button>
@@ -5202,11 +5356,11 @@
       const v = vals(x);
       const ph = photoOf(x);
       return `
-        <button type="button" class="m-item" ${x.id ? `data-post="used:${esc(x.id)}"` : ""}>
-          <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}${x.id ? heart("used", x.id) : ""}</span>
+        <button type="button" class="m-item${x.st === "sold" ? " dim" : ""}" ${x.id ? `data-post="used:${esc(x.id)}"` : ""}>
+          <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}${stBadge("used", x.st)}${x.id ? heart("used", x.id) : ""}</span>
           <span class="m-info">
             <b>${esc(v[0] || "")}</b>
-            <small>${esc(v[1] || "")}${distText(x) ? ` · <em class="dist">${distText(x)}</em>` : ""}${x.t ? " · " + ago(x.t) : ""}</small>
+            <small>${esc(v[1] || "")}${distText(x) ? ` · <em class="dist">${distText(x)}</em>` : ""}${x.t ? " · " + (x.up ? "끌올 " : "") + ago(x.t) : ""}</small>
             <strong>${priceText(v[2])}</strong>
           </span>
         </button>`;
@@ -5217,8 +5371,8 @@
       const v = vals(x);
       const ph = photoOf(x);
       return `
-        <button type="button" class="p-card" ${x.id ? `data-post="pets:${esc(x.id)}"` : ""}>
-          <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0], "pets")}${x.id ? heart("pets", x.id) : ""}</span>
+        <button type="button" class="p-card${x.st === "done" ? " dim" : ""}" ${x.id ? `data-post="pets:${esc(x.id)}"` : ""}>
+          <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0], "pets")}${stBadge("pets", x.st)}${x.id ? heart("pets", x.id) : ""}</span>
           <span class="p-txt"><b>${esc(v[0] || "")}</b><small>${esc(v[1] || "")}</small>
             <span class="p-more">${x.body ? `<span class="p-body">${esc(x.body)}</span>` : ""}<span class="p-by">${esc(x.nick || "이웃")}${x.t ? " · " + ago(x.t) : ""}</span></span>
           </span>
@@ -5323,7 +5477,7 @@
           </${x.u ? "button" : "div"}>
 
           <div class="pd-main">
-            <span class="pd-chip">${used ? "중고거래" : "입양 기다려요"}</span>
+            <span class="pd-chip">${used ? "중고거래" : "입양"}</span>${x.st ? `<span class="pd-chip st ${x.st}">${ST_NAME[kind][x.st]}</span>` : ""}
             <h1 class="pd-title">${esc(v[0] || "")}</h1>
             ${used ? `<p class="pd-price${/나눔|무료/.test(v[2] || "") || v[2] === "0원" ? " free" : ""}">${won}</p>` : ""}
             <p class="pd-meta">${x.t ? ago(x.t) : "방금"}${x.edited ? " · 수정됨" : ""}</p>
@@ -5349,7 +5503,7 @@
           <div class="pd-bar sp-bar">
             ${x.id ? heart(kind, x.id, true) : ""}
             ${x.mine
-              ? `<button type="button" class="pd-btn soft" data-edit-post="1">수정하기</button>`
+              ? `<button type="button" class="pd-btn soft" data-st-menu="${kind}:${esc(x.id)}">${ST_NAME[kind][x.st || ""]} ▾</button><button type="button" class="pd-btn" data-edit-post="1">수정하기</button>`
               : x.u ? `<button type="button" class="pd-btn" data-dm-start="${kind}:${esc(x.id)}">${used ? "채팅으로 거래하기" : "입양 문의하기"}</button>` : ""}
           </div>
         </div>`;
@@ -5705,7 +5859,7 @@
     function closeWrite() {
       closeCropView();
       cr = null;
-      if (w) w.files.forEach(f => URL.revokeObjectURL(f.url));
+      if (w && w.files) w.files.forEach(f => URL.revokeObjectURL(f.url));
       w = null;
       $("write").className = "";
       $("write").innerHTML = "";
@@ -6281,7 +6435,9 @@
       if (only && had) return;
       x.likes = had ? x.likes.filter(u => u !== uid) : [...(x.likes || []), uid];
       paintLike(x);
-      app.star.like(id, !had).catch(err => {
+      app.star.like(id, !had).then(() => {
+        if (!had && app.notes) app.notes.send(x.u, "like", "", "star:" + id, `like_${id}_${uid}`);
+      }).catch(err => {
         console.warn("발바닥 실패:", err);
         x.likes = had ? [...x.likes, uid] : x.likes.filter(u => u !== uid);
         paintLike(x);
@@ -6376,6 +6532,383 @@
       }, 250);
     })();
 
+    // ===== 거래 상태 (예약중 · 거래완료 · 입양완료) =====
+    const ST_NAME = { used: { "": "판매중", reserved: "예약중", sold: "거래완료" }, pets: { "": "입양 기다려요", done: "입양완료" } };
+    const stBadge = (kind, st) => st ? `<i class="st-badge ${st}">${ST_NAME[kind] ? ST_NAME[kind][st] : ""}</i>` : "";
+    const DAY = 86400000;
+
+    function openStMenu(kind, id) {
+      const x = findRow(kind, id);
+      if (!x || !x.mine) return;
+      const cur0 = x.st || "";
+      const opts = Object.entries(ST_NAME[kind] || {});
+      const left = DAY - (Date.now() - (x.t || 0));
+      openPanel(`
+        <b class="sheet-title">${kind === "used" ? "판매 상태" : "입양 상태"}</b>
+        <div class="menu-list">
+          ${opts.map(([k, t]) => `<button type="button" class="${k === cur0 ? "on-st" : ""}" data-st-set="${kind}:${esc(id)}:${k}">${k === cur0 ? "✓ " : ""}${t}</button>`).join("")}
+          ${kind === "used" ? `
+            <button type="button" data-bump="${esc(id)}">⬆️ 끌어올리기${left > 0 ? ` <small>(${Math.ceil(left / 3600000)}시간 뒤 가능)</small>` : ""}</button>
+            <button type="button" data-edit-post="1">💸 가격 내리기 · 글 수정</button>` : ""}
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    async function setSt(kind, id, st) {
+      const x = findRow(kind, id);
+      if (!x || !app.posts) return;
+      closeSheet();
+      try {
+        await app.posts.setSt(kind, id, st);
+        x.st = st;
+        if (postOpen && postOpen.id === id) openPost(kind, id);
+        draw();
+        toast(`'${ST_NAME[kind][st]}'(으)로 바꿨어요.`);
+        if ((st === "sold" || st === "done")) {
+          const rs = rooms.filter(r => r.post && r.post.kind === kind && r.post.id === id);
+          if (rs.length) setTimeout(() => pickReviewRoom(rs), 400);
+        }
+      } catch (err) {
+        console.warn("상태 바꾸기 실패:", err);
+        toast("바꾸지 못했어요. (" + (err.code || err.message) + ")");
+      }
+    }
+
+    async function bump(id) {
+      const x = findRow("used", id);
+      if (!x || !app.posts) return;
+      const left = DAY - (Date.now() - (x.t || 0));
+      if (left > 0) return toast(`끌어올리기는 하루에 한 번이에요. ${Math.ceil(left / 3600000)}시간 뒤에 할 수 있어요.`);
+      closeSheet();
+      try {
+        await app.posts.bump(id);
+        toast("⬆️ 끌어올렸어요! 목록 맨 위에 보여요.");
+      } catch (err) {
+        console.warn("끌어올리기 실패:", err);
+        toast("끌어올리지 못했어요. (" + (err.code || err.message) + ")");
+      }
+    }
+
+    // ===== 거래 후기 · 매너 칭찬 =====
+    const GOOD = {
+      used: ["친절하고 매너가 좋아요", "시간 약속을 잘 지켜요", "응답이 빨라요", "물건 상태가 설명과 같아요", "좋은 물건을 싸게 줬어요", "다시 거래하고 싶어요"],
+      pets: ["친절하고 매너가 좋아요", "아이를 정말 아껴요", "응답이 빨라요", "입양 절차가 꼼꼼해요", "아이 정보가 정확해요", "믿을 수 있는 분이에요"]
+    };
+    let rv = null;   // 후기 쓰는 중 { room, tags }
+
+    function pickReviewRoom(rs) {
+      openPanel(`
+        <b class="sheet-title">누구와 거래했나요?</b>
+        <p class="sheet-sub">거래한 이웃에게 후기를 남기면 서로 믿을 수 있어요.</p>
+        <div class="menu-list">
+          ${rs.map(r => { const p = peerOf(r); return `<button type="button" data-review-room="${esc(r.id)}">${esc(p.nick || "이웃")} 님</button>`; }).join("")}
+          <button type="button" class="cancel" data-sheet-close="1">나중에</button>
+        </div>`);
+    }
+
+    function openReview(roomId) {
+      const r = rooms.find(x => x.id === roomId) || (room && room.id === roomId ? room : null);
+      if (!r || !member()) return;
+      const p = peerOf(r);
+      const kind = r.post && r.post.kind === "pets" ? "pets" : "used";
+      rv = { room: r, to: p.id, tags: [] };
+      openPanel(`
+        <div class="rv-in">
+          <span class="rv-ava">${av(p.ava, p.pic)}</span>
+          <b class="sheet-title">${esc(p.nick || "이웃")} 님과의 거래는 어땠나요?</b>
+          <p class="sheet-sub">${esc((r.post && r.post.title) || "")}</p>
+          <div class="rv-tags">${GOOD[kind].map((t, i) => `<button type="button" data-rv-tag="${i}">${t}</button>`).join("")}</div>
+          <textarea id="rvText" maxlength="200" placeholder="따뜻한 한마디를 남겨 주세요 (선택)"></textarea>
+          <button type="button" class="rv-send" data-rv-send="${kind}">칭찬 보내기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    async function sendReview(kind) {
+      if (!rv || !app.reviews) return;
+      if (!rv.tags.length) return toast("좋았던 점을 하나 이상 골라 주세요.");
+      const btn = document.querySelector("[data-rv-send]");
+      if (btn) btn.disabled = true;
+      try {
+        await app.reviews.add(rv.room, rv.to, rv.tags.map(i => GOOD[kind][i]), ($("rvText") || {}).value || "");
+        closeSheet();
+        rv = null;
+        toast("후기를 보냈어요. 고마워요! 🐾");
+      } catch (err) {
+        console.warn("후기 실패:", err);
+        if (btn) btn.disabled = false;
+        toast(err.code === "permission-denied" ? "이미 후기를 남겼거나 남길 수 없는 대화방이에요." : "보내지 못했어요. (" + (err.code || err.message) + ")");
+      }
+    }
+
+    // ===== 알림함 =====
+    let notes = [];
+    const NOTE_TXT = {
+      cmt: n => `회원님의 펫스타에 댓글을 남겼어요${n.text ? `: “${esc(n.text)}”` : ""}`,
+      like: () => "회원님의 펫스타에 발바닥을 꾹 눌렀어요 🐾",
+      review: n => `거래 후기를 보냈어요${n.text ? `: “${esc(n.text)}”` : ""}`,
+      walk: n => `산책 모임에 참여했어요${n.text ? ` · ${esc(n.text)}` : ""}`
+    };
+    const unreadNotes = () => notes.filter(n => !n.read).length;
+    const BELL = `<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-3.3 0-5.6 2.5-5.6 5.8v3.2L4.8 15.4c-.3.6.1 1.3.8 1.3h12.8c.7 0 1.1-.7.8-1.3l-1.6-2.9V9.3c0-3.3-2.3-5.8-5.6-5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.6 19.2a2.5 2.5 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+    function openNotes() {
+      const chatN = totalUnread();
+      openPanel(`
+        <b class="sheet-title">알림</b>
+        ${chatN ? `<button type="button" class="nt-chat" data-t="💬 채팅" data-sheet-close="1">💬 안 읽은 채팅 <b>${chatN}</b>개 <span>›</span></button>` : ""}
+        <div class="nt-list">
+          ${notes.length ? notes.map(n => `
+            <button type="button" class="nt${n.read ? "" : " new"}" data-note-open="${esc(n.ref || "")}" data-note-from="${esc(n.from || "")}">
+              <span class="nt-ava">${av(n.ava, n.pic)}</span>
+              <span class="nt-txt"><b>${esc(n.nick || "이웃")}</b>님이 ${(NOTE_TXT[n.type] || (() => "알림이 왔어요"))(n)}<small>${ago(n.t)}</small></span>
+            </button>`).join("") : '<p class="nt-empty">아직 알림이 없어요.<br>펫스타에 사진을 올려 이웃과 이야기해 보세요 📸</p>'}
+        </div>
+        <button type="button" class="cancel" data-sheet-close="1">닫기</button>`);
+      if (unreadNotes() && app.notes) app.notes.readAll(notes.filter(n => !n.read).map(n => n.id)).catch(() => {});
+    }
+
+    function openNoteTarget(ref, from) {
+      closeSheet();
+      const [k, id] = String(ref || "").split(":");
+      if (k === "star" && id) return openStar(id);
+      if (k === "walk") { cur = "🏠 홈"; view = "산책"; draw(); window.scrollTo(0, 0); return; }
+      if (k === "user" || from) return openProfile(id || from);
+    }
+
+    // ===== 내 반려동물 =====
+    const PET_KIND = { dog: "🐶 강아지", cat: "🐱 고양이", etc: "🐾 기타" };
+    const PET_EMOJI = { dog: "🐶", cat: "🐱", etc: "🐾" };
+    let pe = null;   // 우리 아이 편집 { i, photo, file, crop, k }
+
+    const petChips = (list, mine) => `
+      <div class="mp-list">
+        ${(list || []).map((p, i) => `
+          <${mine ? `button type="button" data-mypet="${i}"` : "div"} class="mp">
+            <span class="mp-ph">${p.p ? `<img src="${esc(p.p)}" alt="">` : PET_EMOJI[p.k] || "🐾"}</span>
+            <b>${esc(p.n || "")}</b>
+            <small>${esc([p.b, p.a].filter(Boolean).join(" · ") || (PET_KIND[p.k] || "").slice(3))}</small>
+          </${mine ? "button" : "div"}>`).join("")}
+        ${mine && (list || []).length < 5 ? '<button type="button" class="mp add" data-mypet="new"><span class="mp-ph">＋</span><b>등록하기</b><small>우리 아이</small></button>' : ""}
+      </div>`;
+
+    function openPetForm(i) {
+      const list = (me.profile && me.profile.pets) || [];
+      const p = i === "new" ? { k: "dog" } : list[+i] || { k: "dog" };
+      pe = { i, photo: p.p || "", file: null, k: p.k || "dog" };
+      openPanel(`
+        <div class="pe">
+          <b class="sheet-title">${i === "new" ? "우리 아이 등록" : "우리 아이 정보"}</b>
+          <button type="button" class="pe-ph" data-pe-photo="1" id="pePh">${p.p ? `<img src="${esc(p.p)}" alt="">` : `<span>${PET_EMOJI[pe.k]}</span>`}<i>📷</i></button>
+          <div class="pe-seg">${Object.entries(PET_KIND).map(([k, t]) => `<button type="button" class="${k === pe.k ? "on" : ""}" data-pe-k="${k}">${t}</button>`).join("")}</div>
+          <input id="peN" maxlength="12" placeholder="이름 (예: 콩이)" value="${esc(p.n || "")}">
+          <div class="pe-row">
+            <input id="peB" maxlength="16" placeholder="품종 (예: 말티즈)" value="${esc(p.b || "")}">
+            <input id="peA" maxlength="10" placeholder="나이 (예: 3살)" value="${esc(p.a || "")}">
+          </div>
+          <button type="button" class="rv-send" data-pe-save="1">저장하기</button>
+          ${i === "new" ? "" : '<button type="button" class="pe-del" data-pe-del="1">우리 아이 정보 지우기</button>'}
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    function pickPetPhoto() {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "image/*";
+      inp.onchange = () => {
+        const file = inp.files && inp.files[0];
+        if (!file || !file.type.startsWith("image/")) return;
+        const f = { file, url: URL.createObjectURL(file), crop: null };
+        cr = null;
+        cropAlt = {
+          files: [f],
+          done: got => {
+            if (!got || !pe) return;
+            pe.file = got.file;
+            pe.crop = got.crop;
+            const b = $("pePh");
+            if (b) b.innerHTML = `<img src="${got.prev}" alt=""><i>📷</i>`;
+          }
+        };
+        openCrop([0]);
+      };
+      inp.click();
+    }
+
+    async function savePet(del) {
+      if (!pe || !app.auth) return;
+      const list = [...((me.profile && me.profile.pets) || [])];
+      if (del) {
+        if (!confirm("우리 아이 정보를 지울까요?")) return;
+        list.splice(+pe.i, 1);
+      } else {
+        const n = ($("peN").value || "").trim();
+        if (!n) return toast("이름을 적어 주세요.");
+        const btn = document.querySelector("[data-pe-save]");
+        btn.disabled = true;
+        btn.textContent = pe.file ? "사진 올리는 중…" : "저장하는 중…";
+        let photo = pe.photo;
+        try {
+          if (pe.file) photo = await app.auth.petPhoto(pe.file, pe.crop);
+        } catch (err) {
+          console.warn("사진 실패:", err);
+          btn.disabled = false;
+          btn.textContent = "저장하기";
+          return toast("사진을 올리지 못했어요. (" + (err.code || err.message) + ")");
+        }
+        const item = { n, k: pe.k, b: ($("peB").value || "").trim(), a: ($("peA").value || "").trim(), ...(photo ? { p: photo } : {}) };
+        if (pe.i === "new") list.push(item); else list[+pe.i] = item;
+      }
+      try {
+        await app.auth.setPets(list);
+        closeSheet();
+        pe = null;
+        toast(del ? "지웠어요." : "우리 아이를 등록했어요! 🐾");
+      } catch (err) {
+        console.warn("우리 아이 저장 실패:", err);
+        toast("저장하지 못했어요. (" + (err.code || err.message) + ")");
+        const btn = document.querySelector("[data-pe-save]");
+        if (btn) { btn.disabled = false; btn.textContent = "저장하기"; }
+      }
+    }
+
+    // ===== 산책 메이트 · 동네 모임 =====
+    const joinedOf = x => x.joined || {};
+    const walkCard = x => {
+      remember("walk", x);
+      const v = vals(x);
+      const j = joinedOf(x);
+      const ids = Object.keys(j);
+      const n = ids.length;
+      const full = x.max && n >= x.max;
+      const inIt = !!j[myUid()];
+      return `
+        <article class="wk">
+          <div class="wk-top">
+            <span class="wk-when">🗓️ ${esc(v[1] || "")}</span>
+            <button type="button" class="st-more" data-walk-menu="${esc(x.id)}" aria-label="메뉴">${ICON.more}</button>
+          </div>
+          <b class="wk-title">${esc(v[0] || "")}</b>
+          <p class="wk-place">📍 ${esc(v[2] || "")}${x.town ? ` · ${esc(x.town)}` : ""}</p>
+          ${x.body ? `<p class="wk-body">${esc(x.body)}</p>` : ""}
+          <div class="wk-people">
+            <span class="wk-avas">${ids.slice(0, 6).map(u => `<button type="button" class="st-ava" data-user="${esc(u)}" title="${esc(j[u].n || "")}">${esc(j[u].a || "🐾")}</button>`).join("")}</span>
+            <span class="wk-n"><b>${n}</b>/${x.max || "-"}명${full ? " · 마감" : ""}</span>
+          </div>
+          <div class="wk-btns">
+            <button type="button" class="wk-host" data-user="${esc(x.u)}">${av(x.ava, x.pic)}<span>${esc(x.nick || "이웃")}${x.mine ? " (나)" : ""}</span></button>
+            ${x.mine ? '<span class="wk-me">내가 연 모임</span>'
+              : `${!inIt ? "" : `<button type="button" class="wk-chat" data-dm-start="walk:${esc(x.id)}">채팅</button>`}
+                 <button type="button" class="wk-join${inIt ? " on" : ""}" data-walk-join="${esc(x.id)}" ${!inIt && full ? "disabled" : ""}>${inIt ? "참여 취소" : full ? "마감" : "참여하기"}</button>`}
+          </div>
+        </article>`;
+    };
+
+    function walkView() {
+      const rows = (d.walk || []).filter(x => !x.u || !blocked[x.u]);
+      return `
+        <div class="wk-head">
+          <h2>함께 산책해요 🦮</h2>
+          <p class="sub-line">우리 동네 이웃과 산책 · 모임을 만들어요</p>
+        </div>
+        <div class="wk-list">${list("walk", rows, walkCard)}</div>
+        ${moreBtn("walk")}
+        <button type="button" class="fab" data-walk-new="1">＋ 모임 만들기</button>`;
+    }
+
+    function openWalkForm(id) {
+      const x = id ? findRow("walk", id) : null;
+      const v = x ? vals(x) : [];
+      const t = new Date(Date.now() + DAY);
+      const day = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+      w = { kind: "walk", id: id || null, busy: false };
+      $("write").innerHTML = `
+        <div class="wr">
+          <div class="wr-top">
+            <button type="button" class="wr-x" data-write-close="1" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+            <b>${id ? "모임 수정" : "산책 · 모임 만들기"}</b>
+          </div>
+          <form id="walkForm" class="wr-body">
+            <p class="wr-q">어떤 모임인가요?</p>
+            <label class="wr-field"><input name="title" maxlength="60" value="${esc(v[0] || "")}" placeholder="예) 온천천 저녁 산책 같이 해요" autocomplete="off"></label>
+            <p class="wr-q">언제 만날까요?</p>
+            ${x ? `<label class="wr-field"><input name="when" maxlength="40" value="${esc(v[1] || "")}"></label>` : `
+            <div class="wk-dt">
+              <label class="wr-field"><input name="day" type="date" value="${day}" min="${day.slice(0, 8)}01"></label>
+              <label class="wr-field"><input name="time" type="time" value="19:00" step="600"></label>
+            </div>`}
+            <p class="wr-q">어디서 만날까요?</p>
+            <label class="wr-field"><span>📍</span><input name="place" maxlength="60" value="${esc(v[2] || "")}" placeholder="예) 온천천 연안교 아래"></label>
+            <p class="wr-q">몇 명까지 모일까요? <small>(나 포함)</small></p>
+            <div class="wk-max">${[2, 3, 4, 6, 8, 10].map(k => `<button type="button" class="${(x ? x.max : 4) === k ? "on" : ""}" data-wk-max="${k}">${k}명</button>`).join("")}</div>
+            <p class="wr-q">하고 싶은 말 <small>(선택)</small></p>
+            <label class="wr-field area"><textarea name="body" maxlength="1000" placeholder="반려동물 종류·크기, 준비물, 분위기를 적어 주세요.">${esc(x ? x.body || "" : "")}</textarea></label>
+            <p class="wr-note">처음 만나는 이웃과는 사람이 많은 곳에서 만나요.</p>
+            <div class="msg bad" id="wMsg"></div>
+          </form>
+          <div class="wr-cta"><button type="submit" class="w-done" form="walkForm">${id ? "수정 완료" : "모임 만들기"}</button></div>
+        </div>`;
+      w.max = x ? x.max : 4;
+      $("write").className = "show";
+      document.body.classList.add("in-post");
+    }
+
+    const whenText = (day, time) => {
+      const d0 = new Date(`${day}T${time || "00:00"}`);
+      if (isNaN(d0)) return "";
+      const wd = "일월화수목금토"[d0.getDay()];
+      const h = d0.getHours(), m = d0.getMinutes();
+      return `${d0.getMonth() + 1}월 ${d0.getDate()}일 (${wd}) ${h < 12 ? "오전" : "오후"} ${h % 12 || 12}시${m ? ` ${m}분` : ""}`;
+    };
+
+    async function walkJoin(id) {
+      if (!member()) {
+        if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+        else openGate("welcome", "모임에 참여하려면 회원가입이나 로그인을 해 주세요 🐾");
+        return;
+      }
+      const x = findRow("walk", id);
+      if (!x || !app.walk) return;
+      const on = !joinedOf(x)[myUid()];
+      if (!on && !confirm("참여를 취소할까요?")) return;
+      try {
+        await app.walk.join(id, on);
+        toast(on ? "참여했어요! 모임장과 채팅으로 이야기해 보세요 🦮" : "참여를 취소했어요.");
+        if (on) app.notes && app.notes.send(x.u, "walk", vals(x)[0] || "", "walk:" + id);
+      } catch (err) {
+        console.warn("참여 실패:", err);
+        toast("참여하지 못했어요. 인원이 다 찼을 수 있어요. (" + (err.code || err.message) + ")");
+      }
+    }
+
+    function walkMenu(id) {
+      const x = findRow("walk", id);
+      if (!x) return;
+      if (!x.mine) return openActions("walk", id);
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-walk-edit="${esc(id)}">✏️ 모임 수정</button>
+          <button type="button" class="warn" data-del="walk:${esc(id)}">🗑️ 모임 지우기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    // 받은 후기 모아 보기 (프로필)
+    function reviewBox(list) {
+      if (!list) return "";
+      if (!list.length) return '<div class="rv-box"><b>받은 칭찬</b><p class="rv-none">아직 받은 거래 후기가 없어요</p></div>';
+      const cnt = {};
+      list.forEach(r => (r.tags || []).forEach(t => (cnt[t] = (cnt[t] || 0) + 1)));
+      const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      return `
+        <div class="rv-box">
+          <b>받은 칭찬 <em>${list.length}</em></b>
+          <div class="rv-top">${top.map(([t, n]) => `<span>${esc(t)} <i>${n}</i></span>`).join("")}</div>
+          ${list.filter(r => r.text).slice(0, 3).map(r => `<p class="rv-q"><span>${av(r.ava, r.pic)}</span><span><b>${esc(r.nick || "이웃")}</b> ${esc(r.text)}</span></p>`).join("")}
+        </div>`;
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -6391,6 +6924,8 @@
       renderProfile();
       $("prof").scrollTop = 0;
       if (!app.users) return;
+      if (app.reviews) app.reviews.of(uid).then(l => { if (prof && prof.uid === uid) { prof.reviews = l; renderProfile(); } })
+        .catch(e => { console.warn("후기 불러오기 실패:", e); if (prof && prof.uid === uid) { prof.reviews = []; renderProfile(); } });
       Promise.all([app.users.get(uid), app.users.posts(uid)]).then(([u, rows]) => {
         if (!prof || prof.uid !== uid) return;
         prof.user = u || { gone: true };
@@ -6433,8 +6968,10 @@
             <b class="pf-nick">${u.gone ? "찾을 수 없는 이웃" : esc(u.nick || "…")}${u.admin ? '<span class="badge">관리자</span>' : ""}</b>
             <p class="pf-town">${u.gone ? "탈퇴했거나 정보를 볼 수 없어요" : `📍 ${esc(u.town || "우리 동네")} ${townBadge(u.townAt)}`}</p>
             <div class="pf-stats">${tabs.map(([k, t]) => `<button type="button" class="${prof.tab === k ? "on" : ""}" data-prof-tab="${k}"><b>${n(k)}</b><span>${t}</span></button>`).join("")}</div>
+            ${u.pets && u.pets.length ? petChips(u.pets, false) : ""}
             ${isMe ? '<button type="button" class="pf-btn" data-my="1">나의 멍냥으로 가기</button>' : ""}
           </div>
+          ${reviewBox(prof.reviews)}
           <div class="pf-body">${body}</div>
         </div>`;
     }
@@ -6455,7 +6992,7 @@
 
     // 하단 5개 탭 화면 정의
     const tabs = {
-      "🏠 홈": () => view === "펫스타" ? star() : homeView(),
+      "🏠 홈": () => view === "펫스타" ? star() : view === "산책" ? walkView() : homeView(),
 
       "🛍️ 마켓": () => marketView(),
 
@@ -6483,13 +7020,13 @@
       }
 
       $("seg").style.display = cur === "🏠 홈" ? "inline-flex" : "none";
-      $("seg").innerHTML = ["발견", "펫스타"]
-        .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🛒 스토어" : "📸 " + v}</button>`)
+      $("seg").innerHTML = ["발견", "펫스타", "산책"]
+        .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🛒 스토어" : v === "펫스타" ? "📸 펫스타" : "🦮 산책"}</button>`)
         .join("");
 
       $("mebox").innerHTML = !me.ready || me.loading ? ""
         : member()
-          ? `<button type="button" class="me-chip" data-my="1"><span class="ava">${av(me.profile.ava, me.profile.photo)}</span>${esc(me.profile.nick)}</button>`
+          ? `<button type="button" class="bell" data-notes="1" aria-label="알림">${BELL}${unreadNotes() ? `<i>${unreadNotes() > 99 ? "99+" : unreadNotes()}</i>` : ""}</button><button type="button" class="me-chip" data-my="1"><span class="ava">${av(me.profile.ava, me.profile.photo)}</span>${esc(me.profile.nick)}</button>`
           : `<button type="button" class="me-chip login" data-gate="1">로그인</button>`;
 
       const H = () => document.documentElement.scrollHeight;
@@ -6539,6 +7076,44 @@
 
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
+
+      // 상태 · 끌올 · 후기 · 알림 · 우리 아이 · 산책
+      if (ds.stMenu) { const [k, i] = ds.stMenu.split(":"); openStMenu(k, i); }
+      if (ds.stSet) { const [k, i, v] = ds.stSet.split(":"); setSt(k, i, v); }
+      if (ds.bump) bump(ds.bump);
+      if (ds.reviewRoom) openReview(ds.reviewRoom);
+      if (ds.rvTag !== undefined && rv) {
+        const i = +ds.rvTag;
+        rv.tags = rv.tags.includes(i) ? rv.tags.filter(x => x !== i) : [...rv.tags, i];
+        btn.classList.toggle("on", rv.tags.includes(i));
+      }
+      if (ds.rvSend) sendReview(ds.rvSend);
+      if (ds.notes) openNotes();
+      if (ds.noteOpen !== undefined) openNoteTarget(ds.noteOpen, ds.noteFrom);
+      if (ds.mypet !== undefined) openPetForm(ds.mypet);
+      if (ds.peK && pe) {
+        pe.k = ds.peK;
+        btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+        const ph = $("pePh");
+        if (ph && !pe.photo && !pe.file) ph.innerHTML = `<span>${PET_EMOJI[pe.k]}</span><i>📷</i>`;
+      }
+      if (ds.pePhoto) pickPetPhoto();
+      if (ds.peSave) savePet(false);
+      if (ds.peDel) savePet(true);
+      if (ds.walkNew) {
+        if (!member()) {
+          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          else openGate("welcome", "모임을 만들려면 회원가입이나 로그인을 해 주세요 🐾");
+        } else if (me.banned) toast("이용이 정지된 계정이라 모임을 만들 수 없어요.");
+        else openWalkForm();
+      }
+      if (ds.walkJoin) walkJoin(ds.walkJoin);
+      if (ds.walkMenu) walkMenu(ds.walkMenu);
+      if (ds.walkEdit) { closeSheet(); openWalkForm(ds.walkEdit); }
+      if (ds.wkMax && w) {
+        w.max = +ds.wkMax;
+        btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+      }
 
       // 펫스타 · 프로필 · 위치
       if (ds.starLike) starLike(ds.starLike);
@@ -6917,7 +7492,8 @@
         if (shop) renderShop(false);
       },
       // 서버에 연결되면 예시 글을 지우고 서버 글만 보여 줌
-      reset: () => { d = { pets: [], used: [], chat: [], star: [] }; },
+      reset: () => { d = { pets: [], used: [], chat: [], star: [], walk: [] }; },
+      setNotes: list => { notes = list || []; draw(); },
       isWanted: k => wanted.has(k),
       setRooms: list => {
         rooms = list;
@@ -7033,6 +7609,34 @@
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
 
+      if (form.getAttribute("id") === "walkForm") {
+        if (!w || w.busy || !app.walk) return;
+        const msg = t => { $("wMsg").textContent = t; };
+        const title = String(f.get("title") || "").trim();
+        const when = w.id ? String(f.get("when") || "").trim() : whenText(String(f.get("day") || ""), String(f.get("time") || ""));
+        const place = String(f.get("place") || "").trim();
+        const body = String(f.get("body") || "").trim();
+        if (!title) return msg("어떤 모임인지 적어 주세요.");
+        if (!when) return msg("날짜와 시간을 골라 주세요.");
+        if (!place) return msg("만날 곳을 적어 주세요.");
+        w.busy = true;
+        const done = $("write").querySelector(".w-done");
+        done.disabled = true;
+        try {
+          const data = { title, when, place, body, max: w.max || 4 };
+          if (w.id) await app.walk.update(w.id, data);
+          else await app.walk.create({ ...data, town: (myGeo && myGeo.town) || (me.profile && me.profile.town) || "" });
+          const edit = !!w.id;
+          closeWrite();
+          toast(edit ? "모임을 고쳤어요." : "모임을 만들었어요! 이웃이 참여하면 알려 드릴게요 🦮");
+        } catch (err) {
+          console.warn("모임 만들기 실패:", err);
+          msg("만들지 못했어요. (" + String(err.code || err.message || "").replace(/^firestore\//, "") + ")");
+          if (w) { w.busy = false; done.disabled = false; }
+        }
+        return;
+      }
+
       if (form.getAttribute("id") === "cmtForm") {
         const input = form.querySelector("input");
         const text = input.value.trim();
@@ -7050,6 +7654,7 @@
         try {
           await app.star.addComment(pid, text.slice(0, 300));
           const x = findRow("star", pid);
+          if (x && app.notes) app.notes.send(x.u, "cmt", text.slice(0, 60), "star:" + pid);
           if (x) x.cmt = (x.cmt || 0) + 1;
           await loadCmts(pid);
           const l = $("cmtList");
@@ -7321,7 +7926,8 @@
         used: { keys: ["name", "town", "price"], page: 20 },
         pets: { keys: ["title", "desc"], page: 20 },
         chat: { keys: ["text"], page: 30 },
-        star: { keys: ["text"], page: 20 }
+        star: { keys: ["text"], page: 20 },
+        walk: { keys: ["title", "when", "place"], page: 20 }
       };
 
       let stops = [];          // 내 프로필 구독 (사용자가 바뀌면 끊고 다시)
@@ -7391,6 +7997,14 @@
           }, err => console.warn("대화방 목록 실패:", err)));
         }
 
+        // 내 알림 (최근 50개)
+        app.setNotes([]);
+        if (!user.isAnonymous) {
+          stops.push(onSnapshot(query(collection(db, "notes", user.uid, "items"), orderBy("createdAt", "desc"), limit(50)), snap => {
+            app.setNotes(snap.docs.map(x => ({ id: x.id, ...x.data(), t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || 0 })));
+          }, err => console.warn("알림 불러오기 실패:", err)));
+        }
+
         // 이용 정지 여부
         banned = false;
         stops.push(onSnapshot(doc(db, "bans", user.uid), snap => {
@@ -7453,6 +8067,10 @@
         lng: typeof x.get("lng") === "number" ? x.get("lng") : null,
         likes: x.get("likes") || [],
         cmt: x.get("cmt") || 0,
+        st: x.get("st") || "",
+        up: x.get("up") || 0,
+        joined: x.get("joined") || {},
+        max: x.get("max") || 0,
         v: shape[kind].keys.map(k => x.get(k) || "")
       });
 
@@ -7565,6 +8183,55 @@
           b.update(doc(db, "star", id), { cmt: increment(-1) });
           return b.commit();
         }
+      };
+
+      // 알림 보내기 · 읽음
+      const mini = () => ({ nick: profile?.nick || "", ava: profile?.ava || "🐾", ...(profile?.photo ? { pic: profile.photo } : {}) });
+      app.notes = {
+        send: (to, type, text, ref, key) => {
+          const uid = auth.currentUser?.uid;
+          if (!to || !uid || to === uid || !profile) return Promise.resolve();
+          const data = { type, from: uid, ...mini(), text: String(text || "").slice(0, 120), ref: String(ref || "").slice(0, 80), read: false, createdAt: serverTimestamp() };
+          const p = key ? setDoc(doc(db, "notes", to, "items", key), data) : addDoc(collection(db, "notes", to, "items"), data);
+          return p.catch(() => {});   // 이미 보낸 알림이면 조용히 넘어감
+        },
+        readAll: ids => {
+          const b = writeBatch(db);
+          ids.slice(0, 400).forEach(id => b.update(doc(db, "notes", auth.currentUser.uid, "items", id), { read: true }));
+          return b.commit();
+        }
+      };
+
+      // 거래 후기
+      app.reviews = {
+        add: async (r, to, tags, text) => {
+          const uid = auth.currentUser.uid;
+          await setDoc(doc(db, "reviews", r.id + "_" + uid), {
+            room: r.id, from: uid, to, tags, text: String(text).trim().slice(0, 200),
+            title: String((r.post && r.post.title) || "").slice(0, 80),
+            ...mini(), createdAt: serverTimestamp()
+          });
+          app.notes.send(to, "review", String(text).trim().slice(0, 60) || tags[0], "user:" + to);
+        },
+        of: async uid => {
+          const s = await getDocs(query(collection(db, "reviews"), where("to", "==", uid), limit(100)));
+          return s.docs.map(x => ({ ...x.data(), t: x.get("createdAt")?.toMillis?.() || 0 })).sort((a, b) => b.t - a.t);
+        }
+      };
+
+      // 산책 모임
+      app.walk = {
+        create: data => addDoc(collection(db, "walk"), {
+          ...data,
+          joined: { [auth.currentUser.uid]: { n: profile?.nick || "", a: profile?.ava || "🐾" } },
+          uid: auth.currentUser.uid,
+          createdAt: serverTimestamp(),
+          ...mini()
+        }),
+        update: (id, data) => updateDoc(doc(db, "walk", id), { ...data, updatedAt: serverTimestamp() }),
+        join: (id, on) => updateDoc(doc(db, "walk", id), {
+          [`joined.${auth.currentUser.uid}`]: on ? { n: profile?.nick || "", a: profile?.ava || "🐾" } : deleteField()
+        })
       };
 
       // 이웃 프로필
@@ -7762,6 +8429,10 @@
             ...(profile?.photo ? { pic: profile.photo } : {})
           });
         },
+
+        // 거래 상태 · 끌어올리기
+        setSt: (kind, id, st) => updateDoc(doc(db, kind, id), { st, updatedAt: serverTimestamp() }),
+        bump: id => updateDoc(doc(db, "used", id), { createdAt: serverTimestamp(), up: increment(1) }),
 
         // 마켓 검색: 검색어 앞 두 글자로 서버에서 찾고, 전체 검색어로 한 번 더 거르기
         search: async q => {
@@ -7994,6 +8665,7 @@
       // 프로필 저장 (닉네임 자리 기록이 빠진 옛 계정이면 같이 채움)
       const saveUser = async data => {
         const uid = auth.currentUser.uid;
+        if (profile?.pets && !("pets" in data)) data = { ...data, pets: profile.pets };
         const key = data.nick.toLowerCase();
         const b = writeBatch(db);
         b.set(doc(db, "users", uid), data);
@@ -8084,6 +8756,23 @@
           if (old) deleteObject(sref(storage, old)).catch(() => {});
         },
 
+        // 우리 아이 (최대 5마리)
+        setPets: async list => {
+          const { nick, town, ava } = profile;
+          await saveUser({
+            nick, town, ava,
+            ...(profile.photo ? { photo: profile.photo } : {}),
+            ...(profile.townAt ? { townAt: profile.townAt } : {}),
+            pets: list.slice(0, 5)
+          });
+        },
+        petPhoto: async (file, crop) => {
+          const z = await sizesSafe(file, crop);
+          const r = sref(storage, `avatars/${auth.currentUser.uid}/pet_${Date.now()}.jpg`);
+          await uploadBytes(r, z.t, { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" });
+          return getDownloadURL(r);
+        },
+
         // 동네 인증: GPS로 찾은 동네로 바꾸고 인증 시각 남기기
         setTown: async town => {
           const { nick, ava } = profile;
@@ -8104,7 +8793,8 @@
           b.set(doc(db, "users", uid), {
             ...p,
             ...(profile?.photo ? { photo: profile.photo } : {}),
-            ...(profile?.townAt && profile.town === p.town ? { townAt: profile.townAt } : {})
+            ...(profile?.townAt && profile.town === p.town ? { townAt: profile.townAt } : {}),
+            ...(profile?.pets ? { pets: profile.pets } : {})
           });
           const own = await getDoc(doc(db, "nicknames", key));
           if (!own.exists()) b.set(doc(db, "nicknames", key), { uid });
