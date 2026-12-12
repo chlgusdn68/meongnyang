@@ -3938,6 +3938,13 @@
     .kw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .kw-chips button { width: auto; margin: 0; padding: 7px 12px; border-radius: 99px; background: var(--soft); color: var(--main); font-size: 13px; font-weight: 700; }
     .kw-add { margin: 0 0 10px; padding: 11px 14px; border-radius: 14px; background: var(--soft); color: var(--main); font-size: 14px; font-weight: 700; text-align: left; }
+    /* ===== 폰 알림 ===== */
+    .push-box { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; padding: 12px 14px; border-radius: 16px; background: #eef4ff; text-align: left; }
+    .push-box > span { flex: 1; font-size: 14px; }
+    .push-box small { display: block; margin-top: 3px; color: #4e5968; font-size: 12.5px; line-height: 1.5; }
+    .push-box button { width: auto; flex-shrink: 0; margin: 0; padding: 8px 14px; border-radius: 99px; background: #ffffff; color: #4e5968; font-size: 13px; font-weight: 700; }
+    .push-box button.on { background: #3a7bd5; color: #ffffff; }
+    .push-box.on { background: #edf8f1; color: #2e7d4f; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4803,6 +4810,7 @@
                 <p>📍 ${esc(p.town)} ${townBadge(p.townAt)}</p>
               </div>
             </div>
+            ${pushBox()}
             <button type="button" class="my-prof" data-user="${esc(myUid())}">👤 이웃에게 보이는 내 프로필 보기 ›</button>
             <button type="button" class="my-town" data-town-verify="1">${p.townAt ? "📍 동네 다시 인증하기" : "📍 지금 위치로 동네 인증하기"}<small>${p.townAt ? "이사했다면 다시 인증해 주세요" : "GPS로 우리 동네를 확인하고 '인증' 표시를 받아요"}</small></button>
             ${me.banned ? '<p class="msg bad" style="margin:12px 0 0">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
@@ -6754,6 +6762,7 @@
       const chatN = totalUnread();
       openPanel(`
         <b class="sheet-title">알림</b>
+        ${pushBox()}
         ${kwBox()}
         ${chatN ? `<button type="button" class="nt-chat" data-t="💬 채팅" data-sheet-close="1">💬 안 읽은 채팅 <b>${chatN}</b>개 <span>›</span></button>` : ""}
         <div class="nt-list">
@@ -7205,12 +7214,16 @@
     const PCAT = [["hos", "🏥 동물병원"], ["cafe", "☕ 애견카페"], ["beauty", "✂️ 미용"], ["walk", "🌳 산책로·공원"], ["hotel", "🏨 호텔·유치원"], ["shop", "🛒 용품점"], ["etc", "🐾 기타"]];
     const PCAT_NAME = Object.fromEntries(PCAT);
     let pcat = "";
+    let pmine = false;   // true면 우리 동네(같은 구)만
+    const myGu = () => String((myGeo && myGeo.town) || (me.profile && me.profile.town) || "").split(" ")[0];
     let pl = null;   // 장소 추천 쓰는 중 { cat, rate }
     const starsOf = n => "★★★★★".slice(0, Math.round(n)) + "☆☆☆☆☆".slice(0, 5 - Math.round(n));
 
     function placesView() {
       need("places");
-      const rows = (d.places || []).filter(x => !x.u || !blocked[x.u]).filter(x => !pcat || x.cat === pcat);
+      const gu = myGu();
+      const rows = (d.places || []).filter(x => !x.u || !blocked[x.u]).filter(x => !pcat || x.cat === pcat)
+        .filter(x => !pmine || !gu || String(x.town || "").startsWith(gu) || String(vals(x)[1] || "").includes(gu));
       const g = {};
       rows.forEach(x => {
         remember("places", x);
@@ -7243,12 +7256,16 @@
             </div>
           </article>`;
       }).join("")
-        : app.loaded && app.loaded("places") ? `<p class="empty">${pcat ? "이 종류는 아직 추천이 없어요." : "아직 추천한 장소가 없어요."}<br>자주 가는 곳을 이웃에게 알려 주세요 🐾</p>` : "";
+        : app.loaded && app.loaded("places") ? `<p class="empty">${pmine ? `${esc(gu)}에는 아직 추천이 없어요.` : pcat ? "이 종류는 아직 추천이 없어요." : "아직 추천한 장소가 없어요."}<br>자주 가는 곳을 이웃에게 알려 주세요 🐾</p>` : "";
       return `
         <div class="lost-head">
-          <h2>우리 동네 추천 장소</h2>
+          <h2>추천 장소</h2>
           <p class="sub-line">이웃이 직접 다녀온 병원 · 카페 · 산책로예요</p>
         </div>
+        <div class="sh-filter"><div class="seg3">
+          <button type="button" class="${pmine ? "" : "on"}" data-pmine="0">🌏 전체 동네</button>
+          <button type="button" class="${pmine ? "on" : ""}" data-pmine="1">🏘️ 우리 동네${gu ? ` (${esc(gu)})` : ""}</button>
+        </div></div>
         <div class="chips pl-chips">${[["", "전체"], ...PCAT].map(([k, t]) => `<button type="button" class="chip${pcat === k ? " on" : ""}" data-pcat="${k}">${t}</button>`).join("")}</div>
         <div class="pl-list">${items}</div>
         ${moreBtn("places")}
@@ -7261,7 +7278,7 @@
       pl = { cat: x ? x.cat : pcat || "hos", rate: 5 };
       openPanel(`
         <form id="placeForm" class="pe">
-          <b class="sheet-title">${x ? "나도 추천하기" : "우리 동네 장소 추천"}</b>
+          <b class="sheet-title">${x ? "나도 추천하기" : "장소 추천하기"}</b>
           <div class="pl-cats">${PCAT.map(([k, t]) => `<button type="button" class="${k === pl.cat ? "on" : ""}" data-pl-cat="${k}">${t}</button>`).join("")}</div>
           <input name="name" maxlength="40" placeholder="이름 (예: 온천동물병원)" value="${esc(v[0] || "")}" autocomplete="off">
           <input name="addr" maxlength="100" placeholder="주소나 위치 (예: 동래구 온천장역 3번 출구)" value="${esc(v[1] || "")}" autocomplete="off">
@@ -7342,6 +7359,66 @@
       if (kwWords.length >= 10) return toast("키워드는 10개까지 등록할 수 있어요.");
       return kwSave([...kwWords, k], `🔔 '${k}' 새 물건이 올라오면 알려 드릴게요.`);
     }
+
+    // ===== 폰 알림 (푸시) =====
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const pushOn = () => typeof Notification !== "undefined" && Notification.permission === "granted"
+      && !!localStorage.getItem("pushTok") && localStorage.getItem("pushUid") === myUid();
+
+    function pushBox() {
+      if (!member()) return "";
+      if (pushOn()) return `<div class="push-box on"><span>📲 폰 알림이 켜져 있어요</span><button type="button" data-push-off="1">끄기</button></div>`;
+      if (isIOS && !standalone) return `<div class="push-box"><span><b>📲 폰으로 알림 받기</b><small>아이폰은 Safari 아래 공유 버튼 → <b>홈 화면에 추가</b>를 한 뒤, 홈 화면의 멍냥마을 앱에서 켤 수 있어요.</small></span></div>`;
+      if (typeof Notification === "undefined" || !("serviceWorker" in navigator)) return `<div class="push-box"><span><b>📲 폰 알림</b><small>이 브라우저는 알림을 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.</small></span></div>`;
+      if (Notification.permission === "denied") return `<div class="push-box"><span><b>📲 알림이 막혀 있어요</b><small>폰 설정 → 앱(또는 브라우저) → 알림에서 멍냥마을을 허용해 주세요.</small></span></div>`;
+      return `<div class="push-box"><span><b>📲 폰으로 알림 받기</b><small>새 채팅 · 댓글 · 키워드 물건 · 우리 동네 실종 소식을 바로 알려 드려요.</small></span><button type="button" class="on" data-push-on="1">켜기</button></div>`;
+    }
+
+    async function pushEnable(btn) {
+      if (!app.push) return;
+      if (btn) { btn.disabled = true; btn.textContent = "켜는 중…"; }
+      try {
+        await app.push.on();
+        toast("📲 폰 알림을 켰어요!");
+      } catch (err) {
+        console.warn("알림 켜기 실패:", err);
+        toast(err.code === "push/denied" ? "알림을 허용하지 않았어요. 폰 설정에서 허용할 수 있어요."
+          : err.code === "push/notready" ? "폰 알림은 곧 열려요! 조금만 기다려 주세요 🐾"
+          : "알림을 켜지 못했어요. (" + (err.code || err.message) + ")");
+      }
+      document.querySelectorAll(".push-box").forEach(b => (b.outerHTML = pushBox()));
+    }
+
+    // 알림을 누르거나 링크로 들어왔을 때 해당 화면 열기
+    function goLink(hash, tries = 0) {
+      const m = String(hash || "").match(/^#(room|p|notes|star|lost)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
+      if (!m) return;
+      const [, k, a, b] = m;
+      const ready = app.auth && app.auth.uid && app.auth.uid();
+      const again = () => tries < 40 && setTimeout(() => goLink(hash, tries + 1), 250);
+      if (!ready) return again();
+      if (k === "room") {
+        if (!rooms.find(r => r.id === a)) return again();
+        cur = "💬 채팅"; draw(); openRoom(a);
+      } else if (k === "notes") {
+        if (!member()) return again();
+        openNotes();
+      } else if (k === "star" && a) {
+        view = "펫스타"; cur = "🏠 홈"; draw(); openStar(a);
+      } else if ((k === "lost" && a) || (k === "p" && a && b)) {
+        const kind = k === "lost" ? "lost" : a, id = k === "lost" ? a : b;
+        if (!app.getPost) return again();
+        app.getPost(kind, id).then(x => { if (x) { remember(kind, x); openPost(kind, x.id); } }).catch(() => {});
+      }
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    if (/^#(room|p|notes)/.test(location.hash)) goLink(location.hash);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => {
+      const m = e.data || {};
+      if (m.go) { closeSheet(); if (postOpen) closePost(); goLink(new URL(m.go).hash); }
+      if (m.push && !(room && m.push.tag === "room_" + room.id)) toast(`${m.push.title || ""}${m.push.body ? " · " + m.push.body : ""}`);
+    });
 
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
@@ -7478,7 +7555,7 @@
       $("n").innerHTML = Object.keys(tabs)
         .map(k => {
           const n = k === "💬 채팅" ? totalUnread() : 0;
-          const [ico, name] = k === "🏠 홈" ? ["🏪", "스토어"] : k === "☰ 카테고리" ? ["📍", "동네"] : k.split(" ");
+          const [ico, name] = k === "🏠 홈" ? ["🏪", "스토어"] : k === "☰ 카테고리" ? ["👍", "추천"] : k.split(" ");
           return `<button type="button" class="${k === cur ? "on" : ""}" data-t="${k}"><span>${ico}</span>${name}${n ? `<i class="nbadge">${n > 99 ? "99+" : n}</i>` : ""}</button>`;
         })
         .join("");
@@ -7509,6 +7586,10 @@
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
 
+      // 폰 알림
+      if (ds.pushOn) pushEnable(btn);
+      if (ds.pushOff && app.push) app.push.off().then(() => { toast("폰 알림을 껐어요."); document.querySelectorAll(".push-box").forEach(b => (b.outerHTML = pushBox())); });
+
       // 실종 · 채팅 사진·약속 · 장소 · 키워드
       if (ds.petsSeg) { petsSeg = ds.petsSeg; draw(); window.scrollTo(0, 0); }
       if (ds.lostF !== undefined) { lostF = ds.lostF; draw(); }
@@ -7526,6 +7607,10 @@
       if (ds.cmPlan) openPlan();
       if (ds.msgImg) openImg(ds.msgImg);
       if (ds.pcat !== undefined) { pcat = ds.pcat; draw(); }
+      if (ds.pmine !== undefined) {
+        if (ds.pmine === "1" && !myGu()) toast("나의 멍냥에서 동네 인증을 하면 우리 동네만 볼 수 있어요 📍");
+        else { pmine = ds.pmine === "1"; draw(); }
+      }
       if (ds.placeNew) {
         if (!member()) {
           if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
@@ -8729,6 +8814,39 @@
         }
       };
 
+      // 글 하나 불러오기 (알림 · 링크로 들어왔을 때)
+      app.getPost = async (kind, id) => {
+        if (!shape[kind]) return null;
+        const s0 = await getDoc(doc(db, kind, id));
+        return s0.exists() ? toRow(kind, s0) : null;
+      };
+
+      // 폰 알림: 이 기기의 알림 주소(토큰)를 내 문서에 저장
+      const VAPID = "";
+      app.push = {
+        on: async () => {
+          if (!VAPID) throw Object.assign(new Error("준비 중"), { code: "push/notready" });
+          const perm = await Notification.requestPermission();   // 누른 순간 바로 물어봐야 아이폰에서 뜸
+          if (perm !== "granted") throw Object.assign(new Error("허용 안 함"), { code: "push/denied" });
+          const { getMessaging, getToken, isSupported } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-messaging.js`);
+          if (!(await isSupported())) throw Object.assign(new Error("지원 안 함"), { code: "push/unsupported" });
+          const reg = await navigator.serviceWorker.ready;
+          const token = await getToken(getMessaging(fb), { vapidKey: VAPID, serviceWorkerRegistration: reg });
+          const uid = auth.currentUser.uid;
+          await setDoc(doc(db, "push", uid, "tokens", token), { at: serverTimestamp(), ua: navigator.userAgent.slice(0, 150) });
+          localStorage.setItem("pushTok", token);
+          localStorage.setItem("pushUid", uid);
+          return token;
+        },
+        off: async () => {
+          const t = localStorage.getItem("pushTok");
+          const uid = localStorage.getItem("pushUid");
+          localStorage.removeItem("pushTok");
+          localStorage.removeItem("pushUid");
+          if (t && uid && auth.currentUser && auth.currentUser.uid === uid) await deleteDoc(doc(db, "push", uid, "tokens", t)).catch(() => {});
+        }
+      };
+
       // 실종 글 하나 (공유 링크로 들어왔을 때)
       app.lost = {
         get: async id => {
@@ -9430,7 +9548,7 @@
         },
 
         // 로그아웃하면 다시 손님(익명)으로
-        logout: () => signOut(auth)
+        logout: async () => { try { if (app.push) await app.push.off(); } catch (e) {} return signOut(auth); }
       };
 
       onAuthStateChanged(auth, user => {

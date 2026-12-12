@@ -367,6 +367,14 @@ service cloud.firestore {
         && request.resource.data.words is list && request.resource.data.words.size() <= 10;
     }
 
+    // 폰 알림 주소(기기마다 하나): 나만 보고 고치기 (알림은 서버가 보냄)
+    match /push/{uid}/tokens/{token} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["at", "ua"])
+        && request.resource.data.ua is string && request.resource.data.ua.size() <= 200;
+    }
+
     match /chat/{id} {
       allow read: if true;
       allow create: if base() && okText("text", 80) && okExtra()
