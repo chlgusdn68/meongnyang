@@ -6672,7 +6672,6 @@
       closeSheet();
       const [k, id] = String(ref || "").split(":");
       if (k === "star" && id) return openStar(id);
-      if (k === "walk") { cur = "🏠 홈"; view = "산책"; draw(); window.scrollTo(0, 0); return; }
       if (k === "user" || from) return openProfile(id || from);
     }
 
@@ -6992,7 +6991,7 @@
 
     // 하단 5개 탭 화면 정의
     const tabs = {
-      "🏠 홈": () => view === "펫스타" ? star() : view === "산책" ? walkView() : homeView(),
+      "🏠 홈": () => view === "펫스타" ? star() : homeView(),
 
       "🛍️ 마켓": () => marketView(),
 
@@ -7020,8 +7019,8 @@
       }
 
       $("seg").style.display = cur === "🏠 홈" ? "inline-flex" : "none";
-      $("seg").innerHTML = ["발견", "펫스타", "산책"]
-        .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🛒 스토어" : v === "펫스타" ? "📸 펫스타" : "🦮 산책"}</button>`)
+      $("seg").innerHTML = ["발견", "펫스타"]
+        .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🛒 스토어" : "📸 펫스타"}</button>`)
         .join("");
 
       $("mebox").innerHTML = !me.ready || me.loading ? ""
