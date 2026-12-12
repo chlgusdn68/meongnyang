@@ -7575,7 +7575,7 @@
             <b class="sheet-title">📈 멍냥마을 통계</b>
             <p class="sheet-sub">${new Date(s.at).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} 기준</p>
             <div class="stt-grid">
-              ${card(s.members, "전체 회원", `프로필 완성 ${s.profiles}명`)}
+              ${card(s.members, "전체 회원", s.half ? `가입하다 멈춘 사람 ${s.half}명` : "가입을 끝낸 사람")}
               ${card(s.newToday, "오늘 가입", `7일 동안 ${s.new7}명`)}
               ${card(s.activeToday, "오늘 들어온 회원", `7일 동안 ${s.active7}명`)}
               ${card(s.push, "폰 알림 켠 기기", `둘러보기 손님 ${s.guests}명`)}

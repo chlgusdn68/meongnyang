@@ -95,15 +95,16 @@ exports.adminStats = onCall(async req => {
   const today = dayKey(now);
   const days = [...Array(14)].map((_, i) => dayKey(now - (13 - i) * 86400000));
   const join = Object.fromEntries(days.map(d => [d, 0]));
-  let members = 0, guests = 0, newToday = 0, new7 = 0, activeToday = 0, active7 = 0;
+  let members = 0, guests = 0, half = 0, newToday = 0, new7 = 0, activeToday = 0, active7 = 0;
+  // 회원 = 프로필(닉네임)까지 만든 사람
+  const done = new Set((await db.collection("users").select().get()).docs.map(d => d.id));
 
-  // 계정 목록 (휴대폰 인증까지 한 사람 = 회원, 그 외 = 둘러보기 손님)
+  // 계정 목록: 프로필까지 = 회원, 휴대폰 인증만 하고 멈춤 = 가입 중단, 나머지 = 둘러보기 손님
   let page;
   do {
     page = await admin.auth().listUsers(1000, page && page.pageToken);
     page.users.forEach(u => {
-      const isMember = !!u.phoneNumber;
-      if (!isMember) { guests++; return; }
+      if (!done.has(u.uid)) { if (u.phoneNumber) half++; else guests++; return; }
       members++;
       const made = Date.parse(u.metadata.creationTime);
       const seen = Date.parse(u.metadata.lastRefreshTime || u.metadata.lastSignInTime || u.metadata.creationTime);
@@ -135,7 +136,7 @@ exports.adminStats = onCall(async req => {
     db.collectionGroup("tokens").count().get()
   ]);
   return {
-    members, guests, profiles: profiles.data().count, newToday, new7, activeToday, active7,
+    members, guests, half, profiles: profiles.data().count, newToday, new7, activeToday, active7,
     join: days.map(d => ({ d, n: join[d] })),
     posts, rooms: rooms.data().count, reports: reports.data().count, bans: bans.data().count, push: push.data().count,
     at: now
