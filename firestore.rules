@@ -105,7 +105,7 @@ service cloud.firestore {
         && id == request.resource.data.postId + "_" + request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
-        && request.resource.data.kind in ["used", "pets", "chat", "dm", "star", "walk"]
+        && request.resource.data.kind in ["used", "pets", "chat", "dm", "star", "walk", "lost", "places"]
         && okText("reason", 30)
         && request.resource.data.postId is string && request.resource.data.postId.size() <= 40
         && request.resource.data.target is string && request.resource.data.target.size() <= 128
@@ -145,7 +145,7 @@ service cloud.firestore {
         && (!("lng" in d) || (d.lng is number && d.lng >= -180 && d.lng <= 180))
         && (!("place" in d) || (d.place is string && d.place.size() <= 100))
         && (!("town" in d) || (d.town is string && d.town.size() <= 80))
-        && (!("st" in d) || d.st in ["", "reserved", "sold", "done"]);
+        && (!("st" in d) || d.st in ["", "reserved", "sold", "done", "found"]);
     }
 
     // 관리자의 예시 글 (가짜 이웃 이름)
@@ -184,8 +184,15 @@ service cloud.firestore {
         allow read: if request.auth != null
           && request.auth.uid in get(path("rooms", roomId)).data.members;
         allow create: if request.auth != null
-          && request.resource.data.keys().hasOnly(["uid", "text", "createdAt"])
+          && request.resource.data.keys().hasOnly(["uid", "text", "createdAt", "img", "plan"])
           && okText("text", 500)
+          && (!("img" in request.resource.data)
+              || (request.resource.data.img is string && request.resource.data.img.size() <= 600
+                  && request.resource.data.img.matches('https://firebasestorage[.]googleapis[.]com/.*')))
+          && (!("plan" in request.resource.data)
+              || (request.resource.data.plan is map && request.resource.data.plan.keys().hasOnly(["when", "place"])
+                  && request.resource.data.plan.when is string && request.resource.data.plan.when.size() <= 40
+                  && request.resource.data.plan.place is string && request.resource.data.plan.place.size() <= 60))
           && request.resource.data.createdAt == request.time
           && ((request.resource.data.uid == request.auth.uid && !banned()
                 && request.auth.uid in getAfter(path("rooms", roomId)).data.members)
@@ -323,6 +330,41 @@ service cloud.firestore {
         && request.resource.data.read == false
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasOnly(["type", "from", "nick", "ava", "pic", "text", "ref", "read", "createdAt"]);
+    }
+
+    // 실종 · 목격
+    match /lost/{id} {
+      allow read: if true;
+      allow create: if base() && !("demo" in request.resource.data)
+        && okText("title", 80) && okText("desc", 40) && okText("place", 100) && okExtra()
+        && request.resource.data.type in ["lost", "seen"]
+        && request.resource.data.keys().hasOnly(["type", "title", "desc", "place", "town", "body", "photos", "lat", "lng", "uid", "createdAt", "nick", "ava", "pic"]);
+      allow update: if mineEdit() && okText("title", 80) && okText("desc", 40) && okText("place", 100) && okExtra()
+        && request.resource.data.type in ["lost", "seen"]
+        && request.resource.data.keys().hasOnly(["type", "title", "desc", "place", "town", "body", "photos", "lat", "lng", "uid", "createdAt", "nick", "ava", "pic", "updatedAt", "st"]);
+      allow delete: if mine();
+    }
+
+    // 동네 추천 장소
+    match /places/{id} {
+      allow read: if true;
+      allow create: if base()
+        && okText("name", 40) && okText("addr", 100)
+        && request.resource.data.cat in ["hos", "cafe", "beauty", "walk", "hotel", "shop", "etc"]
+        && request.resource.data.rate is int && request.resource.data.rate >= 1 && request.resource.data.rate <= 5
+        && request.resource.data.body is string && request.resource.data.body.size() <= 200
+        && request.resource.data.town is string && request.resource.data.town.size() <= 80
+        && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
+        && request.resource.data.keys().hasOnly(["cat", "name", "addr", "rate", "body", "town", "uid", "createdAt", "nick", "ava", "pic"]);
+      allow delete: if mine();
+    }
+
+    // 키워드 알림: 나만 보고 고치기
+    match /alerts/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["words"])
+        && request.resource.data.words is list && request.resource.data.words.size() <= 10;
     }
 
     match /chat/{id} {

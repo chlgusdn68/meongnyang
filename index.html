@@ -3853,6 +3853,91 @@
     .wk-join:disabled { background: #e8e4de; color: #9a9aa0; }
     .wk-dt { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
     .wk-max { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    /* ===== 실종 · 목격 ===== */
+    .pets-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 2px 0 12px; padding: 4px; border-radius: 16px; background: #efe9e1; }
+    .pets-seg button { position: relative; margin: 0; padding: 10px 6px; border-radius: 12px; background: none; color: var(--sub); font-size: 14.5px; font-weight: 700; }
+    .pets-seg button.on { background: #ffffff; color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+    .pets-seg i { display: inline-block; min-width: 18px; margin-left: 5px; padding: 0 5px; border-radius: 99px; background: #f04452; color: #ffffff; font-size: 11px; font-style: normal; line-height: 18px; }
+    .lost-head { margin: 4px 2px 0; }
+    .lost-head h2 { margin: 0; font-size: 21px; }
+    .lost-head .sub-line { margin: 4px 0 0; }
+    .lc-list { display: grid; gap: 10px; margin-top: 12px; }
+    .lc { display: flex; gap: 12px; width: 100%; margin: 0; padding: 10px; border-radius: 20px; background: var(--card); color: var(--ink); font-weight: 400; text-align: left; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(25, 31, 40, 0.05); }
+    .lc.dim { opacity: 0.6; }
+    .lc-ph { position: relative; display: grid; place-items: center; flex: 0 0 96px; width: 96px; height: 96px; overflow: hidden; border-radius: 14px; background: #fbeeee; font-size: 38px; }
+    .lc-ph img { width: 100%; height: 100%; object-fit: cover; }
+    .lc-tag { position: absolute; top: 6px; left: 6px; padding: 3px 7px; border-radius: 8px; background: #f04452; color: #ffffff; font-size: 11px; font-style: normal; font-weight: 800; }
+    .lc-tag.seen { background: #ff8a00; }
+    .lc-tag.found { background: #2e9e5b; }
+    .lc-tx { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
+    .lc-tx b { overflow: hidden; font-size: 15.5px; white-space: nowrap; text-overflow: ellipsis; }
+    .lc-tx small { overflow: hidden; color: #4e5968; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+    .lc-tx em { color: var(--sub); font-size: 12px; font-style: normal; }
+    .lost-row { margin: 0 0 6px; padding: 12px 14px 4px; border-radius: 22px; background: #fff1f0; }
+    .lost-row .row { margin-top: 0; }
+    .lost-row h2 { color: #d63a2f; font-size: 16.5px; }
+    .lost-row .h-scroll { margin: 0 -14px; padding: 2px 14px 10px; }
+    .lost-row .lc { flex: 0 0 78%; scroll-snap-align: start; }
+    .fab.lost, .w-done.lost, .pd-btn.lost { background: #e5483d; }
+    .pd-chip.lost { background: #fdecea; color: #d63a2f; }
+
+    /* ===== 채팅 사진 · 약속 ===== */
+    #room .composer { padding-left: 5px; }
+    .cm-plus { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; margin: 0 0 0 1px; padding: 0; border-radius: 50%; background: #f2efea; color: var(--ink); font-size: 21px; font-weight: 500; }
+    .bubble.ph { padding: 0; overflow: hidden; background: none; box-shadow: none; }
+    .msg-row.me .bubble.ph { background: none; }
+    .bubble.ph img { display: block; max-width: 220px; max-height: 280px; border-radius: 16px; object-fit: cover; }
+    .plan-card { min-width: 200px; padding: 12px 14px; border-radius: 18px; background: #ffffff; color: var(--ink); text-align: left; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    .msg-row.me .plan-card { box-shadow: inset 0 0 0 1.5px var(--main); }
+    .plan-card b { display: block; margin-bottom: 6px; color: var(--main); font-size: 14px; }
+    .plan-card p { margin: 3px 0 0; font-size: 14.5px; }
+    .plan-card a { display: inline-block; margin-top: 8px; color: #3a7bd5; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    /* ===== 동네 추천 장소 ===== */
+    .pl-chips { margin-top: 12px; }
+    .pl-list { display: grid; gap: 12px; margin-top: 12px; }
+    .pl { padding: 16px; border-radius: 22px; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(25, 31, 40, 0.06); }
+    .pl-cat { display: inline-block; padding: 3px 9px; border-radius: 8px; background: #f2f4f6; color: #4e5968; font-size: 12px; font-weight: 700; }
+    .pl-name { display: block; margin-top: 8px; font-size: 17px; }
+    .pl-rate { margin: 4px 0 0; color: var(--sub); font-size: 13px; }
+    .pl-rate span { color: #ffb400; letter-spacing: 1px; }
+    .pl-rate b { color: var(--ink); }
+    .pl-addr { margin: 6px 0 0; color: #4e5968; font-size: 13.5px; }
+    .pl-q { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1ece5; }
+    .pl-q .st-ava { flex: 0 0 28px; width: 28px; height: 28px; margin: 0; padding: 0; font-size: 14px; }
+    .pl-q p { flex: 1; margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; }
+    .pl-del { width: auto; margin: 0; padding: 4px 6px; background: none; color: var(--sub); font-size: 12px; }
+    .pl-btns { display: flex; gap: 6px; margin-top: 12px; }
+    .pl-btns a, .pl-btns button { flex: 1; margin: 0; padding: 9px 4px; border-radius: 12px; background: #f6f2ec; color: var(--ink); font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; }
+    .pl-btns button { background: var(--soft); color: var(--main); }
+    .pl-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pl-cats button { width: auto; margin: 0; padding: 8px 11px; border-radius: 99px; background: #f6f2ec; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .pl-cats button.on { background: var(--main); color: #ffffff; }
+    .pl-stars { display: flex; align-items: center; gap: 2px; }
+    .pl-stars button { width: auto; margin: 0; padding: 0 2px; background: none; color: #ddd5cb; font-size: 30px; line-height: 1; }
+    .pl-stars button.on { color: #ffb400; }
+    .pl-stars span { margin-left: 8px; color: var(--sub); font-size: 13.5px; }
+    .pe textarea { width: 100%; min-height: 76px; margin: 0; padding: 12px 14px; border: 0; border-radius: 14px; background: #f6f2ec; color: var(--ink); font: inherit; font-size: 15px; resize: none; }
+
+    /* ===== 키워드 알림 ===== */
+    .kw-box { margin: 6px 0 10px; padding: 12px 14px; border-radius: 16px; background: #f6f2ec; }
+    .kw-top { display: flex; align-items: center; justify-content: space-between; }
+    .kw-top b { font-size: 14.5px; }
+    .kw-top button { width: auto; margin: 0; padding: 6px 11px; border-radius: 99px; background: #ffffff; color: var(--main); font-size: 12.5px; font-weight: 700; }
+    .kw-words { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+    .kw-words span { padding: 4px 9px; border-radius: 99px; background: #ffffff; font-size: 12.5px; }
+    .kw-none { margin: 6px 0 0; color: var(--sub); font-size: 13px; line-height: 1.5; }
+    .kw-hit { display: flex; align-items: center; gap: 10px; width: 100%; margin: 8px 0 0; padding: 8px; border-radius: 12px; background: #ffffff; color: var(--ink); font-size: 13.5px; font-weight: 400; text-align: left; }
+    .kw-hit.new { box-shadow: inset 0 0 0 1.5px #f3b8a4; }
+    .kw-hit b { display: block; color: var(--main); font-size: 12px; }
+    .kw-hit small { display: block; color: var(--sub); font-size: 12px; }
+    .kw-ph { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; overflow: hidden; border-radius: 10px; background: var(--soft); font-size: 20px; }
+    .kw-ph img { width: 100%; height: 100%; object-fit: cover; }
+    .kw-row { grid-template-columns: 1fr auto; }
+    .kw-row .rv-send { margin: 0; padding: 0 18px; }
+    .kw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kw-chips button { width: auto; margin: 0; padding: 7px 12px; border-radius: 99px; background: var(--soft); color: var(--main); font-size: 13px; font-weight: 700; }
+    .kw-add { margin: 0 0 10px; padding: 11px 14px; border-radius: 14px; background: var(--soft); color: var(--main); font-size: 14px; font-weight: 700; text-align: left; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -3893,7 +3978,9 @@
       ],
       chat: ["안녕하세요! 아직 판매 중인가요?"],
       star: [],
-      walk: []
+      walk: [],
+      lost: [],
+      places: []
     };
 
     // 로컬 스토리지에서 저장된 데이터 불러오기
@@ -3902,7 +3989,7 @@
       if (saved) {
         const old = JSON.parse(saved);
         // 예전 데이터에 항목이 빠져 있어도 멈추지 않도록 기본값과 합치기
-        d = { pets: old.pets || d.pets, used: old.used || d.used, chat: old.chat || d.chat, star: [], walk: [] };
+        d = { pets: old.pets || d.pets, used: old.used || d.used, chat: old.chat || d.chat, star: [], walk: [], lost: [], places: [] };
       }
     } catch (e) {
       console.warn("로컬 스토리지 읽기 실패:", e);
@@ -4661,7 +4748,7 @@
     let myOpen = false;
     let myTab = "used";
     let myPosts = {};   // 종류별 내가 쓴 글 (열 때 불러옴)
-    const KIND_NAME = { used: "중고", pets: "유기펫", chat: "채팅", star: "펫스타" };
+    const KIND_NAME = { used: "중고", pets: "유기펫", chat: "채팅", star: "펫스타", lost: "실종·목격" };
 
     // +821012345678 → 010-****-5678
     const maskPhone = p => {
@@ -4744,7 +4831,7 @@
           <div class="my-card">
             <h3>내가 쓴 글</h3>
             <div class="my-seg">
-              ${["used", "pets", "star", "chat"].map(k => `<button type="button" class="${k === myTab ? "on" : ""}" data-my-tab="${k}">${KIND_NAME[k]}</button>`).join("")}
+              ${["used", "pets", "lost", "star", "chat"].map(k => `<button type="button" class="${k === myTab ? "on" : ""}" data-my-tab="${k}">${KIND_NAME[k]}</button>`).join("")}
             </div>
             ${!posts ? '<p class="empty" style="padding:14px 0">불러오는 중…</p>'
               : !posts.length ? '<p class="empty" style="padding:14px 0">아직 쓴 글이 없어요.</p>'
@@ -5018,7 +5105,7 @@
     let rooms = [];        // 내가 들어간 1:1 대화방
     let room = null;       // 지금 열려 있는 대화방 ({ id: "group" } 이면 수다방)
     let roomRows = [];     // 열린 1:1 대화방의 메시지
-    const POST_ICON = { used: "🛍️", pets: "🐾", walk: "🦮", star: "📸" };
+    const POST_ICON = { used: "🛍️", pets: "🐾", walk: "🦮", star: "📸", lost: "🚨" };
 
     // 목록 시간: 오늘은 시각, 어제는 "어제", 그 전은 날짜
     const listTime = t => {
@@ -5174,7 +5261,9 @@
         const time = end && x.t ? `<span class="msg-time">${hm(x.t)}</span>` : "";
         const day = x.t && (!prev || !prev.t || !sameDay(prev.t, x.t)) ? `<div class="day"><span>${dayLabel(x.t)}</span></div>` : "";
         const attr = x.id ? (kind === "group" ? `data-chat="${esc(x.id)}"` : `data-dm="${esc(x.id)}"`) : "";
-        const bubble = `<button type="button" class="bubble" ${attr}>${text}${x.edited ? "<small>수정됨</small>" : ""}</button>`;
+        const bubble = x.img ? `<button type="button" class="bubble ph" data-msg-img="${esc(x.img)}"><img src="${esc(x.img)}" alt="사진" loading="lazy"></button>`
+          : x.plan ? planCard(x.plan)
+          : `<button type="button" class="bubble" ${attr}>${text}${x.edited ? "<small>수정됨</small>" : ""}</button>`;
         if (x.mine) {
           return day + `<div class="msg-row me${start ? " start" : ""}"><div class="msg-col"><div class="msg-line">${bubble}${time}</div></div></div>`;
         }
@@ -5215,6 +5304,7 @@
           </div>` : ""}
         <div id="roomMsgs"></div>
         <form class="composer" id="roomForm">
+          ${g ? "" : '<button type="button" class="cm-plus" data-cm-plus="1" aria-label="사진 · 약속">＋</button>'}
           <input name="a" placeholder="${member() ? "메시지 보내기" : "로그인하고 이웃과 이야기해요"}" maxlength="${g ? 80 : 500}" autocomplete="off" enterkeyhint="send" required>
           <button type="submit" class="send" aria-label="보내기">${SEND_ICON}</button>
         </form>`;
@@ -5393,6 +5483,7 @@
       if (q) {
         const rows = (searchRes || []).filter(x => !x.u || !blocked[x.u]);
         return top + `<p class="list-title">'${esc(q)}' 검색 결과 ${searchRes ? rows.length + "개" : "찾는 중…"}</p>` +
+          (kwWords.includes(q) ? "" : `<button type="button" class="kw-add" data-kw-add="${esc(q)}">🔔 '${esc(q)}' 새 물건이 올라오면 알림 받기</button>`) +
           (rows.length ? `<div class="m-list">${rows.map(marketItem).join("")}</div>`
             : searchRes ? '<p class="empty">찾는 물건이 없어요. 다른 말로 찾아보세요.</p>' : "") + fab("used");
       }
@@ -5447,6 +5538,8 @@
       const v = vals(x);
       const photos = x.photos || [];
       const used = kind === "used";
+      const lost = kind === "lost";
+      const seen = lost && x.type === "seen";
       document.body.classList.add("in-post");
       const won = used ? priceText(v[2]) : "";
       $("post").innerHTML = `
@@ -5472,18 +5565,20 @@
             </div>
             ${x.mine
               ? `<span class="pd-tag me">내 글</span>`
-              : `<span class="pd-tag">${used ? "🐾 멍냥 이웃" : "🏠 보호자"}</span>`}
+              : `<span class="pd-tag">${used ? "🐾 멍냥 이웃" : lost ? "🐾 이웃" : "🏠 보호자"}</span>`}
             ${x.u ? '<svg class="pd-go" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}
           </${x.u ? "button" : "div"}>
 
           <div class="pd-main">
-            <span class="pd-chip">${used ? "중고거래" : "입양"}</span>${x.st ? `<span class="pd-chip st ${x.st}">${ST_NAME[kind][x.st]}</span>` : ""}
+            <span class="pd-chip${lost ? " lost" : ""}">${used ? "중고거래" : lost ? LOST_T[seen ? "seen" : "lost"] : "입양"}</span>${x.st ? `<span class="pd-chip st ${x.st}">${ST_NAME[kind][x.st]}</span>` : ""}
             <h1 class="pd-title">${esc(v[0] || "")}</h1>
             ${used ? `<p class="pd-price${/나눔|무료/.test(v[2] || "") || v[2] === "0원" ? " free" : ""}">${won}</p>` : ""}
             <p class="pd-meta">${x.t ? ago(x.t) : "방금"}${x.edited ? " · 수정됨" : ""}</p>
 
             <div class="pd-info">
-              ${used
+              ${lost
+                ? `<div><span>${seen ? "본 때" : "잃어버린 때"}</span><b>${esc(v[1] || "-")}</b></div><div><span>${seen ? "본 곳" : "잃어버린 곳"}</span><b>${esc(v[2] || "-")}</b></div>`
+                : used
                 ? `<div><span>거래 동네</span><b>${esc(v[1] || "-")}</b></div>`
                 : `<div><span>보호 정보</span><b>${esc(v[1] || "-")}</b></div>${x.place ? `<div><span>위치</span><b>${esc(x.place)}</b></div>` : ""}<div><span>입양 비용</span><b>무료 🧡</b></div>`}
               ${used && distText(x) ? `<div><span>거리</span><b>내 위치에서 ${distText(x)}</b></div>` : ""}
@@ -5492,7 +5587,7 @@
             ${x.body ? `<p class="pd-text">${esc(x.body)}</p>` : ""}
             ${!used && x.place ? `
               <div class="pd-map">
-                <div><b>📍 보호소 · 업체 위치</b><p>${esc(x.place)}</p></div>
+                <div><b>${lost ? (seen ? "📍 본 곳" : "📍 잃어버린 곳") : "📍 보호소 · 업체 위치"}</b><p>${esc(x.place)}</p></div>
                 <div class="pd-map-btns">
                   <a href="https://map.kakao.com/link/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">카카오맵</a>
                   <a href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">네이버 지도</a>
@@ -5501,10 +5596,11 @@
           </div>
 
           <div class="pd-bar sp-bar">
-            ${x.id ? heart(kind, x.id, true) : ""}
+            ${x.id && !lost ? heart(kind, x.id, true) : ""}
+            ${lost && x.id ? `<button type="button" class="pd-btn soft" data-lost-share="${esc(x.id)}">공유</button>` : ""}
             ${x.mine
               ? `<button type="button" class="pd-btn soft" data-st-menu="${kind}:${esc(x.id)}">${ST_NAME[kind][x.st || ""]} ▾</button><button type="button" class="pd-btn" data-edit-post="1">수정하기</button>`
-              : x.u ? `<button type="button" class="pd-btn" data-dm-start="${kind}:${esc(x.id)}">${used ? "채팅으로 거래하기" : "입양 문의하기"}</button>` : ""}
+              : x.u ? `<button type="button" class="pd-btn${lost ? " lost" : ""}" data-dm-start="${kind}:${esc(x.id)}">${used ? "채팅으로 거래하기" : lost ? (seen ? "내 아이 같아요 · 연락하기" : "제보하기 · 연락하기") : "입양 문의하기"}</button>` : ""}
           </div>
         </div>`;
       $("post").className = "show";
@@ -5578,20 +5674,22 @@
       const v = x ? vals(x) : [];
       const used = kind === "used";
       const isStar = kind === "star";
+      const isLost = kind === "lost";
       const price = x && used ? String(v[2] || "") : "";
       w = { kind, id, photos: x ? [...(x.photos || [])] : [], files: [], free: /나눔/.test(price), busy: false,
-        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : (used && myGeo ? { lat: r2(myGeo.lat), lng: r2(myGeo.lng) } : null) };
+        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : ((used || isLost) && myGeo ? { lat: r2(myGeo.lat), lng: r2(myGeo.lng) } : null),
+        ltype: x ? x.type || "lost" : "lost" };
       const CAM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.3" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
       w.cam = CAM;
       $("write").innerHTML = `
         <div class="wr">
           <div class="wr-top">
             <button type="button" class="wr-x" data-write-close="1" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-            <b>${id ? "글 수정" : used ? "내 물건 팔기" : isStar ? "펫스타 올리기" : "보호 동물 등록"}</b>
+            <b>${id ? "글 수정" : used ? "내 물건 팔기" : isStar ? "펫스타 올리기" : isLost ? "실종 · 목격 알리기" : "보호 동물 등록"}</b>
           </div>
           <form id="writeForm" class="wr-body">
             <div class="w-photos" id="wPhotos"></div>
-            ${isStar ? `
+            ${isLost ? lostForm(x, v) : isStar ? `
             <p class="wr-q">우리 아이를 자랑해 주세요</p>
             <label class="wr-field area"><textarea name="text" maxlength="1000" placeholder="오늘 있었던 일, 우리 아이 이야기를 적어 주세요 📸">${esc(x ? v[0] || "" : "")}</textarea></label>
             <p class="wr-note">사진은 1~5장 올릴 수 있어요. 첫 장이 대표 사진이 돼요.</p>
@@ -6216,7 +6314,7 @@
     };
 
     function homeView() {
-      return `
+      return `${lostRow()}
         <div class="store-head">
           <h2>멍냥스토어<span class="store-tag">새상품</span></h2>
           <p class="sub-line">업체가 직접 파는 새 반려용품이에요</p>
@@ -6649,13 +6747,14 @@
       review: n => `거래 후기를 보냈어요${n.text ? `: “${esc(n.text)}”` : ""}`,
       walk: n => `산책 모임에 참여했어요${n.text ? ` · ${esc(n.text)}` : ""}`
     };
-    const unreadNotes = () => notes.filter(n => !n.read).length;
+    const unreadNotes = () => notes.filter(n => !n.read).length + kwNew();
     const BELL = `<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-3.3 0-5.6 2.5-5.6 5.8v3.2L4.8 15.4c-.3.6.1 1.3.8 1.3h12.8c.7 0 1.1-.7.8-1.3l-1.6-2.9V9.3c0-3.3-2.3-5.8-5.6-5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.6 19.2a2.5 2.5 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
     function openNotes() {
       const chatN = totalUnread();
       openPanel(`
         <b class="sheet-title">알림</b>
+        ${kwBox()}
         ${chatN ? `<button type="button" class="nt-chat" data-t="💬 채팅" data-sheet-close="1">💬 안 읽은 채팅 <b>${chatN}</b>개 <span>›</span></button>` : ""}
         <div class="nt-list">
           ${notes.length ? notes.map(n => `
@@ -6665,7 +6764,14 @@
             </button>`).join("") : '<p class="nt-empty">아직 알림이 없어요.<br>펫스타에 사진을 올려 이웃과 이야기해 보세요 📸</p>'}
         </div>
         <button type="button" class="cancel" data-sheet-close="1">닫기</button>`);
-      if (unreadNotes() && app.notes) app.notes.readAll(notes.filter(n => !n.read).map(n => n.id)).catch(() => {});
+      const unr = notes.filter(n => !n.read).map(n => n.id);
+      if (unr.length && app.notes) app.notes.readAll(unr).catch(() => {});
+      if (kwNew()) {
+        kwHits.forEach(x => (kwSeen[x.id] = 1));
+        try { localStorage.setItem("kwSeen", JSON.stringify(kwSeen)); } catch (e) {}
+        setTimeout(draw, 800);
+      }
+      kwRefresh();
     }
 
     function openNoteTarget(ref, from) {
@@ -6908,6 +7014,335 @@
         </div>`;
     }
 
+    // ===== 실종 · 목격 =====
+    const LOST_T = { lost: "🚨 실종", seen: "👀 목격" };
+    ST_NAME.lost = { "": "찾는 중", found: "찾았어요" };
+    let petsSeg = "adopt";    // 유기펫 탭: adopt(입양) · lost(실종·목격)
+    let lostF = "";           // 실종 목록 거르기: "" · lost · seen · found
+    const lostActive = () => (d.lost || []).filter(x => x.st !== "found" && (!x.u || !blocked[x.u]));
+
+    const lostCard = x => {
+      remember("lost", x);
+      const v = vals(x);
+      const ph = photoOf(x);
+      const done = x.st === "found";
+      return `
+        <button type="button" class="lc${done ? " dim" : ""}" data-post="lost:${esc(x.id)}">
+          <span class="lc-ph">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : "🐾"}<i class="lc-tag ${done ? "found" : x.type || "lost"}">${done ? "🎉 찾았어요" : LOST_T[x.type] || LOST_T.lost}</i></span>
+          <span class="lc-tx">
+            <b>${esc(v[0] || "")}</b>
+            <small>📍 ${esc(v[2] || "-")}</small>
+            <small>🕒 ${esc(v[1] || "-")}</small>
+            <em>${x.town ? esc(x.town) + " · " : ""}${x.t ? ago(x.t) : ""}</em>
+          </span>
+        </button>`;
+    };
+
+    const petsSegBar = () => {
+      need("lost");
+      const n = lostActive().length;
+      return `
+        <div class="pets-seg">
+          <button type="button" class="${petsSeg === "adopt" ? "on" : ""}" data-pets-seg="adopt">🏠 입양</button>
+          <button type="button" class="${petsSeg === "lost" ? "on" : ""}" data-pets-seg="lost">🚨 실종 · 목격${n ? `<i>${n}</i>` : ""}</button>
+        </div>`;
+    };
+
+    function lostView() {
+      need("lost");
+      const rows = (d.lost || []).filter(x => !x.u || !blocked[x.u]).filter(x =>
+        !lostF ? true : lostF === "found" ? x.st === "found" : (x.type || "lost") === lostF && x.st !== "found");
+      const items = rows.length ? rows.map(lostCard).join("")
+        : app.loaded && app.loaded("lost") ? '<p class="empty">지금은 올라온 글이 없어요 🙏<br>잃어버렸거나 길에서 본 아이가 있으면 알려 주세요.</p>' : "";
+      return `
+        <div class="lost-head">
+          <h2>잃어버린 아이를 함께 찾아요</h2>
+          <p class="sub-line">실종 · 목격 글은 우리 동네 이웃 모두에게 보여요</p>
+        </div>
+        <div class="sh-filter"><div class="seg3">${[["", "전체"], ["lost", "🚨 실종"], ["seen", "👀 목격"], ["found", "🎉 찾음"]].map(([k, t]) => `<button type="button" class="${lostF === k ? "on" : ""}" data-lost-f="${k}">${t}</button>`).join("")}</div></div>
+        <div class="lc-list">${items}</div>
+        ${moreBtn("lost")}
+        <button type="button" class="fab lost" data-write="lost">＋ 실종 · 목격 알리기</button>`;
+    }
+
+    // 홈 맨 위: 아직 못 찾은 아이 (30일 안)
+    function lostRow() {
+      need("lost");
+      const act = lostActive().filter(x => Date.now() - (x.t || 0) < 30 * DAY).slice(0, 8);
+      if (!act.length) return "";
+      return `
+        <div class="lost-row">
+          <div class="row"><h2>🚨 우리 동네 아이를 찾고 있어요</h2><button type="button" class="link" data-lost-all="1">더 보기 ›</button></div>
+          <div class="h-scroll">${act.map(lostCard).join("")}</div>
+        </div>`;
+    }
+
+    const pad2 = n => String(n).padStart(2, "0");
+    const ymd = t => `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`;
+
+    const lostForm = (x, v) => {
+      const t = new Date();
+      const seen = w.ltype === "seen";
+      return `
+            <p class="wr-sub">사진이 있으면 훨씬 빨리 찾을 수 있어요. 최대 5장이에요.</p>
+            <p class="wr-q">어떤 글인가요?</p>
+            <div class="wr-seg" id="lSeg">
+              <button type="button" class="${seen ? "" : "on"}" data-l-type="lost">🚨 잃어버렸어요</button>
+              <button type="button" class="${seen ? "on" : ""}" data-l-type="seen">👀 이런 아이를 봤어요</button>
+            </div>
+            <p class="wr-q">어떤 아이인가요?</p>
+            <label class="wr-field"><input name="title" maxlength="80" value="${esc(v[0] || "")}" placeholder="예) 말티즈 · 흰색 · 3살 · 이름 콩이" autocomplete="off"></label>
+            <p class="wr-q" id="lWhenQ">${seen ? "언제 봤나요?" : "언제 잃어버렸나요?"}</p>
+            ${x ? `<label class="wr-field"><input name="when" maxlength="40" value="${esc(v[1] || "")}"></label>` : `
+            <div class="wk-dt">
+              <label class="wr-field"><input name="day" type="date" value="${ymd(t)}" max="${ymd(t)}"></label>
+              <label class="wr-field"><input name="time" type="time" value="${pad2(t.getHours())}:${pad2(Math.floor(t.getMinutes() / 10) * 10)}" step="600"></label>
+            </div>`}
+            <p class="wr-q" id="lWhereQ">${seen ? "어디서 봤나요?" : "어디서 잃어버렸나요?"}</p>
+            <label class="wr-field"><span>📍</span><input name="place" maxlength="100" value="${esc(x ? x.place || "" : "")}" placeholder="예) 온천천 연안교 근처" autocomplete="off"></label>
+            <p class="wr-q">동네</p>
+            <label class="wr-field"><span>🏘️</span><input name="town" id="wTown" maxlength="40" value="${esc(x ? x.town || "" : (myGeo && myGeo.town) || (me.profile && me.profile.town) || "")}" placeholder="예) 동래구 온천동"><button type="button" class="wr-geo" data-w-geo="1">현재 위치</button></label>
+            <p class="wr-sub" id="wGeoNote">${w.geo ? "✓ 위치가 약 1km 단위로 함께 올라가요." : "‘현재 위치’를 누르면 동네가 자동으로 채워져요."}</p>
+            <p class="wr-q">특징 · 하고 싶은 말</p>
+            <label class="wr-field area"><textarea name="body" maxlength="2000" placeholder="목줄·옷 색깔, 성격(겁이 많아요 등), 이름을 부르면 오는지, 사례금이 있는지 적어 주세요.">${esc(x ? x.body || "" : "")}</textarea></label>
+            <p class="wr-note">전화번호는 적지 않는 게 안전해요. 이웃이 ‘제보하기’ 채팅으로 연락해요.</p>
+            <div class="msg bad" id="wMsg"></div>
+          </form>
+          <div class="wr-cta"><button type="submit" class="w-done lost" form="writeForm">${x ? "수정 완료" : "이웃에게 알리기"}</button></div>
+        </div>`;
+    };
+
+    async function shareLost(id) {
+      const x = findRow("lost", id);
+      if (!x) return;
+      const v = vals(x);
+      const url = location.origin + location.pathname + "#lost/" + id;
+      const text = `${x.type === "seen" ? "👀 이런 아이를 봤어요" : "🚨 아이를 찾고 있어요"} · ${v[0]} · ${v[2]} (${v[1]})`;
+      try {
+        if (navigator.share) await navigator.share({ title: "멍냥마을 실종·목격", text, url });
+        else { await navigator.clipboard.writeText(text + "\n" + url); toast("링크를 복사했어요. 동네 단톡방에 붙여 넣어 주세요 🙏"); }
+      } catch (e) {}
+    }
+
+    (function openLostLink() {
+      const m = location.hash.match(/^#lost\/([\w-]{6,40})$/);
+      if (!m) return;
+      let n = 0;
+      const t = setInterval(() => {
+        if (app.lost && app.auth && app.auth.uid()) {
+          clearInterval(t);
+          history.replaceState(null, "", location.pathname + location.search);
+          cur = "🐾 유기펫";
+          petsSeg = "lost";
+          draw();
+          app.lost.get(m[1]).then(x => { if (x) { remember("lost", x); openPost("lost", x.id); } }).catch(() => {});
+        } else if (++n > 40) clearInterval(t);
+      }, 250);
+    })();
+
+    // ===== 채팅: 사진 · 약속 =====
+    function openCmPlus() {
+      openPanel(`
+        <div class="menu-list">
+          <button type="button" data-cm-photo="1">📷 사진 보내기</button>
+          <button type="button" data-cm-plan="1">📅 약속 잡기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </div>`);
+    }
+
+    function pickChatPhoto() {
+      closeSheet();
+      const r = room;
+      if (!r || r.id === "group" || !app.chat) return;
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "image/*";
+      inp.onchange = async () => {
+        const file = inp.files && inp.files[0];
+        if (!file || !file.type.startsWith("image/")) return;
+        toast("📷 사진 보내는 중…");
+        roomStick = true;
+        try { await app.chat.sendImg(r, file); }
+        catch (err) { console.warn("사진 보내기 실패:", err); toast("사진을 보내지 못했어요. (" + (err.code || err.message) + ")"); }
+      };
+      inp.click();
+    }
+
+    function openPlan() {
+      const t = new Date(Date.now() + DAY);
+      openPanel(`
+        <form id="planForm" class="pe">
+          <b class="sheet-title">📅 약속 잡기</b>
+          <p class="sheet-sub">날짜 · 시간 · 장소를 보내면 대화방에 약속 카드가 생겨요.</p>
+          <div class="pe-row">
+            <input name="day" type="date" value="${ymd(t)}" min="${ymd(new Date())}">
+            <input name="time" type="time" value="19:00" step="600">
+          </div>
+          <input name="place" maxlength="60" placeholder="만날 곳 (예: 서면역 2번 출구)" autocomplete="off">
+          <button type="submit" class="rv-send">약속 보내기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </form>`);
+    }
+
+    function openImg(url) {
+      const v = document.createElement("div");
+      v.id = "viewer";
+      v.innerHTML = `
+        <div class="vw-strip"><div class="vw-cell"><img src="${esc(url)}" alt=""></div></div>
+        <button type="button" class="vw-x" data-viewer-close="1" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+      document.body.appendChild(v);
+    }
+
+    const planCard = p => `
+      <div class="plan-card">
+        <b>📅 약속을 잡았어요</b>
+        <p>🗓️ ${esc(p.when || "")}</p>
+        <p>📍 ${esc(p.place || "")}</p>
+        ${p.place ? `<a href="https://map.kakao.com/link/search/${encodeURIComponent(p.place)}" target="_blank" rel="noopener">지도에서 보기 ›</a>` : ""}
+      </div>`;
+
+    // ===== 동네 추천 장소 =====
+    const PCAT = [["hos", "🏥 동물병원"], ["cafe", "☕ 애견카페"], ["beauty", "✂️ 미용"], ["walk", "🌳 산책로·공원"], ["hotel", "🏨 호텔·유치원"], ["shop", "🛒 용품점"], ["etc", "🐾 기타"]];
+    const PCAT_NAME = Object.fromEntries(PCAT);
+    let pcat = "";
+    let pl = null;   // 장소 추천 쓰는 중 { cat, rate }
+    const starsOf = n => "★★★★★".slice(0, Math.round(n)) + "☆☆☆☆☆".slice(0, 5 - Math.round(n));
+
+    function placesView() {
+      need("places");
+      const rows = (d.places || []).filter(x => !x.u || !blocked[x.u]).filter(x => !pcat || x.cat === pcat);
+      const g = {};
+      rows.forEach(x => {
+        remember("places", x);
+        const k = (x.cat || "") + "|" + String(vals(x)[0] || "").replace(/\s+/g, "").toLowerCase();
+        (g[k] = g[k] || []).push(x);
+      });
+      const avg = a => a.reduce((s, x) => s + (x.rate || 0), 0) / a.length;
+      const groups = Object.values(g).sort((a, b) => b.length - a.length || avg(b) - avg(a));
+      const items = groups.length ? groups.map(a => {
+        const x = a[0];
+        const v = vals(x);
+        const addr = v[1] || "";
+        const q = addr ? `${v[0]} ${addr}` : v[0];
+        return `
+          <article class="pl">
+            <span class="pl-cat">${PCAT_NAME[x.cat] || "🐾 기타"}</span>
+            <b class="pl-name">${esc(v[0] || "")}</b>
+            <p class="pl-rate"><span>${starsOf(avg(a))}</span> <b>${avg(a).toFixed(1)}</b> · 이웃 추천 ${a.length}</p>
+            ${addr ? `<p class="pl-addr">📍 ${esc(addr)}</p>` : ""}
+            ${a.filter(y => y.body).slice(0, 3).map(y => `
+              <div class="pl-q">
+                <button type="button" class="st-ava" data-user="${esc(y.u)}">${av(y.ava, y.pic)}</button>
+                <p><b>${esc(y.nick || "이웃")}</b> ${esc(y.body)}</p>
+                ${y.mine || me.admin ? `<button type="button" class="pl-del" data-del="places:${esc(y.id)}" aria-label="지우기">✕</button>` : ""}
+              </div>`).join("")}
+            <div class="pl-btns">
+              <a href="https://map.kakao.com/link/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">카카오맵</a>
+              <a href="https://map.naver.com/p/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">네이버 지도</a>
+              <button type="button" data-place-new="${esc(x.id)}">👍 나도 추천</button>
+            </div>
+          </article>`;
+      }).join("")
+        : app.loaded && app.loaded("places") ? `<p class="empty">${pcat ? "이 종류는 아직 추천이 없어요." : "아직 추천한 장소가 없어요."}<br>자주 가는 곳을 이웃에게 알려 주세요 🐾</p>` : "";
+      return `
+        <div class="lost-head">
+          <h2>우리 동네 추천 장소</h2>
+          <p class="sub-line">이웃이 직접 다녀온 병원 · 카페 · 산책로예요</p>
+        </div>
+        <div class="chips pl-chips">${[["", "전체"], ...PCAT].map(([k, t]) => `<button type="button" class="chip${pcat === k ? " on" : ""}" data-pcat="${k}">${t}</button>`).join("")}</div>
+        <div class="pl-list">${items}</div>
+        ${moreBtn("places")}
+        <button type="button" class="fab" data-place-new="new">＋ 장소 추천하기</button>`;
+    }
+
+    function openPlaceForm(fromId) {
+      const x = fromId && fromId !== "new" ? findRow("places", fromId) : null;
+      const v = x ? vals(x) : [];
+      pl = { cat: x ? x.cat : pcat || "hos", rate: 5 };
+      openPanel(`
+        <form id="placeForm" class="pe">
+          <b class="sheet-title">${x ? "나도 추천하기" : "우리 동네 장소 추천"}</b>
+          <div class="pl-cats">${PCAT.map(([k, t]) => `<button type="button" class="${k === pl.cat ? "on" : ""}" data-pl-cat="${k}">${t}</button>`).join("")}</div>
+          <input name="name" maxlength="40" placeholder="이름 (예: 온천동물병원)" value="${esc(v[0] || "")}" autocomplete="off">
+          <input name="addr" maxlength="100" placeholder="주소나 위치 (예: 동래구 온천장역 3번 출구)" value="${esc(v[1] || "")}" autocomplete="off">
+          <div class="pl-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="on" data-pl-rate="${n}" aria-label="${n}점">★</button>`).join("")}<span id="plRateT">5점 · 최고예요</span></div>
+          <textarea name="text" maxlength="200" placeholder="어떤 점이 좋았나요? (예: 선생님이 친절하고 설명을 잘 해 주세요)"></textarea>
+          <button type="submit" class="rv-send">추천하기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </form>`);
+    }
+    const RATE_T = ["", "별로예요", "그저 그래요", "괜찮아요", "좋아요", "최고예요"];
+
+    // ===== 키워드 알림 =====
+    let kwWords = [];
+    let kwHits = [];
+    let kwSeen = (() => { try { return JSON.parse(localStorage.getItem("kwSeen") || "{}"); } catch (e) { return {}; } })();
+    let kwAt = 0;
+    const kwNew = () => kwHits.filter(x => !kwSeen[x.id]).length;
+
+    async function kwRefresh(force) {
+      if (!member() || !app.kw) return;
+      if (!force && Date.now() - kwAt < 5 * 60000) return;
+      kwAt = Date.now();
+      try {
+        kwWords = await app.kw.words();
+        kwHits = kwWords.length ? await app.kw.check(kwWords) : [];
+        kwHits.forEach(x => remember("used", x));
+        draw();
+      } catch (e) { console.warn("키워드 알림 확인 실패:", e); }
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) kwRefresh(); });
+
+    function kwBox() {
+      return `
+        <div class="kw-box">
+          <div class="kw-top"><b>🔔 키워드 알림</b><button type="button" data-kw-set="1">${kwWords.length ? "설정" : "＋ 등록"}</button></div>
+          ${kwWords.length ? `<p class="kw-words">${kwWords.map(k => `<span>${esc(k)}</span>`).join("")}</p>` : '<p class="kw-none">"유모차", "캣타워"처럼 등록해 두면 새 물건이 올라올 때 알려 드려요.</p>'}
+          ${kwHits.slice(0, 10).map(x => {
+            const ph = photoOf(x);
+            const v = vals(x);
+            return `<button type="button" class="kw-hit${kwSeen[x.id] ? "" : " new"}" data-post="used:${esc(x.id)}" data-sheet-close="1">
+              <span class="kw-ph">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="">` : "🛍️"}</span>
+              <span><b>‘${esc(x.kw0)}’ 새 물건</b>${esc(v[0] || "")} · ${priceText(v[2])}<small>${esc(v[1] || "")} · ${ago(x.t)}</small></span>
+            </button>`;
+          }).join("")}
+        </div>`;
+    }
+
+    function openKwSet() {
+      openPanel(`
+        <form id="kwForm" class="pe">
+          <b class="sheet-title">🔔 키워드 알림</b>
+          <p class="sheet-sub">마켓에 이 단어가 들어간 물건이 올라오면 알림함에 알려 드려요. (최대 10개)</p>
+          <div class="pe-row kw-row"><input name="k" maxlength="20" placeholder="예: 유모차" autocomplete="off"><button type="submit" class="rv-send">추가</button></div>
+          <div class="kw-chips" id="kwChips">${kwChips()}</div>
+          <button type="button" class="cancel" data-sheet-close="1">닫기</button>
+        </form>`);
+    }
+    const kwChips = () => kwWords.length ? kwWords.map((k, i) => `<button type="button" data-kw-rm="${i}">${esc(k)} ✕</button>`).join("") : '<p class="kw-none">등록한 키워드가 없어요.</p>';
+
+    async function kwSave(words, msg) {
+      try {
+        await app.kw.save(words);
+        kwWords = words;
+        if ($("kwChips")) $("kwChips").innerHTML = kwChips();
+        if (msg) toast(msg);
+        kwRefresh(true);
+      } catch (err) {
+        console.warn("키워드 저장 실패:", err);
+        toast("저장하지 못했어요. (" + (err.code || err.message) + ")");
+      }
+    }
+
+    function kwAdd(word) {
+      const k = String(word || "").trim().replace(/\s+/g, " ").slice(0, 20);
+      if (!member()) return openGate("welcome", "키워드 알림은 회원만 쓸 수 있어요 🐾");
+      if (k.replace(/\s/g, "").length < 2) return toast("두 글자 이상 적어 주세요.");
+      if (kwWords.includes(k)) return toast("이미 등록한 키워드예요.");
+      if (kwWords.length >= 10) return toast("키워드는 10개까지 등록할 수 있어요.");
+      return kwSave([...kwWords, k], `🔔 '${k}' 새 물건이 올라오면 알려 드릴게요.`);
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -6995,13 +7430,11 @@
 
       "🛍️ 마켓": () => marketView(),
 
-      "🐾 유기펫": () => petsView(),
+      "🐾 유기펫": () => petsSegBar() + (petsSeg === "lost" ? lostView() : petsView()),
 
       "💬 채팅": () => chatList(),
 
-      "☰ 카테고리": () =>
-        Object.keys(info).map(k => `<button type="button" data-k="${k}">${k}</button>`).join("") +
-        '<div id="o"></div>'
+      "☰ 카테고리": () => placesView()
     };
 
     // 전체 화면 다시 그리기
@@ -7045,7 +7478,7 @@
       $("n").innerHTML = Object.keys(tabs)
         .map(k => {
           const n = k === "💬 채팅" ? totalUnread() : 0;
-          const [ico, name] = k === "🏠 홈" ? ["🏪", "스토어"] : k.split(" ");
+          const [ico, name] = k === "🏠 홈" ? ["🏪", "스토어"] : k === "☰ 카테고리" ? ["📍", "동네"] : k.split(" ");
           return `<button type="button" class="${k === cur ? "on" : ""}" data-t="${k}"><span>${ico}</span>${name}${n ? `<i class="nbadge">${n > 99 ? "99+" : n}</i>` : ""}</button>`;
         })
         .join("");
@@ -7075,6 +7508,43 @@
 
       // ⋯ 메뉴 · 신고 · 차단
       const ds = btn.dataset;
+
+      // 실종 · 채팅 사진·약속 · 장소 · 키워드
+      if (ds.petsSeg) { petsSeg = ds.petsSeg; draw(); window.scrollTo(0, 0); }
+      if (ds.lostF !== undefined) { lostF = ds.lostF; draw(); }
+      if (ds.lostAll) { cur = "🐾 유기펫"; petsSeg = "lost"; draw(); window.scrollTo(0, 0); }
+      if (ds.lostShare) shareLost(ds.lostShare);
+      if (ds.lType && w) {
+        w.ltype = ds.lType;
+        btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+        const sn = w.ltype === "seen";
+        if ($("lWhenQ")) $("lWhenQ").textContent = sn ? "언제 봤나요?" : "언제 잃어버렸나요?";
+        if ($("lWhereQ")) $("lWhereQ").textContent = sn ? "어디서 봤나요?" : "어디서 잃어버렸나요?";
+      }
+      if (ds.cmPlus) openCmPlus();
+      if (ds.cmPhoto) pickChatPhoto();
+      if (ds.cmPlan) openPlan();
+      if (ds.msgImg) openImg(ds.msgImg);
+      if (ds.pcat !== undefined) { pcat = ds.pcat; draw(); }
+      if (ds.placeNew) {
+        if (!member()) {
+          if (me.anon === false) startJoin(me.hasGoogle ? "google" : "id");
+          else openGate("welcome", "장소를 추천하려면 회원가입이나 로그인을 해 주세요 🐾");
+        } else if (me.banned) toast("이용이 정지된 계정이라 추천할 수 없어요.");
+        else openPlaceForm(ds.placeNew);
+      }
+      if (ds.plCat && pl) {
+        pl.cat = ds.plCat;
+        btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+      }
+      if (ds.plRate && pl) {
+        pl.rate = +ds.plRate;
+        btn.parentElement.querySelectorAll("[data-pl-rate]").forEach(b => b.classList.toggle("on", +b.dataset.plRate <= pl.rate));
+        $("plRateT").textContent = `${pl.rate}점 · ${RATE_T[pl.rate]}`;
+      }
+      if (ds.kwSet) { if (!member()) openGate("welcome", "키워드 알림은 회원만 쓸 수 있어요 🐾"); else openKwSet(); }
+      if (ds.kwAdd) kwAdd(ds.kwAdd);
+      if (ds.kwRm !== undefined) kwSave(kwWords.filter((_, i) => i !== +ds.kwRm));
 
       // 상태 · 끌올 · 후기 · 알림 · 우리 아이 · 산책
       if (ds.stMenu) { const [k, i] = ds.stMenu.split(":"); openStMenu(k, i); }
@@ -7491,7 +7961,8 @@
         if (shop) renderShop(false);
       },
       // 서버에 연결되면 예시 글을 지우고 서버 글만 보여 줌
-      reset: () => { d = { pets: [], used: [], chat: [], star: [], walk: [] }; },
+      reset: () => { d = { pets: [], used: [], chat: [], star: [], walk: [], lost: [], places: [] }; kwWords = []; kwHits = []; kwAt = 0; },
+      kwRefresh: () => kwRefresh(true),
       setNotes: list => { notes = list || []; draw(); },
       isWanted: k => wanted.has(k),
       setRooms: list => {
@@ -7608,6 +8079,50 @@
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
 
+      if (form.getAttribute("id") === "planForm") {
+        const r = room;
+        const when = whenText(String(f.get("day") || ""), String(f.get("time") || ""));
+        const place = String(f.get("place") || "").trim().slice(0, 60);
+        if (!when) return toast("날짜와 시간을 골라 주세요.");
+        if (!place) return toast("만날 곳을 적어 주세요.");
+        if (!r || r.id === "group" || !app.chat) return;
+        closeSheet();
+        roomStick = true;
+        try { await app.chat.send(r, `📅 약속: ${when} · ${place}`, { plan: { when, place } }); }
+        catch (err) { console.warn("약속 보내기 실패:", err); toast("보내지 못했어요. (" + (err.code || err.message) + ")"); }
+        return;
+      }
+
+      if (form.getAttribute("id") === "placeForm") {
+        if (!pl || !app.places) return;
+        const name = String(f.get("name") || "").trim();
+        const addr = String(f.get("addr") || "").trim();
+        const text = String(f.get("text") || "").trim();
+        if (!name) return toast("장소 이름을 적어 주세요.");
+        if (!addr) return toast("주소나 위치를 적어 주세요.");
+        const b = form.querySelector('[type="submit"]');
+        b.disabled = true;
+        try {
+          await app.places.add({ cat: pl.cat, name, addr, rate: pl.rate, body: text, town: (myGeo && myGeo.town) || (me.profile && me.profile.town) || "" });
+          closeSheet();
+          pl = null;
+          pcat = "";
+          toast("추천해 줘서 고마워요! 이웃에게 큰 도움이 돼요 🐾");
+        } catch (err) {
+          console.warn("장소 추천 실패:", err);
+          b.disabled = false;
+          toast("올리지 못했어요. (" + (err.code || err.message) + ")");
+        }
+        return;
+      }
+
+      if (form.getAttribute("id") === "kwForm") {
+        const inp = form.querySelector('[name="k"]');
+        await kwAdd(inp.value);
+        inp.value = "";
+        return;
+      }
+
       if (form.getAttribute("id") === "walkForm") {
         if (!w || w.busy || !app.walk) return;
         const msg = t => { $("wMsg").textContent = t; };
@@ -7692,6 +8207,7 @@
         if (!w || w.busy || !app.posts) return;
         const used = w.kind === "used";
         const isStar = w.kind === "star";
+        const isLost = w.kind === "lost";
         const title = isStar ? "-" : String(f.get("title") || "").trim();
         const stext = String(f.get("text") || "").trim();
         const place = String(f.get("place") || "").trim();
@@ -7703,7 +8219,10 @@
         if (!title) return msg(used ? "제목을 입력해 주세요." : "이름 · 품종 · 나이를 입력해 주세요.");
         if (used && !w.free && !num) return msg("가격을 입력하거나 나눔을 골라 주세요.");
         if (used && !town) return msg("거래 희망 동네를 입력해 주세요.");
-        if (!used && !desc) return msg("보호소 · 지역 · 특징을 입력해 주세요.");
+        const lwhen = isLost ? (w.id ? String(f.get("when") || "").trim() : whenText(String(f.get("day") || ""), String(f.get("time") || ""))) : "";
+        if (isLost && !lwhen) return msg("날짜와 시간을 골라 주세요.");
+        if (isLost && !place) return msg("장소를 적어 주세요.");
+        if (!used && !isStar && !isLost && !desc) return msg("보호소 · 지역 · 특징을 입력해 주세요.");
         w.files = w.files.filter(x => !x.drop);
         renderWPhotos();
         if (isStar && !w.photos.length && !w.files.length) return msg("사진을 한 장 이상 올려 주세요.");
@@ -7724,7 +8243,9 @@
             photos.push(await app.posts.upload(w.files[i].file, w.files[i].crop));
           }
           msg("저장하는 중…");
-          const data = isStar
+          const data = isLost
+            ? { type: w.ltype === "seen" ? "seen" : "lost", title, desc: lwhen, place, town, body, photos, ...(w.geo ? { lat: w.geo.lat, lng: w.geo.lng } : {}) }
+            : isStar
             ? { text: stext, photos, ...(w.id ? {} : { town: (me.profile && me.profile.town) || "" }) }
             : used
             ? { name: title, town, price: w.free ? "나눔" : Number(num).toLocaleString("ko-KR") + "원", body, photos, ...(w.geo ? { lat: w.geo.lat, lng: w.geo.lng } : {}) }
@@ -7733,7 +8254,8 @@
           await app.posts.save(w.kind, editId, data);
           closeWrite();
           if (editId && postOpen) closePost();
-          toast(editId ? "글을 고쳤어요." : isStar ? "펫스타에 올렸어요! 📸" : "글을 올렸어요! 🎉");
+          toast(editId ? "글을 고쳤어요." : isStar ? "펫스타에 올렸어요! 📸" : isLost ? "이웃에게 알렸어요. 꼭 다시 만나길 바라요 🙏" : "글을 올렸어요! 🎉");
+          if (isLost && !editId) { cur = "🐾 유기펫"; petsSeg = "lost"; draw(); }
         } catch (err) {
           console.warn("글 올리기 실패:", err);
           const code = String(err.code || err.message || "").replace(/^(storage|firestore)\//, "");
@@ -7926,7 +8448,9 @@
         pets: { keys: ["title", "desc"], page: 20 },
         chat: { keys: ["text"], page: 30 },
         star: { keys: ["text"], page: 20 },
-        walk: { keys: ["title", "when", "place"], page: 20 }
+        walk: { keys: ["title", "when", "place"], page: 20 },
+        lost: { keys: ["title", "desc", "place"], page: 20 },
+        places: { keys: ["name", "addr"], page: 60 }
       };
 
       let stops = [];          // 내 프로필 구독 (사용자가 바뀌면 끊고 다시)
@@ -7996,8 +8520,9 @@
           }, err => console.warn("대화방 목록 실패:", err)));
         }
 
-        // 내 알림 (최근 50개)
+        // 내 알림 (최근 50개) · 키워드 알림
         app.setNotes([]);
+        if (!user.isAnonymous) setTimeout(() => app.kwRefresh && app.kwRefresh(), 1500);
         if (!user.isAnonymous) {
           stops.push(onSnapshot(query(collection(db, "notes", user.uid, "items"), orderBy("createdAt", "desc"), limit(50)), snap => {
             app.setNotes(snap.docs.map(x => ({ id: x.id, ...x.data(), t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || 0 })));
@@ -8070,6 +8595,9 @@
         up: x.get("up") || 0,
         joined: x.get("joined") || {},
         max: x.get("max") || 0,
+        type: x.get("type") || "",
+        cat: x.get("cat") || "",
+        rate: x.get("rate") || 0,
         v: shape[kind].keys.map(k => x.get(k) || "")
       });
 
@@ -8198,6 +8726,47 @@
           const b = writeBatch(db);
           ids.slice(0, 400).forEach(id => b.update(doc(db, "notes", auth.currentUser.uid, "items", id), { read: true }));
           return b.commit();
+        }
+      };
+
+      // 실종 글 하나 (공유 링크로 들어왔을 때)
+      app.lost = {
+        get: async id => {
+          const s0 = await getDoc(doc(db, "lost", id));
+          return s0.exists() ? toRow("lost", s0) : null;
+        }
+      };
+
+      // 동네 추천 장소
+      app.places = {
+        add: data => addDoc(collection(db, "places"), {
+          ...data,
+          uid: auth.currentUser.uid,
+          createdAt: serverTimestamp(),
+          ...mini()
+        })
+      };
+
+      // 키워드 알림: 단어는 내 문서에, 확인은 마켓 검색 조각으로
+      app.kw = {
+        words: async () => {
+          const s0 = await getDoc(doc(db, "alerts", auth.currentUser.uid));
+          return (s0.exists() && s0.get("words")) || [];
+        },
+        save: words => setDoc(doc(db, "alerts", auth.currentUser.uid), { words: words.slice(0, 10) }),
+        check: async words => {
+          const uid = auth.currentUser.uid;
+          const since = Date.now() - 14 * 86400000;
+          const all = {};
+          await Promise.all(words.map(async w0 => {
+            const t = w0.toLowerCase().replace(/\s+/g, "");
+            if (t.length < 2) return;
+            const snap = await getDocs(query(collection(db, "used"), where("kw", "array-contains", t.slice(0, 2)), limit(40)));
+            snap.docs.map(x => toRow("used", x))
+              .filter(r => !r.mine && r.t > since && r.st !== "sold" && (r.v.join(" ") + " " + r.body).toLowerCase().replace(/\s+/g, "").includes(t))
+              .forEach(r => { if (!all[r.id]) all[r.id] = { ...r, kw0: w0 }; });
+          }));
+          return Object.values(all).sort((a, b) => b.t - a.t).slice(0, 30);
         }
       };
 
@@ -8549,6 +9118,8 @@
                 u,
                 mine: u === uid,
                 text: x.get("text") || "",
+                img: x.get("img") || "",
+                plan: x.get("plan") || null,
                 t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
                 nick: (info[u] || {}).nick || "이웃",
                 ava: (info[u] || {}).ava || "🐾",
@@ -8566,11 +9137,11 @@
         },
 
         // 보내기: 메시지 + 대화방 마지막 메시지·상대 안 읽은 수
-        send: async (r, text) => {
+        send: async (r, text, extra = {}) => {
           const uid = auth.currentUser.uid;
           const peer = (r.members || []).find(u => u !== uid);
           const b = writeBatch(db);
-          b.set(doc(collection(db, "rooms", r.id, "msgs")), { uid, text, createdAt: serverTimestamp() });
+          b.set(doc(collection(db, "rooms", r.id, "msgs")), { uid, text, createdAt: serverTimestamp(), ...extra });
           b.update(doc(db, "rooms", r.id), {
             last: { text: text.slice(0, 100), uid },
             updatedAt: serverTimestamp(),
@@ -8579,6 +9150,13 @@
             [`info.${uid}`]: myInfo()
           });
           await b.commit();
+        },
+        sendImg: async (r, file) => {
+          const blob = await shrink(file, 1280, 0.82);
+          const ref = sref(storage, `chat/${auth.currentUser.uid}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`);
+          await uploadBytes(ref, blob, { contentType: "image/jpeg", cacheControl: "private, max-age=31536000" });
+          const url = await getDownloadURL(ref);
+          return app.chat.send(r, "📷 사진", { img: url });
         },
         remove: (roomId, msgId) => deleteDoc(doc(db, "rooms", roomId, "msgs", msgId)),
         // 나만의 설정: hide(지운 시각) · mute(알림 끄기) · pin(고정)
