@@ -4196,7 +4196,7 @@
     .biz-agree { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #6f665e; line-height: 1.5; }
     .biz-agree input { width: auto !important; margin: 2px 0 0 !important; padding: 0 !important; flex: none; }
     .pe select { width: 100%; margin: 0; padding: 12px 14px; border: 0; border-radius: 14px; background: #f6f2ec; color: var(--ink); font: inherit; font-size: 15px; -webkit-appearance: none; appearance: none; }
-    :is(#bizApplyForm, #bizEditForm, #goodForm) input:not([type=checkbox]):not([type=file]) { background: #f6f2ec; border-radius: 14px; }
+    :is(#bizApplyForm, #bizEditForm, #goodForm, #ordActForm) input:not([type=checkbox]):not([type=file]) { background: #f6f2ec; border-radius: 14px; }
     .good-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .good-pic { display: block; padding: 18px 14px; border-radius: 14px; border: 1.5px dashed #e2d6c9; background: #fbf8f4; text-align: center; color: var(--main); font-size: 14px; cursor: pointer; }
     .gd-note { margin: 14px 0 6px; padding: 10px 12px; border-radius: 12px; background: #faf6f1; font-size: 12px; color: #8a8178; line-height: 1.5; }
@@ -4296,6 +4296,9 @@
     .sl-sum b { display: block; font-size: 16px; } .sl-sum span { font-size: 11.5px; color: var(--sub); }
     .od-tabs { display: flex; width: 100%; margin: 0 0 12px; } .od-tabs button { flex: 1; }
     .my-shop .my-row { margin: 0; }
+    #shop.over { z-index: 125; }
+    .od-do { margin-top: 4px; padding: 9px 12px; border-radius: 12px; background: var(--soft); color: var(--main); font-size: 13px; font-weight: 600; text-align: center; }
+    .od-do.warn { background: #fff1f0; color: #d9534f; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -5584,6 +5587,40 @@ function mnSwap(root) {
       if (e.target.id === "memQ" && $("memList")) $("memList").innerHTML = membersHTML(e.target.value);
     });
 
+    // 아래 창(시트)을 아래로 쓸어 내려서 닫기 (내용이 맨 위일 때만)
+    let sd = null;
+    document.addEventListener("touchstart", e => {
+      const pn = e.target.closest("#sheet .sheet-panel");
+      if (!pn || e.target.closest("input, textarea, select, iframe")) return;
+      sd = { pn, y0: e.touches[0].clientY, dy: 0, top: pn.scrollTop <= 0, go: false };
+    }, { passive: true });
+    document.addEventListener("touchmove", e => {
+      if (!sd) return;
+      const dy = e.touches[0].clientY - sd.y0;
+      if (!sd.go) {
+        if (!sd.top || dy < 8) { if (dy < -4 || !sd.top) sd = null; return; }
+        sd.go = true;
+      }
+      sd.dy = Math.max(0, dy);
+      sd.pn.style.transition = "none";
+      sd.pn.style.transform = `translateY(${sd.dy}px)`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("touchend", () => {
+      if (!sd) return;
+      const { pn, dy, go } = sd;
+      sd = null;
+      if (!go) return;
+      if (dy > Math.min(140, pn.offsetHeight * 0.25)) {
+        pn.style.transition = "transform .2s ease";
+        pn.style.transform = "translateY(100%)";
+        setTimeout(closeSheet, 180);
+      } else {
+        pn.style.transition = "transform .2s ease";
+        pn.style.transform = "";
+      }
+    });
+
     function closeSheet() {
       $("sheet").className = "";
       $("sheet").innerHTML = "";
@@ -6825,7 +6862,7 @@ function mnSwap(root) {
           </div>`;
       }
       $("shop").innerHTML = `<div class="shop-in">${html}</div>`;
-      $("shop").className = "show";
+      $("shop").className = "show" + (myOpen ? " over" : "");
       if (top) $("shop").scrollTop = 0;
       if (cur0.v === "checkout") mountPay(cur0);
     }
@@ -9194,6 +9231,7 @@ function mnSwap(root) {
           <b>${esc(o.orderName)}</b>
           <span class="od-sub">${seller ? `${esc(o.ship.name)}님 · ${esc(o.ship.addr.split(" ").slice(0, 3).join(" "))}` : esc(o.biz)}${o.refundReq ? ' · <em class="od-ref">환불 요청</em>' : ""}</span>
           <em class="od-amt">${won(o.amount)}</em>
+          ${seller && o.status === "paid" ? '<span class="od-do">눌러서 발송 처리하기 ›</span>' : seller && o.refundReq && o.status === "ship" ? '<span class="od-do warn">환불 요청 확인하기 ›</span>' : ""}
         </button>`;
     }
 
@@ -9325,33 +9363,55 @@ function mnSwap(root) {
         const data = { act, orderId: id };
         if (act === "drop" && !confirm("결제하지 않은 주문을 지울까요?")) return true;
         if (act === "done" && !confirm("상품을 잘 받으셨나요?\n구매 확정 뒤에는 취소할 수 없어요.")) return true;
-        if (act === "cancel") {
-          const r = prompt("취소·환불 사유를 적어 주세요", "");
-          if (r == null) return true;
-          if (!confirm("결제를 취소하고 전액 환불할까요?\n되돌릴 수 없어요.")) return true;
-          data.reason = r;
-        }
-        if (act === "refund") {
-          const r = prompt("환불 사유를 적어 주세요 (업체에 전달돼요)", "");
-          if (!r) return true;
-          data.reason = r;
-        }
-        if (act === "ship") {
-          const co = prompt(`택배사를 적어 주세요\n(${SHIP_CO.join(", ")})`, SHIP_CO[0]);
-          if (!co) return true;
-          const no = prompt("송장번호를 적어 주세요", "");
-          if (!no) return true;
-          data.co = co; data.no = no;
-        }
+        if (act === "cancel" || act === "refund" || act === "ship") { openOrdForm(act, id); return true; }
         btn.disabled = true;
-        app.shop.call("orderAct", data).then(() => {
-          toast({ drop: "주문을 지웠어요.", cancel: "취소·환불했어요.", refund: "환불을 요청했어요. 업체에 알려 드렸어요.", ship: "발송 처리했어요. 이웃에게 알려 드렸어요.", done: "구매 확정했어요. 고마워요!" }[act]);
-          ordRefresh();
-          if (act === "drop") shopBack(); else renderShop();
-        }).catch(err => { btn.disabled = false; toast(String(err.message || "처리하지 못했어요.")); });
+        ordDo(data).catch(() => { btn.disabled = false; });
         return true;
       }
       return false;
+    }
+
+    function openOrdForm(act, id) {
+      const o = ord.one[id];
+      const t = { ship: "📦 발송 처리", cancel: "주문 취소·환불", refund: "↩️ 환불 요청" }[act];
+      openPanel(`
+        <form id="ordActForm" class="pe" data-act="${act}" data-id="${esc(id)}">
+          <b class="sheet-title">${t}</b>
+          ${o ? `<p class="sheet-sub">${esc(o.orderName)} · ${won(o.amount)}</p>` : ""}
+          ${act === "ship" ? `
+            <select name="co" aria-label="택배사">${SHIP_CO.map(c => `<option>${c}</option>`).join("")}</select>
+            <input name="no" maxlength="40" inputmode="numeric" placeholder="송장번호" autocomplete="off">
+            <p class="biz-tip">저장하면 구매자에게 "상품이 출발했어요" 알림이 가요.</p>`
+          : `<textarea name="reason" maxlength="100" placeholder="${act === "refund" ? "환불 사유 (예: 상품이 망가져서 왔어요) · 업체에 전달돼요" : "취소 사유 (예: 마음이 바뀌었어요)"}"></textarea>
+            ${act === "cancel" ? '<p class="biz-tip">결제가 전액 취소되고 되돌릴 수 없어요. 카드사에 따라 환불까지 며칠 걸릴 수 있어요.</p>' : ""}`}
+          <button type="submit" class="rv-send">${{ ship: "발송 처리하기", cancel: "취소·환불하기", refund: "환불 요청하기" }[act]}</button>
+          <button type="button" class="cancel" data-sheet-close="1">닫기</button>
+        </form>`);
+    }
+
+    async function ordFormSubmit(form, f) {
+      const act = form.dataset.act, id = form.dataset.id;
+      const data = { act, orderId: id };
+      if (act === "ship") {
+        data.co = String(f.get("co") || "");
+        data.no = String(f.get("no") || "").trim();
+        if (!data.no) return toast("송장번호를 적어 주세요.");
+      } else {
+        data.reason = String(f.get("reason") || "").trim();
+        if (act === "refund" && !data.reason) return toast("환불 사유를 적어 주세요.");
+      }
+      const b = form.querySelector('[type="submit"]');
+      b.disabled = true;
+      try { await ordDo(data); closeSheet(); } catch (e) { b.disabled = false; }
+    }
+
+    function ordDo(data) {
+      const act = data.act;
+      return app.shop.call("orderAct", data).then(() => {
+          toast({ drop: "주문을 지웠어요.", cancel: "취소·환불했어요.", refund: "환불을 요청했어요. 업체에 알려 드렸어요.", ship: "발송 처리했어요. 이웃에게 알려 드렸어요.", done: "구매 확정했어요. 고마워요!" }[act]);
+          ordRefresh();
+          if (act === "drop") shopBack(); else renderShop();
+        }).catch(err => { toast(String(err.message || "처리하지 못했어요.")); throw err; });
     }
 
     // ===== 멍냥마을의 기부 약속 =====
@@ -10346,6 +10406,7 @@ function mnSwap(root) {
 
       if (await bizSubmit(form, f)) return;
       if (form.getAttribute("id") === "payForm") return paySubmit(form, f);
+      if (form.getAttribute("id") === "ordActForm") return ordFormSubmit(form, f);
 
       if (form.getAttribute("id") === "planForm") {
         const r = room;
