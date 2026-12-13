@@ -3886,7 +3886,10 @@
     .lost-row .row { margin-top: 0; }
     .lost-row h2 { color: #d63a2f; font-size: 16.5px; }
     .lost-row .h-scroll { margin: 0 -14px; padding: 2px 14px 10px; }
-    .lost-row .lc { flex: 0 0 78%; scroll-snap-align: start; }
+    .lost-row .lc-w { flex: 0 0 78%; scroll-snap-align: start; }
+    .lc-w { position: relative; display: flex; }
+    .lc-chat { position: absolute; z-index: 1; right: 10px; bottom: 10px; width: auto; margin: 0; padding: 6px 10px; border: 0; border-radius: 99px; background: #e5483d; color: #fff; font-size: 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(229, 72, 61, .3); }
+    .lc-w.has-chat .lc-tx em { padding-right: 92px; }
     .fab.lost, .w-done.lost, .pd-btn.lost { background: #e5483d; }
     .pd-chip.lost { background: #fdecea; color: #d63a2f; }
 
@@ -4148,6 +4151,7 @@
     .lm-pop { display: flex; flex-direction: column; gap: 4px; min-width: 170px; font-family: inherit; }
     .lm-pop b { font-weight: 600; font-size: 13.5px; }
     .lm-pop small { font-size: 12px; color: #8a8178; }
+    .lm-pop button.lm-dm { background: #e5483d; margin-top: 4px; }
     .lm-pop button { margin: 6px 0 0; border: 0; border-radius: 10px; padding: 8px; background: #c0703f; color: #fff; font-size: 13px; width: 100%; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -7382,7 +7386,7 @@
         const kind = x.st === "found" ? "found" : x.type === "seen" ? "seen" : "lost";
         const ph = photoOf(x);
         const icon = L.divIcon({ className: "lm-pin " + kind, html: ph ? `<img src="${esc(ph.t || ph.u)}" alt="">` : (kind === "found" ? "🎉" : kind === "seen" ? "👀" : "🚨"), iconSize: [42, 42], iconAnchor: [21, 21] });
-        L.marker(ll, { icon }).addTo(lmapLayer).bindPopup(`<div class="lm-pop"><b>${kind === "found" ? "🎉 찾았어요" : kind === "seen" ? "👀 목격" : "🚨 실종"} · ${esc(vals(x)[0] || "")}</b><small>${esc(x.place || "")}${x.t ? " · " + ago(x.t) : ""}</small><button type="button" data-post="lost:${esc(x.id)}">자세히 보기</button></div>`);
+        L.marker(ll, { icon }).addTo(lmapLayer).bindPopup(`<div class="lm-pop"><b>${kind === "found" ? "🎉 찾았어요" : kind === "seen" ? "👀 목격" : "🚨 실종"} · ${esc(vals(x)[0] || "")}</b><small>${esc(x.place || "")}${x.t ? " · " + ago(x.t) : ""}</small><button type="button" data-post="lost:${esc(x.id)}">자세히 보기</button>${x.u && !x.mine && x.st !== "found" ? `<button type="button" class="lm-dm" data-dm-start="lost:${esc(x.id)}">💬 ${x.type === "seen" ? "내 아이 같아요 · 연락하기" : "제보하기 · 연락하기"}</button>` : ""}</div>`);
         pts.push(ll);
       });
       if (!lmapFit && pts.length && !(myPin() || myGeo)) { lmap.fitBounds(pts, { padding: [30, 30], maxZoom: 14 }); }
@@ -7395,7 +7399,10 @@
       const v = vals(x);
       const ph = photoOf(x);
       const done = x.st === "found";
+      const talk = x.id && x.u && !x.mine && !done;
       return `
+        <div class="lc-w${talk ? " has-chat" : ""}">
+        ${talk ? `<button type="button" class="lc-chat" data-dm-start="lost:${esc(x.id)}">💬 ${x.type === "seen" ? "내 아이예요" : "제보하기"}</button>` : ""}
         <button type="button" class="lc${done ? " dim" : ""}" data-post="lost:${esc(x.id)}">
           <span class="lc-ph">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : "🐾"}<i class="lc-tag ${done ? "found" : x.type || "lost"}">${done ? "🎉 찾았어요" : LOST_T[x.type] || LOST_T.lost}</i></span>
           <span class="lc-tx">
@@ -7404,7 +7411,8 @@
             <small>🕒 ${esc(v[1] || "-")}</small>
             <em>${x.town ? esc(x.town) + " · " : ""}${x.t ? ago(x.t) : ""}</em>
           </span>
-        </button>`;
+        </button>
+        </div>`;
     };
 
     const petsSegBar = () => {
