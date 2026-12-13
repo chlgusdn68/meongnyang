@@ -4107,6 +4107,9 @@
     .sr-btn svg { width: 21px; height: 21px; }
     .demo-tag { display: inline-block; vertical-align: 2px; font-style: normal; font-size: 10.5px; font-weight: 500; color: #8a7f74; background: #efe9e1; border-radius: 6px; padding: 2px 6px; margin-right: 5px; }
     .demo-note { margin: 6px 0 0; font-size: 12.5px; color: #8a7f74; background: #f4efe8; border-radius: 10px; padding: 8px 11px; }
+    .ts-card { position: relative; }
+    .ts-x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 99px; background: none; color: #b5aca3; font-size: 14px; line-height: 30px; text-align: center; }
+    .ts-card > b { padding-right: 28px; }
     .ts-card { margin: 4px 16px 18px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(25,31,40,.06); }
     .ts-card > b { display: block; font-weight: 600; font-size: 15.5px; color: var(--ink, #2b2520); }
     .ts-card > p { margin: 5px 0 0; font-size: 13px; color: #8a8178; line-height: 1.55; }
@@ -6538,7 +6541,7 @@
     // 우리 동네 시작 카드: 진짜 이웃 글이 아직 적을 때
     let nbr = { gu: "", n: -1, at: 0 };
     function townStart() {
-      if (!member()) return "";
+      if (!member() || localStorage.getItem("tsHide")) return "";
       const gu = myGu();
       const real = ["used", "star", "talk", "lost"].reduce((n, k) => n + (d[k] || []).filter(x => typeof x === "object" && !x.demo).length, 0);
       if (real >= 12) return "";
@@ -6549,7 +6552,7 @@
       const head = !gu
         ? `<b>📍 동네 인증부터 해 볼까요?</b><p>인증하면 우리 동네 이웃 글을 먼저 보고, 글도 올릴 수 있어요.</p>`
         : `<b>🏡 ${esc(myTown())}</b><p>${nbr.n > 1 ? `${esc(gu)}에서 이웃 <em>${nbr.n}명</em>이 함께하고 있어요.` : `${esc(gu)}의 첫 이웃이 되어 주세요!`} 첫 글이 동네를 깨워요 🐾</p>`;
-      return `<div class="ts-card">${head}
+      return `<div class="ts-card"><button type="button" class="ts-x" data-ts-hide="1" aria-label="닫기">✕</button>${head}
         <div class="ts-btns">${gu
           ? `<button type="button" data-write="used">🛍️ 물건 올리기</button><button type="button" data-ts-talk="1">💬 이야기 쓰기</button>`
           : `<button type="button" data-town-verify="1">📍 지금 위치로 인증</button>`}
@@ -8436,6 +8439,7 @@
 
       if (ds.welcome) { closeMy(); openWelcome(); }
       if (srClick(ds)) return;
+      if (ds.tsHide) { try { localStorage.setItem("tsHide", "1"); } catch (e) {} draw(); toast("동네 카드를 닫았어요"); return; }
       if (ds.tsTalk) { if (needTown()) { view = "이야기"; cur = "🏠 홈"; draw(); openWrite("talk"); } return; }
       if (ds.tsInvite) {
         const url = "https://chlgusdn68.github.io/meongnyang/";
