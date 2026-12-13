@@ -6542,6 +6542,11 @@
     let nbr = { gu: "", n: -1, at: 0 };
     function townStart() {
       if (!member() || localStorage.getItem("tsHide")) return "";
+      // 내가 글을 한 번이라도 올렸으면 안 보이기
+      if (["used", "star", "talk", "lost", "walk", "places"].some(k => (d[k] || []).some(x => typeof x === "object" && x.mine && !x.demo))) {
+        try { localStorage.setItem("tsHide", "1"); } catch (e) {}
+        return "";
+      }
       const gu = myGu();
       const real = ["used", "star", "talk", "lost"].reduce((n, k) => n + (d[k] || []).filter(x => typeof x === "object" && !x.demo).length, 0);
       if (real >= 12) return "";
@@ -9232,6 +9237,7 @@
             : { title, desc, body, photos, ...(place ? { place } : {}) };
           const editId = w.id;
           await app.posts.save(w.kind, editId, data);
+          try { localStorage.setItem("tsHide", "1"); } catch (e) {}
           closeWrite();
           if (editId && postOpen) closePost();
           toast(editId ? "글을 고쳤어요." : isTalk ? "이웃에게 이야기를 올렸어요 💬" : isStar ? "펫스타에 올렸어요! 📸" : isLost ? "이웃에게 알렸어요. 꼭 다시 만나길 바라요 🙏" : "글을 올렸어요! 🎉");
