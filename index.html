@@ -4160,6 +4160,19 @@
     .ava:has(> .mn-char), .ava-pick button:has(.mn-char) { padding: 0; overflow: hidden; }
     nav button span .ic { width: 25px; height: 25px; vertical-align: 0; filter: grayscale(1) opacity(.55); transition: filter .2s, transform .2s; }
     nav button.on span .ic { filter: none; transform: scale(1.08); }
+    .gv-hero { display: grid; place-items: center; width: 72px; height: 72px; margin: 4px auto 6px; border-radius: 24px; background: #FFF0F2; }
+    .gv-hero .ic { width: 46px; height: 46px; vertical-align: 0; }
+    .gv-lead { text-align: center; font-size: 15px; line-height: 1.6; color: var(--ink); margin: 8px 0 14px; }
+    .gv-lead b { color: #D9534F; font-weight: 700; }
+    .gv-box { width: 100%; background: #FAF6F1; border-radius: 16px; padding: 12px 14px; text-align: left; }
+    .gv-box p { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; font-size: 13.5px; line-height: 1.5; color: #5a524b; }
+    .gv-box .ic { width: 20px; height: 20px; margin-top: 1px; }
+    .gv-log { width: 100%; margin: 12px 0 4px; }
+    .gv-empty { text-align: center; font-size: 13.5px; color: #8a8178; line-height: 1.6; background: #F2FAF5; border-radius: 16px; padding: 14px; margin: 0; }
+    .gv-row { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 2px; border-bottom: 1px solid #f2ede6; text-align: left; }
+    .gv-row b { text-align: right; font-weight: 600; }
+    .gv-row small { grid-column: 1 / -1; color: #9a9088; font-size: 12px; }
+    .gv-note { font-size: 11.5px; color: #a39a91; line-height: 1.55; margin: 10px 2px 4px; text-align: left; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -5281,6 +5294,7 @@ function mnSwap(root) {
               <button type="button" class="my-row" data-members="1">👥 가입한 사람들</button>
               ${localStorage.getItem("demoCleaned") ? "" : '<button type="button" class="my-row warn" data-demo-all-clear="1">🧹 예시 글 · 시험용 대화방 모두 지우기 (한 번만)</button>'}` : ""}
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
+            <button type="button" class="my-row" data-give="1">💝 멍냥마을의 기부 약속</button>
             <a class="my-row" href="terms.html" target="_blank" rel="noopener">📄 이용약관</a>
             <a class="my-row" href="privacy.html" target="_blank" rel="noopener">🔐 개인정보처리방침</a>
           </div>
@@ -8462,6 +8476,32 @@ function mnSwap(root) {
         <small>${rv.length ? `거래 후기 ${rv.length}개로 쌓인 온도예요` : "처음엔 모두 36.5°C로 시작해요"}</small></div>`;
     }
 
+    // ===== 멍냥마을의 기부 약속 =====
+    const GIVE_RATE = 5;          // 순이익의 몇 %
+    const GIVE_LOG = [];          // 기부 내역 { ym: "2027-01", amt: 0, to: "", note: "" } (매달 여기에 추가)
+    function openGive() {
+      $("sheet").innerHTML = `
+        <button type="button" class="sheet-bg" data-sheet-close="1" aria-label="닫기"></button>
+        <div class="sheet-panel give">
+          <div class="grab"></div>
+          <div class="gv-hero">${ic("pray", "gv-ic")}</div>
+          <b class="sheet-nick">멍냥마을의 약속</b>
+          <p class="gv-lead">멍냥마을은 <b>순이익의 ${GIVE_RATE}%</b>를<br>우리 동네 유기동물 보호소에 기부해요.</p>
+          <div class="gv-box">
+            <p>${ic("doc")} 기부 내역과 영수증은 매달 이 화면에 공개할게요.</p>
+            <p>${ic("heart")} 이웃이 늘어나 멍냥마을이 커지면 기부 비율도 함께 올릴게요.</p>
+          </div>
+          <div class="gv-log">
+            ${GIVE_LOG.length
+              ? GIVE_LOG.map(g => `<div class="gv-row"><span>${esc(g.ym)}</span><b>${Number(g.amt).toLocaleString("ko-KR")}원</b><small>${esc(g.to)}${g.note ? " · " + esc(g.note) : ""}</small></div>`).join("")
+              : `<p class="gv-empty">${ic("sprout")} 첫 기부를 준비하고 있어요.<br>수익이 생기면 가장 먼저 이곳에 알려 드릴게요.</p>`}
+          </div>
+          <p class="gv-note">기부 비율은 운영 상황에 따라 바뀔 수 있으며, 바뀔 때는 미리 알려 드려요. 이미 약속한 기간의 기부는 그대로 지켜요.</p>
+          <button type="button" class="cancel" data-sheet-close="1">닫기</button>
+        </div>`;
+      $("sheet").className = "show";
+    }
+
     // ===== 알림 종류 고르기 =====
     const PUSH_KINDS = [["chat", "💬 채팅", "새 1:1 채팅 메시지"], ["note", "❤️ 댓글 · 발바닥 · 후기", "내 글에 달린 반응"], ["kw", "🔔 키워드 물건", "등록한 키워드가 들어간 새 물건"], ["lost", "🚨 우리 동네 실종", "가까운 곳의 실종 · 목격 소식"], ["health", "💉 건강 수첩", "예방접종 · 구충제 날짜"]];
     let pushOff = null;
@@ -8799,6 +8839,7 @@ function mnSwap(root) {
       if (ds.welcome) { closeMy(); openWelcome(); }
       if (srClick(ds)) return;
       if (pushPrefClick(ds)) return;
+      if (ds.give) { openGive(); return; }
       if (ds.unhide && app.posts && app.posts.unhide) {
         const [k, ...r] = ds.unhide.split(":");
         closeSheet();
