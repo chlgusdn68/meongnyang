@@ -479,7 +479,8 @@ service cloud.firestore {
     // 스토어 상품: 인증 업체만 올리기, 업체명(biz)으로만 보임 (닉네임·캐릭터 없음)
     function goodOK() {
       let d = request.resource.data;
-      return d.keys().hasOnly(["uid", "biz", "name", "cat", "pet", "price", "off", "desc", "photos", "link", "free", "createdAt", "updatedAt"])
+      return d.keys().hasOnly(["uid", "biz", "name", "cat", "pet", "price", "off", "desc", "photos", "detail", "link", "free", "createdAt", "updatedAt"])
+        && (!("detail" in d) || (d.detail is list && d.detail.size() <= 60))
         && d.biz == get(path("biz", request.auth.uid)).data.name
         && get(path("biz", request.auth.uid)).data.cat in ["스토어", "용품점", "수제간식"]
         && okText("name", 40) && okText("cat", 10) && d.pet in ["dog", "cat", "all"]

@@ -4230,6 +4230,12 @@
     .pl-about { margin: 4px 0 0; font-size: 13.5px; color: #5a524b; }
     .pl-perk { display: flex; align-items: center; gap: 6px; width: 100%; margin: 8px 0 2px; padding: 10px 12px; border-radius: 12px; background: #fff3e8; color: #a8503c; font-size: 13.5px; font-weight: 600; text-align: left; }
     .pl-perk em { margin-left: auto; font-style: normal; font-size: 12.5px; }
+    .gd-detail { position: relative; margin: 12px -16px 0; background: #fff; }
+    .gd-detail img { display: block; width: 100%; height: auto; margin: 0; }
+    .gd-detail.fold { max-height: 900px; overflow: hidden; }
+    .gd-more { position: absolute; left: 16px; right: 16px; bottom: 14px; width: auto; margin: 0; padding: 13px; border-radius: 14px; background: #fff; color: var(--main); font-weight: 600; border: 1.5px solid var(--main); box-shadow: 0 -40px 40px 10px rgba(255, 255, 255, .95); }
+    .good-pic.long { display: grid; gap: 4px; }
+    .good-pic.long small { color: #a39a91; font-size: 11.5px; line-height: 1.45; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -6662,7 +6668,9 @@ function mnSwap(root) {
               ${s.b.phone ? `<div><span>문의</span><b>${esc(s.b.phone)}</b></div>` : ""}
             </div>
             <h3 class="sp-h">상품 설명</h3>
-            <p class="pd-text" style="margin-top:8px">${esc(p.desc || "설명이 없어요.")}</p>
+            ${p.desc ? `<p class="pd-text" style="margin-top:8px">${esc(p.desc)}</p>` : ""}
+            ${p.detail.length ? `<div class="gd-detail${p.detail.length > 2 ? " fold" : ""}" id="gdDet">${p.detail.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join("")}
+              ${p.detail.length > 2 ? '<button type="button" class="gd-more" data-gd-more="1">상세정보 펼쳐보기 ⌄</button>' : ""}</div>` : !p.desc ? '<p class="pd-text" style="margin-top:8px">설명이 없어요.</p>' : ""}
             <p class="gd-note">결제·배송·환불은 <b>${esc(s.name)}</b>이(가) 직접 해요. 멍냥마을은 판매 당사자가 아니에요.</p>
             ${mine || me.admin ? `<div class="gd-own">${mine ? `<button type="button" data-good-edit="${p.id}">✏️ 고치기</button>` : ""}<button type="button" class="warn" data-good-del="${p.id}">🗑️ 지우기</button></div>` : ""}
           </div>
@@ -8637,6 +8645,7 @@ function mnSwap(root) {
     const BIZ_COLORS = [["#fff1e6", "#ffd9c2"], ["#f3ecff", "#dccff7"], ["#e9f6ee", "#cbe9d6"], ["#e8f3fb", "#cde3f4"], ["#fff6e3", "#f8e3b8"], ["#eef4ff", "#d6e2fb"]];
     let bizAll = [], bizAt = 0, bizBusy = 0, myApply;   // myApply: undefined=아직 모름, null=신청 안 함
     let goodPics = null;                                      // 상품 올리기에서 고른 사진 파일
+    let goodDet = null;                                       // 상세사진(긴 사진) 파일
     const bizOf = uid => bizAll.find(b => b.uid === uid || b.id === uid);
     const myBiz = () => member() ? bizOf(myUid()) : null;
     const bizIco = cat => ({ 스토어: "🛍️", 동물병원: "🏥", 미용: "✂️", 애견카페: "☕", "호텔·유치원": "🏨", 훈련: "🦮", 용품점: "🛍️", 수제간식: "🦴" })[cat] || "🏪";
@@ -8657,6 +8666,7 @@ function mnSwap(root) {
           return {
             id: "g_" + g.id, gid: g.id, uid: g.uid, s: "b_" + g.uid, cat: g.cat, pet: g.pet, ico: "🛍️",
             img: ph ? (ph.t || ph.u) : "", big: ph ? ph.u : "", photos: g.photos || [],
+            detail: g.detail || [],
             name: g.name, price: g.price, off: g.off || 0, sale: Math.round(g.price * (1 - (g.off || 0) / 100) / 10) * 10,
             star: 0, rev: 0, free: !!g.free, desc: g.desc || "", link: g.link || "", real: true, t: g.t
           };
@@ -8767,6 +8777,7 @@ function mnSwap(root) {
       if (!isStore(b)) return toast("상품은 스토어 업체만 올릴 수 있어요. 가게는 추천 장소에 등록해 주세요.");
       const p = pid ? prodOf(pid) : null;
       goodPics = null;
+      goodDet = null;
       openPanel(`
         <form id="goodForm" class="pe" data-gid="${p ? esc(p.gid) : ""}">
           <b class="sheet-title">${p ? "상품 고치기" : "＋ 상품 올리기"}</b>
@@ -8783,7 +8794,9 @@ function mnSwap(root) {
           </div>
           <label class="biz-agree"><input type="checkbox" name="free" value="1" ${p && p.free ? "checked" : ""}> <span>무료배송</span></label>
           <input name="link" maxlength="300" inputmode="url" placeholder="구매 주소 (스마트스토어 등 https://…)" value="${esc(p ? p.link : b.link || "")}">
-          <textarea name="desc" maxlength="1000" placeholder="상품 설명">${esc(p ? p.desc : "")}</textarea>
+          <textarea name="desc" maxlength="1000" placeholder="상품 설명 (짧게)">${esc(p ? p.desc : "")}</textarea>
+          <label class="good-pic long"><input type="file" name="detail" accept="image/*" multiple hidden><span id="goodDetT">${p && p.detail.length ? `🧾 상세사진 있음 (바꾸려면 누르세요)` : "🧾 상세사진 고르기 (세로로 긴 사진, 10장까지)"}</span><small>쿠팡·스마트스토어에 쓰는 긴 상세 이미지를 그대로 올리면 돼요. 고른 순서대로 이어서 보여요.</small></label>
+          ${p && p.detail.length ? '<label class="biz-agree"><input type="checkbox" name="detDel" value="1"> <span>상세사진 지우기</span></label>' : ""}
           <p class="biz-tip">결제·배송은 구매 주소(업체 페이지)에서 해요. 주소가 없으면 "전화로 문의"가 보여요.</p>
           <button type="submit" class="rv-send">${p ? "저장하기" : "올리기"}</button>
           <button type="button" class="cancel" data-sheet-close="1">취소</button>
@@ -8814,6 +8827,7 @@ function mnSwap(root) {
       if (ds.goodNew) { openGoodForm(); return true; }
       if (ds.goodEdit) { openGoodForm(ds.goodEdit); return true; }
       if (ds.coupon) { openCoupon(ds.coupon); return true; }
+      if (ds.gdMore) { const el = $("gdDet"); if (el) { el.classList.remove("fold"); btn.remove(); } return true; }
       if (ds.bizList) {
         const on = ds.bizList === "1";
         btn.disabled = true;
@@ -8913,6 +8927,15 @@ function mnSwap(root) {
         b.textContent = "올리는 중…";
         try {
           data.photos = goodPics ? await Promise.all([...goodPics].slice(0, 5).map(x => app.biz.upload(x))) : old.photos;
+          if (goodDet) {
+            const det = [];
+            for (const [i, x] of goodDet.entries()) {
+              b.textContent = `상세사진 올리는 중… (${i + 1}/${goodDet.length})`;
+              det.push(...await app.biz.uploadLong(x));
+              if (det.length > 60) throw Object.assign(new Error("상세사진이 너무 길어요. 장수를 줄여 주세요."), { code: "too-long" });
+            }
+            data.detail = det;
+          } else data.detail = old && !f.get("detDel") ? old.detail : [];
           if (gid) await app.biz.editGood(gid, data); else await app.biz.addGood(data);
           closeSheet();
           goodPics = null;
@@ -8925,6 +8948,11 @@ function mnSwap(root) {
     }
 
     document.addEventListener("change", e => {
+      if (e.target.name === "detail" && e.target.closest("#goodForm")) {
+        goodDet = e.target.files && e.target.files.length ? [...e.target.files].slice(0, 10) : null;
+        $("goodDetT").textContent = goodDet ? `🧾 상세사진 ${goodDet.length}장 골랐어요` : "🧾 상세사진 고르기 (세로로 긴 사진, 10장까지)";
+        return;
+      }
       if (e.target.name !== "pics" || !e.target.closest("#goodForm")) return;
       goodPics = e.target.files && e.target.files.length ? e.target.files : null;
       $("goodPicT").textContent = goodPics ? `📷 사진 ${Math.min(5, goodPics.length)}장 골랐어요` : "📷 상품 사진 고르기 (5장까지)";
@@ -10786,6 +10814,36 @@ function mnSwap(root) {
           .docs.map(x => ({ id: x.id, ...x.data(), t: ms(x.get("createdAt")) })),
         save: data => updateDoc(doc(db, "biz", auth.currentUser.uid), { ...data, updatedAt: serverTimestamp() }),
         upload: async file => { const z = await sizesSafe(file); return putPhoto(`posts/${auth.currentUser.uid}`, z.u, z.t); },
+        // 상세사진(세로로 긴 사진): 가로 1000px로 줄이고, 폰이 버티도록 세로 3000px씩 잘라 차례로 올리기
+        uploadLong: async (file, onStep) => {
+          const im = await loadImg(file);
+          const W = im.naturalWidth, H = im.naturalHeight;
+          const k = Math.min(1, 1000 / W);
+          const step = Math.max(1, Math.round(3000 / k));
+          const name = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+          const meta = { contentType: "image/jpeg", cacheControl: "public, max-age=31536000" };
+          const urls = [];
+          try {
+            for (let y = 0, i = 0; y < H; y += step, i++) {
+              const sh = Math.min(step, H - y);
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(W * k));
+              c.height = Math.max(1, Math.round(sh * k));
+              const g = c.getContext("2d");
+              g.imageSmoothingQuality = "high";
+              g.fillStyle = "#fff";
+              g.fillRect(0, 0, c.width, c.height);
+              g.drawImage(im, 0, y, W, sh, 0, 0, c.width, c.height);
+              const blob = await jpeg(c, 0.86);
+              free(c);
+              const r = sref(storage, `posts/${auth.currentUser.uid}/${name}_d${i}.jpg`);
+              await uploadBytes(r, blob, meta);
+              urls.push(await getDownloadURL(r));
+              if (onStep) onStep(urls.length);
+            }
+          } finally { URL.revokeObjectURL(im.src); }
+          return urls;
+        },
         addGood: data => addDoc(collection(db, "goods"), { ...data, uid: auth.currentUser.uid, createdAt: serverTimestamp() }),
         editGood: async (id, data) => {
           const old = await getDoc(doc(db, "goods", id));
