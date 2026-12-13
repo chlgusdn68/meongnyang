@@ -4173,6 +4173,59 @@
     .gv-row b { text-align: right; font-weight: 600; }
     .gv-row small { grid-column: 1 / -1; color: #9a9088; font-size: 12px; }
     .gv-note { font-size: 11.5px; color: #a39a91; line-height: 1.55; margin: 10px 2px 4px; text-align: left; }
+    /* 업체 */
+    .sp-art.img { overflow: hidden; background: #f2f4f6; font-size: 40px; }
+    .sp-art.img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sp-art.img.big { border-radius: 24px; }
+    .gd-pics { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 24px; }
+    .gd-pics img { flex: 0 0 100%; aspect-ratio: 1; object-fit: cover; scroll-snap-align: start; border-radius: 24px; }
+    .biz-mini { font-style: normal; font-size: 10.5px; font-weight: 600; color: #2f8f5b; margin-right: 3px; }
+    .sp-new { font-style: normal; color: #2f8f5b; font-size: 11.5px; }
+    .sp-txt .demo-tag { margin-right: 4px; }
+    .biz-badge { display: inline-block; padding: 2px 7px; border-radius: 8px; background: #e7f6ee; color: #2f8f5b; font-size: 11px; font-weight: 600; vertical-align: 1px; }
+    .biz-box h3 { display: flex; align-items: center; gap: 6px; }
+    .biz-name { margin: 6px 0 4px; font-size: 16px; font-weight: 600; }
+    .biz-name small { display: block; margin-top: 2px; color: var(--sub); font-size: 12.5px; font-weight: 400; }
+    .biz-tip { margin: 6px 0; font-size: 12.5px; color: #8a8178; line-height: 1.55; }
+    .biz-tip.warn { color: #d9534f; }
+    .biz-btns { display: flex; gap: 8px; margin: 10px 0 4px; }
+    .biz-btns button { flex: 1 1 0; width: auto; min-width: 0; margin: 0; padding: 11px 8px; border-radius: 14px; background: var(--soft); color: var(--main); font-size: 13.5px; font-weight: 600; }
+    .biz-cta { margin-top: 0; }
+    .biz-add { width: 100%; margin: 0 0 12px; padding: 12px; border-radius: 14px; background: var(--soft); color: var(--main); font-weight: 600; }
+    .biz-agree { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #6f665e; line-height: 1.5; }
+    .biz-agree input { width: auto !important; margin: 2px 0 0 !important; padding: 0 !important; flex: none; }
+    .pe select { width: 100%; margin: 0; padding: 12px 14px; border: 0; border-radius: 14px; background: #f6f2ec; color: var(--ink); font: inherit; font-size: 15px; -webkit-appearance: none; appearance: none; }
+    :is(#bizApplyForm, #bizEditForm, #goodForm) input:not([type=checkbox]):not([type=file]) { background: #f6f2ec; border-radius: 14px; }
+    .good-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .good-pic { display: block; padding: 18px 14px; border-radius: 14px; border: 1.5px dashed #e2d6c9; background: #fbf8f4; text-align: center; color: var(--main); font-size: 14px; cursor: pointer; }
+    .gd-note { margin: 14px 0 6px; padding: 10px 12px; border-radius: 12px; background: #faf6f1; font-size: 12px; color: #8a8178; line-height: 1.5; }
+    .gd-own { display: flex; gap: 8px; margin: 10px 0; }
+    .gd-own button { flex: 1 1 0; width: auto; margin: 0; padding: 10px; border-radius: 12px; background: #f6f2ec; color: var(--ink); font-size: 13.5px; }
+    .gd-own button.warn { color: #d9534f; }
+    .bz-info { display: grid; gap: 2px; margin: 12px 0; padding: 8px 14px; border-radius: 18px; background: var(--card, #fff); }
+    .bz-info > div, .bz-info > a { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: var(--ink); text-decoration: none; }
+    .bz-info em { margin-left: auto; font-style: normal; color: var(--main); font-size: 13px; font-weight: 600; }
+    .bz-perk { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; margin: 0 0 12px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #fff3e8, #ffe3d3); text-align: left; color: var(--ink); }
+    .bz-perk span { grid-column: 1; font-size: 12px; color: #c4654d; font-weight: 600; }
+    .bz-perk b { grid-column: 1; font-size: 15.5px; font-weight: 600; }
+    .bz-perk em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 13px; color: var(--main); font-weight: 600; }
+    .perk-sub { color: var(--sub); font-size: 12px; }
+    .perk-scroll { padding-bottom: 6px; }
+    .perk-card { flex: 0 0 168px; width: 168px; margin: 0; padding: 14px; border-radius: 20px; background: linear-gradient(160deg, #fff7ef, #ffe9dc); text-align: left; color: var(--ink); display: grid; gap: 3px; align-content: start; }
+    .perk-ico { font-size: 26px; margin-bottom: 4px; }
+    .perk-card small { color: #a2958a; font-size: 11.5px; }
+    .perk-card b { font-size: 15px; font-weight: 600; }
+    .perk-card em { font-style: normal; font-size: 13px; color: #c4654d; line-height: 1.4; }
+    .coupon { margin: 6px 0 10px; padding: 22px 18px; border-radius: 24px; background: linear-gradient(160deg, #fff3e8, #ffdccb); text-align: center; border: 2px dashed #f0b79f; }
+    .coupon > small { color: #c4654d; font-size: 12.5px; font-weight: 600; }
+    .cp-biz { display: block; margin: 6px 0 2px; font-size: 20px; font-weight: 700; }
+    .cp-perk { margin: 8px 0 14px; font-size: 17px; color: #a8503c; font-weight: 600; }
+    .cp-who { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(255, 255, 255, .75); text-align: left; }
+    .coupon .cp-who .ava { width: 36px !important; height: 36px !important; min-width: 0; border: 0; margin: 0; flex: none; }
+    .cp-who b { display: block; font-size: 14px; }
+    .cp-who small { color: var(--sub); font-size: 11.5px; }
+    .cp-time { margin: 12px 0 2px; font-size: 22px; font-weight: 700; letter-spacing: .5px; color: var(--ink); }
+    .cp-tip { margin: 0; font-size: 12.5px; color: #8a8178; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -5256,6 +5309,8 @@ function mnSwap(root) {
             ${p.photo ? '<button type="button" class="my-photo-del" data-ava-photo-del="1">사진 지우고 이모지로 돌아가기</button>' : ""}
           </div>
 
+          ${bizBox()}
+
           <div class="my-card">
             <h3>🐾 우리 아이</h3>
             ${petChips(p.pets || [], true)}
@@ -5377,7 +5432,8 @@ function mnSwap(root) {
     async function openAdmin() {
       openPanel('<b class="sheet-title">🛡️ 관리자</b><p class="sheet-sub">불러오는 중…</p>');
       try {
-        const { reports, bans } = await app.admin.load();
+        const [{ reports, bans }, apps] = await Promise.all([app.admin.load(), app.biz ? app.biz.applies().catch(() => []) : []]);
+        bizApps = apps;
         const kindName = { used: "중고", pets: "유기펫", chat: "수다방", dm: "1:1 채팅" };
         openPanel(`
           <b class="sheet-title">🛡️ 신고 목록 (${reports.length})</b>
@@ -5398,6 +5454,7 @@ function mnSwap(root) {
               <p>${esc(b.reason || "")} · ${esc(b.when)}</p>
               <div class="row-btns"><button type="button" data-unban="${esc(b.id)}">정지 풀기</button></div>
             </div>`).join("")}
+          ${bizAdminHTML()}
           <div class="menu-list"><button type="button" class="cancel" data-sheet-close="1">닫기</button></div>`);
       } catch (err) {
         console.warn("관리자 목록 실패:", err);
@@ -6462,7 +6519,7 @@ function mnSwap(root) {
       ["p30", "s6", "건강·영양", "all", "👁️", "눈 건강 영양제 60정", 26900, 0, 4.4, 391, 0, "루테인과 빌베리로 눈 건강을 도와요."]
     ];
     const PRODS = P.map(([id, s, cat, pet, ico, name, price, off, star, rev, free, desc]) =>
-      ({ id, s, cat, pet, ico, name, price, off, star, rev, free: !!free, desc, sale: Math.round(price * (1 - off / 100) / 100) * 100 }));
+      ({ id, s, cat, pet, ico, name, price, off, star, rev, free: !!free, desc, demo: true, sale: Math.round(price * (1 - off / 100) / 100) * 100 }));
     const prodOf = id => PRODS.find(x => x.id === id);
     const won = n => n.toLocaleString("ko-KR") + "원";
 
@@ -6491,6 +6548,7 @@ function mnSwap(root) {
 
     const stars = v => `<span class="stars">★</span> ${v.toFixed(1)}`;
     const prodArt = (p, big) => {
+      if (p.real) return `<span class="sp-art img${big ? " big" : ""}">${p.img ? `<img src="${esc(big ? p.big || p.img : p.img)}" alt="" loading="lazy">` : "🛍️"}</span>`;
       const c = SELLERS[p.s].c;
       return `<span class="sp-art${big ? " big" : ""}" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${p.ico}</span>`;
     };
@@ -6498,10 +6556,10 @@ function mnSwap(root) {
       <button type="button" class="sp-card" data-prod="${p.id}">
         <span class="sp-img">${prodArt(p)}${heart("store", p.id)}</span>
         <span class="sp-txt">
-          <small>${esc(SELLERS[p.s].name)}</small>
+          <small>${p.demo ? '<i class="demo-tag">예시</i>' : '<i class="biz-mini">✓</i>'}${esc(SELLERS[p.s].name)}</small>
           <b>${esc(p.name)}</b>
           <span class="sp-price">${p.off ? `<em>${p.off}%</em>` : ""}${won(p.sale)}</span>
-          <span class="sp-meta">${stars(p.star)} <i>(${p.rev.toLocaleString("ko-KR")})</i>${p.free ? '<span class="sp-free">무료배송</span>' : ""}</span>
+          <span class="sp-meta">${p.rev ? `${stars(p.star)} <i>(${p.rev.toLocaleString("ko-KR")})</i>` : '<i class="sp-new">새 상품</i>'}${p.free ? '<span class="sp-free">무료배송</span>' : ""}</span>
         </span>
       </button>`;
 
@@ -6523,12 +6581,14 @@ function mnSwap(root) {
         rev: (a, b) => b.rev - a.rev,
         star: (a, b) => b.star - a.star || b.rev - a.rev
       };
-      return rows.sort(by[shop.sort] || by.rec);
+      const f = by[shop.sort] || by.rec;
+      return rows.sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0) || (a.real && b.real && shop.sort === "rec" ? b.t - a.t : f(a, b)));
     }
 
     function openShop(view) {
       shop = shop || { stack: [], q: "", cat: "", pet: "", sort: "rec", free: false };
       shop.stack.push(view || { v: "list" });
+      bizLoad();
       document.body.classList.add("in-post");
       renderShop(true);
     }
@@ -6558,7 +6618,8 @@ function mnSwap(root) {
         html = `
           <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">멍냥스토어</span><span class="pd-ic"></span></div>
           <div class="sh-in">
-            <p class="sh-note">🛒 업체가 직접 파는 <b>새 상품</b>이에요 · 지금은 입점 준비 중이라 <b>예시 상품</b>이 보여요</p>
+            <p class="sh-note">🛒 인증 업체가 직접 파는 <b>새 상품</b>이에요${PRODS.some(p => p.real) ? " · <b>예시</b> 표시가 있는 건 보기용 상품이에요" : " · 지금은 입점 준비 중이라 <b>예시 상품</b>이 보여요"}</p>
+            ${myBiz() ? '<button type="button" class="biz-add" data-good-new="1">＋ 우리 업체 상품 올리기</button>' : ""}
             <form class="search" id="shopSearch" role="search"><span>🔍</span>
               <input id="sq" value="${esc(shop.q)}" placeholder="사료, 간식, 하네스 찾기" autocomplete="off" enterkeyhint="search">
               ${shop.q ? '<button type="button" class="clear" data-sq-clear="1" aria-label="지우기">✕</button>' : ""}
@@ -6572,8 +6633,42 @@ function mnSwap(root) {
             <div class="row sh-count"><p class="list-title">상품 ${rows.length}개</p>${storeColsBtns()}</div>
             ${rows.length ? prodGrid(rows) : '<p class="empty">찾는 상품이 없어요. 다른 말로 찾아보세요.</p>'}
           </div>`;
+      } else if (cur0.v === "prod" && prodOf(cur0.id) && prodOf(cur0.id).real) {
+        const p = prodOf(cur0.id);
+        const s = SELLERS[p.s];
+        const mine = p.uid === myUid();
+        const pics = p.photos.length ? p.photos : [];
+        html = `
+          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">${esc(p.name)}</span><span class="pd-ic"></span></div>
+          <div class="pd-photo">${pics.length > 1
+            ? `<div class="gd-pics">${pics.map(x => `<img src="${esc(x.u)}" alt="" loading="lazy">`).join("")}</div>`
+            : prodArt(p, true)}</div>
+          <button type="button" class="pd-prof sp-seller" data-seller="${p.s}">
+            <span class="pd-ava" style="background:linear-gradient(145deg,${s.c[0]},${s.c[1]})">${s.ico}</span>
+            <span class="pd-who"><b>${esc(s.name)} <i class="biz-mini">✓ 인증 업체</i></b><small>${esc(s.about)}</small></span>
+            <span class="pd-tag">업체 보기 ›</span>
+          </button>
+          <div class="pd-main">
+            <span class="pd-chip">${esc(p.cat)} · ${p.pet === "dog" ? "강아지" : p.pet === "cat" ? "고양이" : "강아지·고양이"}</span>
+            <h1 class="pd-title">${esc(p.name)}</h1>
+            <p class="pd-price">${p.off ? `<em class="sp-off">${p.off}%</em> ` : ""}${won(p.sale)}${p.off ? ` <s class="sp-was">${won(p.price)}</s>` : ""}</p>
+            <div class="pd-info">
+              <div><span>배송</span><b>${p.free ? "무료배송" : "업체 페이지에서 확인"}</b></div>
+              <div><span>판매</span><b>${esc(s.name)}</b></div>
+              ${s.b.phone ? `<div><span>문의</span><b>${esc(s.b.phone)}</b></div>` : ""}
+            </div>
+            <h3 class="sp-h">상품 설명</h3>
+            <p class="pd-text" style="margin-top:8px">${esc(p.desc || "설명이 없어요.")}</p>
+            <p class="gd-note">결제·배송·환불은 <b>${esc(s.name)}</b>이(가) 직접 해요. 멍냥마을은 판매 당사자가 아니에요.</p>
+            ${mine || me.admin ? `<div class="gd-own">${mine ? `<button type="button" data-good-edit="${p.id}">✏️ 고치기</button>` : ""}<button type="button" class="warn" data-good-del="${p.id}">🗑️ 지우기</button></div>` : ""}
+          </div>
+          <div class="pd-bar sp-bar">
+            ${heart("store", p.id, true)}
+            <button type="button" class="pd-btn" data-buy="${p.id}">${p.link ? "구매하러 가기" : s.b.phone ? "전화로 문의" : "업체 보기"}</button>
+          </div>`;
       } else if (cur0.v === "prod") {
         const p = prodOf(cur0.id);
+        if (!p) { shop.stack.pop(); return shop.stack.length ? renderShop(true) : closeShop(); }
         const s = SELLERS[p.s];
         const rv = reviewsOf(p);
         html = `
@@ -6604,8 +6699,33 @@ function mnSwap(root) {
             ${heart("store", p.id, true)}
             <button type="button" class="pd-btn" data-buy="${p.id}">구매하기</button>
           </div>`;
+      } else if (cur0.v === "seller" && SELLERS[cur0.id] && SELLERS[cur0.id].real) {
+        const s = SELLERS[cur0.id], b = s.b;
+        const rows = PRODS.filter(p => p.s === cur0.id);
+        const mine = b.uid === myUid();
+        html = `
+          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">${esc(s.name)}</span><span class="pd-ic"></span></div>
+          <div class="sh-in">
+            <div class="sl-head" style="background:linear-gradient(145deg,${s.c[0]},${s.c[1]})">
+              <span class="sl-ico">${s.ico}</span>
+              <b>${esc(s.name)}</b>
+              <p><span class="biz-badge">✓ 인증 업체</span> ${esc(b.cat)}</p>
+              ${b.about ? `<p>${esc(b.about)}</p>` : ""}
+            </div>
+            <div class="bz-info">
+              ${b.addr ? `<div><span>📍</span>${esc(b.addr)}</div>` : ""}
+              ${b.hours ? `<div><span>🕒</span>${esc(b.hours)}</div>` : ""}
+              ${b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ""))}"><span>📱</span>${esc(b.phone)} <em>전화하기</em></a>` : ""}
+              ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener nofollow"><span>🔗</span>업체 홈페이지 <em>열기</em></a>` : ""}
+            </div>
+            ${b.perk ? `<button type="button" class="bz-perk" data-coupon="${esc(b.id)}"><span>🎁 이웃 혜택</span><b>${esc(b.perk)}</b><em>쿠폰 보기 ›</em></button>` : ""}
+            ${mine ? `<div class="biz-btns"><button type="button" data-good-new="1">＋ 상품 올리기</button><button type="button" data-biz-edit="1">✏️ 정보·혜택 고치기</button></div>` : ""}
+            ${me.admin ? `<div class="gd-own"><button type="button" class="warn" data-biz-drop="${esc(b.id)}">관리자: 업체 내리기</button></div>` : ""}
+            ${rows.length ? `<div class="row sh-count"><p class="list-title">이 업체의 상품 ${rows.length}개</p>${storeColsBtns()}</div>${prodGrid(rows)}` : '<p class="empty">아직 올린 상품이 없어요.</p>'}
+          </div>`;
       } else if (cur0.v === "seller") {
         const s = SELLERS[cur0.id];
+        if (!s) { shop.stack.pop(); return shop.stack.length ? renderShop(true) : closeShop(); }
         const rows = PRODS.filter(p => p.s === cur0.id);
         const avg = rows.reduce((a, p) => a + p.star, 0) / rows.length;
         const rev = rows.reduce((a, p) => a + p.rev, 0);
@@ -6628,7 +6748,7 @@ function mnSwap(root) {
     }
 
     // 홈에 보일 스토어 상품 (추천순 앞쪽)
-    const homeProds = () => [...PRODS].sort((a, b) => b.rev * b.star - a.rev * a.star).slice(0, 12);
+    const homeProds = () => [...PRODS].sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0) || (a.real ? b.t - a.t : b.rev * b.star - a.rev * a.star)).slice(0, 12);
 
     // ===== 찜 =====
     // 회원은 서버에 (어느 기기에서나), 둘러보기는 이 기기에만
@@ -6645,7 +6765,8 @@ function mnSwap(root) {
     function wishSnap(kind, id) {
       if (kind === "store") {
         const p = prodOf(id);
-        return { kind, id, title: p.name, price: won(p.sale), ico: p.ico, t: Date.now() };
+        if (!p) return null;
+        return { kind, id, title: p.name, price: won(p.sale), ico: p.ico, img: p.img || "", t: Date.now() };
       }
       const x = findRow(kind, id);
       if (!x) return null;
@@ -6794,7 +6915,7 @@ function mnSwap(root) {
     }
 
     function homeView() {
-      return `${townStart()}${lostRow()}
+      return `${townStart()}${lostRow()}${perkRow()}
         <div class="store-head">
           <h2>멍냥스토어<span class="store-tag">새상품</span></h2>
           <p class="sub-line">업체가 직접 파는 새 반려용품이에요</p>
@@ -8476,6 +8597,288 @@ function mnSwap(root) {
         <small>${rv.length ? `거래 후기 ${rv.length}개로 쌓인 온도예요` : "처음엔 모두 36.5°C로 시작해요"}</small></div>`;
     }
 
+    // ===== 업체: 입점 신청 · 인증 업체 · 스토어 상품 · 동네 혜택 =====
+    // 사장님은 평소 계정 그대로, 승인되면 "인증 업체"가 붙어요. 상품·혜택은 업체명으로만 보여요 (닉네임 안 보임)
+    const BIZ_CATS = ["동물병원", "미용", "애견카페", "호텔·유치원", "훈련", "용품점", "수제간식", "기타"];
+    const BIZ_COLORS = [["#fff1e6", "#ffd9c2"], ["#f3ecff", "#dccff7"], ["#e9f6ee", "#cbe9d6"], ["#e8f3fb", "#cde3f4"], ["#fff6e3", "#f8e3b8"], ["#eef4ff", "#d6e2fb"]];
+    let bizAll = [], bizAt = 0, bizBusy = 0, myApply;   // myApply: undefined=아직 모름, null=신청 안 함
+    let goodPics = null;                                      // 상품 올리기에서 고른 사진 파일
+    const bizOf = uid => bizAll.find(b => b.uid === uid || b.id === uid);
+    const myBiz = () => member() ? bizOf(myUid()) : null;
+    const bizIco = cat => ({ 동물병원: "🏥", 미용: "✂️", 애견카페: "☕", "호텔·유치원": "🏨", 훈련: "🦮", 용품점: "🛍️", 수제간식: "🦴" })[cat] || "🏪";
+
+    function bizLoad(force) {
+      if (!app.biz || Date.now() - bizBusy < 15000 || (!force && Date.now() - bizAt < 5 * 60000)) return;
+      bizBusy = Date.now();
+      Promise.all([app.biz.list(), app.biz.goods()]).then(([bs, gs]) => {
+        bizAll = bs;
+        bizAt = Date.now();
+        Object.keys(SELLERS).filter(k => k.startsWith("b_")).forEach(k => delete SELLERS[k]);
+        bs.forEach((b, i) => {
+          SELLERS["b_" + b.id] = { name: b.name, ico: bizIco(b.cat), c: BIZ_COLORS[i % BIZ_COLORS.length], about: b.about || b.cat, real: true, b };
+        });
+        for (let i = PRODS.length - 1; i >= 0; i--) if (PRODS[i].real) PRODS.splice(i, 1);
+        const real = gs.filter(g => SELLERS["b_" + g.uid]).map(g => {
+          const ph = (g.photos || [])[0] || null;
+          return {
+            id: "g_" + g.id, gid: g.id, uid: g.uid, s: "b_" + g.uid, cat: g.cat, pet: g.pet, ico: "🛍️",
+            img: ph ? (ph.t || ph.u) : "", big: ph ? ph.u : "", photos: g.photos || [],
+            name: g.name, price: g.price, off: g.off || 0, sale: Math.round(g.price * (1 - (g.off || 0) / 100) / 10) * 10,
+            star: 0, rev: 0, free: !!g.free, desc: g.desc || "", link: g.link || "", real: true, t: g.t
+          };
+        });
+        PRODS.unshift(...real);
+        if (shop) renderShop(); else if (cur === "🏠 홈") draw();
+        if (myOpen) renderMy();
+      }).catch(e => { console.warn("업체 불러오기 실패:", e); bizAt = 0; }).finally(() => { bizBusy = 0; });
+    }
+
+    // 홈: 우리 동네 혜택
+    function perkRow() {
+      bizLoad();
+      const gu = myGu();
+      const rows = bizAll.filter(b => b.perk).sort((a, b) => ((b.town || "").startsWith(gu) ? 1 : 0) - ((a.town || "").startsWith(gu) ? 1 : 0));
+      if (!rows.length) return "";
+      return `
+        <div class="row"><h2>우리 동네 혜택</h2><small class="perk-sub">멍냥마을 이웃만</small></div>
+        <div class="h-scroll perk-scroll">${rows.slice(0, 12).map(b => `
+          <button type="button" class="perk-card" data-seller="b_${esc(b.id)}">
+            <span class="perk-ico">${bizIco(b.cat)}</span>
+            <small>${esc(b.cat)} · ${esc((b.town || "").split(" ")[0])}</small>
+            <b>${esc(b.name)}</b>
+            <em>🎁 ${esc(b.perk)}</em>
+          </button>`).join("")}</div>`;
+    }
+
+    // 나의 멍냥: 내 업체 칸
+    function bizBox() {
+      bizLoad();
+      if (myApply === undefined && app.biz) {
+        myApply = null;
+        app.biz.myApply().then(a => { myApply = a; if (myOpen) renderMy(); }).catch(() => {});
+      }
+      const b = myBiz();
+      if (b) return `
+        <div class="my-card biz-box">
+          <h3>🏪 내 업체 <span class="biz-badge">✓ 인증 업체</span></h3>
+          <p class="biz-name">${esc(b.name)}<small>${esc(b.cat)} · ${esc(b.addr || "")}</small></p>
+          <p class="biz-tip">스토어 상품과 혜택은 닉네임 대신 <b>업체명</b>으로만 보여요.</p>
+          <div class="biz-btns">
+            <button type="button" data-good-new="1">＋ 상품 올리기</button>
+            <button type="button" data-biz-edit="1">✏️ 정보·혜택 고치기</button>
+          </div>
+          <button type="button" class="my-row" data-seller="b_${esc(b.id)}">이웃에게 보이는 업체 페이지 보기 ›</button>
+        </div>`;
+      const a = myApply;
+      if (a && a.state === "wait") return `
+        <div class="my-card biz-box"><h3>🏪 업체 입점 신청</h3>
+          <p class="biz-tip"><b>${esc(a.name)}</b> 신청을 확인하고 있어요. 보통 1~2일 걸리고, 결과는 알림으로 알려 드려요.</p>
+          <button type="button" class="my-row" data-biz-apply="1">신청 내용 고치기 ›</button></div>`;
+      if (a && a.state === "no") return `
+        <div class="my-card biz-box"><h3>🏪 업체 입점 신청</h3>
+          <p class="biz-tip warn">신청을 다시 확인해 주세요.${a.note ? `<br>사유: ${esc(a.note)}` : ""}</p>
+          <button type="button" class="my-row" data-biz-apply="1">다시 신청하기 ›</button></div>`;
+      return `<button type="button" class="my-prof biz-cta" data-biz-apply="1">🏪 사장님이세요? 업체 무료 등록 신청하기 ›</button>`;
+    }
+
+    function openBizApply() {
+      if (!member()) return openGate("welcome", "업체 등록은 회원만 할 수 있어요 🐾");
+      if (!needTown("업체를 등록하려면")) return;
+      const a = myApply || {};
+      openPanel(`
+        <form id="bizApplyForm" class="pe">
+          <b class="sheet-title">🏪 업체 입점 신청</b>
+          <p class="sheet-sub">무료예요. 확인 후 "인증 업체"가 되면 스토어에 상품을 올리고 동네 혜택을 걸 수 있어요.</p>
+          <input name="name" maxlength="20" placeholder="상호 (가게 이름)" value="${esc(a.name || "")}" autocomplete="organization">
+          <select name="cat" aria-label="업종">${BIZ_CATS.map(c => `<option ${a.cat === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <input name="addr" maxlength="80" placeholder="가게 주소" value="${esc(a.addr || "")}">
+          <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호" value="${esc(a.phone || "")}">
+          <input name="bizNo" maxlength="12" inputmode="numeric" placeholder="사업자등록번호 10자리 (공개 안 됨)" value="${esc(a.bizNo || "")}">
+          <textarea name="about" maxlength="200" placeholder="가게 소개 (예: 소형견 전문 미용, 예약제로 운영해요)">${esc(a.about || "")}</textarea>
+          <label class="biz-agree"><input type="checkbox" name="ok" value="1"> <span>상품 판매·배송·환불과 혜택 제공은 업체가 직접 책임지며, 멍냥마을은 판매 당사자가 아님을 확인해요. 사업자등록번호는 확인용으로만 쓰여요.</span></label>
+          <button type="submit" class="rv-send">신청하기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </form>`);
+    }
+
+    function openBizEdit() {
+      const b = myBiz();
+      if (!b) return;
+      openPanel(`
+        <form id="bizEditForm" class="pe">
+          <b class="sheet-title">✏️ ${esc(b.name)}</b>
+          <p class="sheet-sub">상호·업종·주소를 바꾸려면 입점 신청을 다시 해 주세요.</p>
+          <textarea name="about" maxlength="200" placeholder="가게 소개">${esc(b.about || "")}</textarea>
+          <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호" value="${esc(b.phone || "")}">
+          <input name="hours" maxlength="40" placeholder="영업시간 (예: 매일 10시~20시, 화요일 휴무)" value="${esc(b.hours || "")}">
+          <input name="link" maxlength="300" inputmode="url" placeholder="가게 홈페이지·스마트스토어 주소 (https://…)" value="${esc(b.link || "")}">
+          <input name="perk" maxlength="60" placeholder="🎁 이웃 혜택 (예: 첫 미용 10% 할인)" value="${esc(b.perk || "")}">
+          <p class="biz-tip">혜택을 적으면 홈의 "우리 동네 혜택"에 나와요. 이웃이 가게에서 멍냥마을 쿠폰 화면을 보여 주면 혜택을 주시면 돼요.</p>
+          <button type="submit" class="rv-send">저장하기</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </form>`);
+    }
+
+    function openGoodForm(pid) {
+      const b = myBiz();
+      if (!b) return toast("인증 업체만 상품을 올릴 수 있어요.");
+      const p = pid ? prodOf(pid) : null;
+      goodPics = null;
+      openPanel(`
+        <form id="goodForm" class="pe" data-gid="${p ? esc(p.gid) : ""}">
+          <b class="sheet-title">${p ? "상품 고치기" : "＋ 상품 올리기"}</b>
+          <p class="sheet-sub">이웃에게는 <b>${esc(b.name)}</b> 이름으로만 보여요.</p>
+          <label class="good-pic"><input type="file" name="pics" accept="image/*" multiple hidden><span id="goodPicT">${p && p.photos.length ? `📷 사진 ${p.photos.length}장 (바꾸려면 누르세요)` : "📷 상품 사진 고르기 (5장까지)"}</span></label>
+          <input name="name" maxlength="40" placeholder="상품 이름" value="${esc(p ? p.name : "")}">
+          <div class="good-two">
+            <select name="cat" aria-label="분류">${CATS.map(c => `<option ${p && p.cat === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+            <select name="pet" aria-label="대상">${[["all", "강아지·고양이"], ["dog", "강아지"], ["cat", "고양이"]].map(([k, t]) => `<option value="${k}" ${p && p.pet === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+          </div>
+          <div class="good-two">
+            <input name="price" inputmode="numeric" maxlength="9" placeholder="정가 (원)" value="${p ? p.price : ""}">
+            <input name="off" inputmode="numeric" maxlength="2" placeholder="할인 % (선택)" value="${p && p.off ? p.off : ""}">
+          </div>
+          <label class="biz-agree"><input type="checkbox" name="free" value="1" ${p && p.free ? "checked" : ""}> <span>무료배송</span></label>
+          <input name="link" maxlength="300" inputmode="url" placeholder="구매 주소 (스마트스토어 등 https://…)" value="${esc(p ? p.link : b.link || "")}">
+          <textarea name="desc" maxlength="1000" placeholder="상품 설명">${esc(p ? p.desc : "")}</textarea>
+          <p class="biz-tip">결제·배송은 구매 주소(업체 페이지)에서 해요. 주소가 없으면 "전화로 문의"가 보여요.</p>
+          <button type="submit" class="rv-send">${p ? "저장하기" : "올리기"}</button>
+          <button type="button" class="cancel" data-sheet-close="1">취소</button>
+        </form>`);
+    }
+
+    // 쿠폰: 가게에서 보여 주는 화면
+    function openCoupon(uid) {
+      const b = bizOf(uid);
+      if (!b || !b.perk) return;
+      if (!member()) return openGate("welcome", "동네 혜택은 멍냥마을 이웃만 받을 수 있어요 🐾");
+      const now = new Date();
+      openPanel(`
+        <div class="coupon">
+          <small>멍냥마을 이웃 혜택</small>
+          <b class="cp-biz">${esc(b.name)}</b>
+          <p class="cp-perk">🎁 ${esc(b.perk)}</p>
+          <div class="cp-who"><span class="ava">${av(me.profile.ava, me.profile.photo)}</span><span><b>${esc(me.profile.nick)}</b><small>${esc(myTown() || "")}</small></span></div>
+          <p class="cp-time">${now.getMonth() + 1}월 ${now.getDate()}일 ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</p>
+          <p class="cp-tip">가게에서 이 화면을 보여 주세요</p>
+        </div>
+        <button type="button" class="cancel" data-sheet-close="1">닫기</button>`);
+    }
+
+    function bizClick(ds, btn) {
+      if (ds.bizApply) { openBizApply(); return true; }
+      if (ds.bizEdit) { openBizEdit(); return true; }
+      if (ds.goodNew) { openGoodForm(); return true; }
+      if (ds.goodEdit) { openGoodForm(ds.goodEdit); return true; }
+      if (ds.coupon) { openCoupon(ds.coupon); return true; }
+      if (ds.goodDel) {
+        const p = prodOf(ds.goodDel);
+        if (!p || !confirm(`"${p.name}" 상품을 지울까요?`)) return true;
+        app.biz.delGood(p.gid).then(() => { toast("상품을 지웠어요."); shopBack(); bizLoad(true); })
+          .catch(err => toast("지우지 못했어요. (" + (err.code || err.message) + ")"));
+        return true;
+      }
+      if (ds.bizOk || ds.bizNo) {
+        const a = (bizApps || []).find(x => x.uid === (ds.bizOk || ds.bizNo));
+        if (!a) return true;
+        let job;
+        if (ds.bizOk) job = app.biz.approve(a);
+        else {
+          const note = prompt("반려 사유를 적어 주세요 (사장님에게 알림으로 가요)", "사업자등록번호를 확인할 수 없어요");
+          if (note == null) return true;
+          job = app.biz.reject(a.uid, note);
+        }
+        btn.disabled = true;
+        job.then(() => { toast(ds.bizOk ? "승인했어요. 인증 업체가 됐어요." : "반려했어요."); bizLoad(true); openAdmin(); })
+          .catch(err => { btn.disabled = false; toast("처리하지 못했어요. (" + (err.code || err.message) + ")"); });
+        return true;
+      }
+      if (ds.bizDrop) {
+        const b = bizOf(ds.bizDrop);
+        if (!b || !confirm(`"${b.name}" 업체를 내릴까요?\n업체 페이지와 상품이 더 이상 보이지 않아요.`)) return true;
+        app.biz.drop(b.id).then(() => { toast("업체를 내렸어요."); closeShop(); bizLoad(true); })
+          .catch(err => toast("내리지 못했어요. (" + (err.code || err.message) + ")"));
+        return true;
+      }
+      return false;
+    }
+
+    // 관리자: 입점 신청 목록
+    let bizApps = [];
+    function bizAdminHTML() {
+      return `<b class="sheet-title" style="margin-top:22px">🏪 업체 입점 신청 (${bizApps.length})</b>
+        ${bizApps.length ? bizApps.map(a => `
+          <div class="rep">
+            <b>${esc(a.name)} · ${esc(a.cat)}</b>
+            <p>${esc(a.addr)}<br>☎ ${esc(a.phone)} · 사업자 ${esc(a.bizNo.replace(/^(\d{3})(\d{2})(\d{5})$/, "$1-$2-$3"))}<br>신청자 동네: ${esc(a.town || "-")} · ${esc(a.when)}${a.about ? `<br>“${esc(a.about)}”` : ""}</p>
+            <div class="row-btns">
+              <button type="button" data-biz-ok="${esc(a.uid)}">승인</button>
+              <button type="button" class="warn" data-biz-no="${esc(a.uid)}">반려</button>
+            </div>
+          </div>`).join("") : '<p class="empty">새 신청이 없어요.</p>'}
+        <p class="biz-tip">사업자등록번호는 국세청 홈택스 "사업자등록상태 조회"에서 확인할 수 있어요.</p>`;
+    }
+
+    async function bizSubmit(form, f) {
+      const id = form.getAttribute("id");
+      const b = form.querySelector('[type="submit"]');
+      const val = k => String(f.get(k) || "").trim();
+      const fail = err => { b.disabled = false; console.warn(err); toast("저장하지 못했어요. (" + String(err.code || err.message || "").replace(/^firestore\//, "") + ")"); };
+      const okLink = l => !l || /^https:\/\/\S+$/.test(l);
+      if (id === "bizApplyForm") {
+        const data = { name: val("name"), cat: val("cat"), addr: val("addr"), phone: val("phone"), bizNo: val("bizNo").replace(/\D/g, ""), about: val("about"), town: myTown() };
+        if (data.name.length < 2) return toast("상호를 적어 주세요.");
+        if (!data.addr) return toast("가게 주소를 적어 주세요.");
+        if (!data.phone) return toast("가게 전화번호를 적어 주세요.");
+        if (data.bizNo.length !== 10) return toast("사업자등록번호 10자리를 적어 주세요.");
+        if (!f.get("ok")) return toast("안내를 읽고 확인에 체크해 주세요.");
+        b.disabled = true;
+        try { await app.biz.apply(data); myApply = { ...data, state: "wait" }; closeSheet(); toast("신청했어요! 확인 후 알림으로 알려 드릴게요 🏪"); if (myOpen) renderMy(); }
+        catch (err) { fail(err); }
+        return true;
+      }
+      if (id === "bizEditForm") {
+        const data = { about: val("about"), phone: val("phone"), hours: val("hours"), link: val("link"), perk: val("perk") };
+        if (!okLink(data.link)) return toast("주소는 https:// 로 시작해야 해요.");
+        b.disabled = true;
+        try { await app.biz.save(data); closeSheet(); toast("저장했어요."); bizLoad(true); }
+        catch (err) { fail(err); }
+        return true;
+      }
+      if (id === "goodForm") {
+        const biz = myBiz();
+        const gid = form.dataset.gid;
+        const old = gid ? prodOf("g_" + gid) : null;
+        const price = parseInt(val("price").replace(/\D/g, ""), 10);
+        const off = parseInt(val("off").replace(/\D/g, "") || "0", 10);
+        const data = { biz: biz ? biz.name : "", name: val("name"), cat: val("cat"), pet: val("pet"), price, off, free: !!f.get("free"), link: val("link"), desc: val("desc") };
+        if (!biz) return toast("인증 업체만 올릴 수 있어요.");
+        if (!data.name) return toast("상품 이름을 적어 주세요.");
+        if (!Number.isFinite(price) || price <= 0) return toast("가격을 숫자로 적어 주세요.");
+        if (off < 0 || off > 90) return toast("할인은 0~90% 사이로 적어 주세요.");
+        if (!okLink(data.link)) return toast("구매 주소는 https:// 로 시작해야 해요.");
+        if (!goodPics && !(old && old.photos.length)) return toast("상품 사진을 한 장 이상 골라 주세요.");
+        b.disabled = true;
+        b.textContent = "올리는 중…";
+        try {
+          data.photos = goodPics ? await Promise.all([...goodPics].slice(0, 5).map(x => app.biz.upload(x))) : old.photos;
+          if (gid) await app.biz.editGood(gid, data); else await app.biz.addGood(data);
+          closeSheet();
+          goodPics = null;
+          toast(gid ? "상품을 고쳤어요." : "상품을 올렸어요! 스토어에 업체명으로 보여요 🛍️");
+          bizLoad(true);
+        } catch (err) { b.textContent = gid ? "저장하기" : "올리기"; fail(err); }
+        return true;
+      }
+      return false;
+    }
+
+    document.addEventListener("change", e => {
+      if (e.target.name !== "pics" || !e.target.closest("#goodForm")) return;
+      goodPics = e.target.files && e.target.files.length ? e.target.files : null;
+      $("goodPicT").textContent = goodPics ? `📷 사진 ${Math.min(5, goodPics.length)}장 골랐어요` : "📷 상품 사진 고르기 (5장까지)";
+    });
+
     // ===== 멍냥마을의 기부 약속 =====
     const GIVE_RATE = 5;          // 순이익의 몇 %
     const GIVE_LOG = [];          // 기부 내역 { ym: "2027-01", amt: 0, to: "", note: "" } (매달 여기에 추가)
@@ -8839,6 +9242,7 @@ function mnSwap(root) {
       if (ds.welcome) { closeMy(); openWelcome(); }
       if (srClick(ds)) return;
       if (pushPrefClick(ds)) return;
+      if (bizClick(ds, btn)) return;
       if (ds.give) { openGive(); return; }
       if (ds.unhide && app.posts && app.posts.unhide) {
         const [k, ...r] = ds.unhide.split(":");
@@ -9015,7 +9419,14 @@ function mnSwap(root) {
       if (ds.sfPet !== undefined && shop) { shop.pet = ds.sfPet; renderShop(false); }
       if (ds.sfFree && shop) { shop.free = !shop.free; renderShop(false); }
       if (ds.sqClear && shop) { shop.q = ""; renderShop(false); }
-      if (ds.buy) toast("지금은 업체 입점을 준비 중이라 구매할 수 없어요. 곧 열려요! 🛒");
+      if (ds.buy) {
+        const p = prodOf(ds.buy);
+        const sb = p && p.real ? SELLERS[p.s].b : null;
+        if (!sb) toast("예시 상품이라 구매할 수 없어요. 인증 업체의 상품을 둘러보세요! 🛒");
+        else if (p.link) window.open(p.link, "_blank", "noopener");
+        else if (sb.phone) location.href = "tel:" + sb.phone.replace(/[^\d+]/g, "");
+        else openShop({ v: "seller", id: p.s });
+      }
       // 마켓·유기펫 필터
       if (ds.mfSt !== undefined) { mf.st = ds.mfSt; draw(); }
       if (ds.pfSp !== undefined) { pf.sp = ds.pfSp; draw(); }
@@ -9456,6 +9867,8 @@ function mnSwap(root) {
       const f = new FormData(form);
 
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
+
+      if (await bizSubmit(form, f)) return;
 
       if (form.getAttribute("id") === "planForm") {
         const r = room;
@@ -10308,6 +10721,39 @@ function mnSwap(root) {
           : updateDoc(doc(db, "wish", auth.currentUser.uid), { [`items.${k}`]: deleteField() })
       };
 
+      // ===== 업체 (입점 신청 · 인증 업체 · 스토어 상품) =====
+      const ms = v => v?.toMillis?.() || 0;
+      app.biz = {
+        myApply: async () => {
+          const sn = await getDoc(doc(db, "bizApply", auth.currentUser.uid));
+          return sn.exists() ? { id: sn.id, ...sn.data() } : null;
+        },
+        apply: data => setDoc(doc(db, "bizApply", auth.currentUser.uid),
+          { ...data, uid: auth.currentUser.uid, state: "wait", createdAt: serverTimestamp() }),
+        list: async () => (await getDocs(query(collection(db, "biz"), limit(500)))).docs.map(x => ({ id: x.id, ...x.data() })),
+        goods: async () => (await getDocs(query(collection(db, "goods"), orderBy("createdAt", "desc"), limit(500))))
+          .docs.map(x => ({ id: x.id, ...x.data(), t: ms(x.get("createdAt")) })),
+        save: data => updateDoc(doc(db, "biz", auth.currentUser.uid), { ...data, updatedAt: serverTimestamp() }),
+        upload: async file => { const z = await sizesSafe(file); return putPhoto(`posts/${auth.currentUser.uid}`, z.u, z.t); },
+        addGood: data => addDoc(collection(db, "goods"), { ...data, uid: auth.currentUser.uid, createdAt: serverTimestamp() }),
+        editGood: async (id, data) => {
+          const old = await getDoc(doc(db, "goods", id));
+          return setDoc(doc(db, "goods", id), { ...data, uid: old.get("uid"), createdAt: old.get("createdAt"), updatedAt: serverTimestamp() });
+        },
+        delGood: id => deleteDoc(doc(db, "goods", id)),
+        // 관리자
+        applies: async () => (await getDocs(query(collection(db, "bizApply"), where("state", "==", "wait"), limit(100))))
+          .docs.map(x => ({ id: x.id, ...x.data(), when: when(x.get("createdAt")) })),
+        approve: async a => {
+          const b = writeBatch(db);
+          b.set(doc(db, "biz", a.uid), { uid: a.uid, name: a.name, cat: a.cat, addr: a.addr, phone: a.phone, about: a.about || "", town: a.town || "", at: serverTimestamp() }, { merge: true });
+          b.update(doc(db, "bizApply", a.uid), { state: "ok" });
+          await b.commit();
+        },
+        reject: (uid, note) => updateDoc(doc(db, "bizApply", uid), { state: "no", note: String(note || "").slice(0, 100) }),
+        drop: uid => deleteDoc(doc(db, "biz", uid))
+      };
+
       // 내가 쓴 글 (최신 30개)
       app.mine = async kind => {
         const snap = await getDocs(query(collection(db, kind), where("uid", "==", auth.currentUser.uid), limit(30)));
@@ -10932,7 +11378,9 @@ function mnSwap(root) {
           if (profile?.nick) b.delete(doc(db, "nicknames", profile.nick.toLowerCase()));
           b.delete(doc(db, "users", u.uid));
           // 나만 보는 정보: 건강 수첩 · 키워드 · 찜
-          ["health", "alerts", "wish", "push"].forEach(c => b.delete(doc(db, c, u.uid)));
+          ["health", "alerts", "wish", "push", "biz", "bizApply"].forEach(c => b.delete(doc(db, c, u.uid)));
+          const gs = await getDocs(query(collection(db, "goods"), where("uid", "==", u.uid), limit(400)));
+          gs.docs.forEach(x => b.delete(x.ref));
           await b.commit();
           try { if (app.push) await app.push.off(); } catch (_) {}
           await u.delete();

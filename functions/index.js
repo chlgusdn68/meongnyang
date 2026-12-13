@@ -1,5 +1,5 @@
 // 멍냥마을 폰 알림 서버: 새 채팅 · 알림함 · 키워드 · 우리 동네 실종 글이 생기면 폰으로 알려 줌
-const { onDocumentCreated } = require("firebase-functions/v2/firestore");
+const { onDocumentCreated, onDocumentWritten } = require("firebase-functions/v2/firestore");
 const { setGlobalOptions } = require("firebase-functions/v2");
 const admin = require("firebase-admin");
 
@@ -218,7 +218,7 @@ exports.kakaoLogin = onCall(async req => {
 const { onRequest } = require("firebase-functions/v2/https");
 const POST_KINDS = ["used", "pets", "chat", "star", "walk", "lost", "places", "talk"];
 async function wipeUser(uid) {
-  for (const k of POST_KINDS) {
+  for (const k of [...POST_KINDS, "goods"]) {
     const s = await db.collection(k).where("uid", "==", uid).limit(400).get();
     if (!s.empty) { const b = db.batch(); s.docs.forEach(d => b.delete(d.ref)); await b.commit(); }
   }
@@ -229,7 +229,7 @@ async function wipeUser(uid) {
     const n = await db.doc("nicknames/" + nick).get();
     if (n.exists && n.get("uid") === uid) b.delete(n.ref);
   }
-  ["users", "health", "alerts", "wish"].forEach(c => b.delete(db.doc(`${c}/${uid}`)));
+  ["users", "health", "alerts", "wish", "biz", "bizApply"].forEach(c => b.delete(db.doc(`${c}/${uid}`)));
   await b.commit();
   await db.recursiveDelete(db.collection("push").doc(uid));
   await db.recursiveDelete(db.collection("notes").doc(uid));
@@ -248,5 +248,21 @@ exports.kakaoUnlink = onRequest(async (req, res) => {
   } catch (e) {
     console.error("카카오 연결 끊기 실패:", e);
     res.status(500).send("error");
+  }
+});
+
+// 업체 입점 신청 → 관리자에게, 승인·반려 → 사장님에게
+exports.onBizApply = onDocumentWritten("bizApply/{uid}", async e => {
+  const b = e.data.before.exists ? e.data.before.data() : null;
+  const a = e.data.after.exists ? e.data.after.data() : null;
+  if (!a) return;
+  const uid = e.params.uid;
+  const ms = x => (x && x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : 0);
+  if (a.state === "wait" && (!b || b.state !== "wait" || ms(b) !== ms(a))) {
+    await pushTo(ADMIN_UID, { title: "🏪 새 업체 입점 신청", body: `${a.name || ""} · ${a.cat || ""} · ${a.town || ""}`, url: "./#admin", tag: "biz" });
+  } else if (b && b.state === "wait" && a.state === "ok") {
+    await pushTo(uid, { type: "note", title: "🎉 업체 입점이 승인됐어요", body: `${a.name || ""} · 이제 스토어에 상품을 올리고 동네 혜택을 걸 수 있어요`, url: "./", tag: "biz" });
+  } else if (b && b.state === "wait" && a.state === "no") {
+    await pushTo(uid, { type: "note", title: "업체 입점 신청 결과", body: a.note ? `다시 확인이 필요해요: ${a.note}` : "신청 내용을 다시 확인해 주세요", url: "./", tag: "biz" });
   }
 });

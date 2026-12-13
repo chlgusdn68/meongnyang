@@ -440,6 +440,64 @@ service cloud.firestore {
         && request.resource.data.off.keys().hasOnly(["chat", "note", "kw", "lost", "health"]);
     }
 
+    // ===== 업체 =====
+    // 입점 신청: 신청한 사장님과 관리자만 보기 (사업자등록번호는 공개하지 않음)
+    match /bizApply/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || admin());
+      allow create, update: if (request.auth != null && request.auth.uid == uid && member() && !banned()
+          && request.resource.data.keys().hasOnly(["uid", "name", "cat", "addr", "phone", "bizNo", "about", "town", "state", "createdAt"])
+          && request.resource.data.uid == uid
+          && request.resource.data.state == "wait"
+          && request.resource.data.createdAt == request.time
+          && okText("name", 20) && okText("cat", 10) && okText("addr", 80) && okText("phone", 20)
+          && request.resource.data.bizNo is string && request.resource.data.bizNo.matches('^[0-9]{10}$')
+          && request.resource.data.about is string && request.resource.data.about.size() <= 200
+          && request.resource.data.town is string && request.resource.data.town.size() <= 30)
+        || (admin() && resource != null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["state", "note"])
+          && request.resource.data.state in ["ok", "no"]);
+      allow delete: if request.auth != null && (request.auth.uid == uid || admin());
+    }
+
+    // 인증 업체(공개): 관리자가 승인하면 생김, 사장님은 소개·연락처·혜택만 고치기
+    match /biz/{uid} {
+      allow read: if true;
+      allow create: if admin() && request.resource.data.uid == uid;
+      allow update: if admin() || (request.auth != null && request.auth.uid == uid && !banned()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["about", "phone", "perk", "link", "hours", "updatedAt"])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.about is string && request.resource.data.about.size() <= 200
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.get("perk", "") is string && request.resource.data.get("perk", "").size() <= 60
+        && request.resource.data.get("hours", "") is string && request.resource.data.get("hours", "").size() <= 40
+        && request.resource.data.get("link", "") is string && request.resource.data.get("link", "").size() <= 300
+        && (request.resource.data.get("link", "") == "" || request.resource.data.get("link", "").matches('^https://.+')));
+      allow delete: if request.auth != null && (request.auth.uid == uid || admin());
+    }
+
+    // 스토어 상품: 인증 업체만 올리기, 업체명(biz)으로만 보임 (닉네임·캐릭터 없음)
+    function goodOK() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(["uid", "biz", "name", "cat", "pet", "price", "off", "desc", "photos", "link", "free", "createdAt", "updatedAt"])
+        && d.biz == get(path("biz", request.auth.uid)).data.name
+        && okText("name", 40) && okText("cat", 10) && d.pet in ["dog", "cat", "all"]
+        && d.price is int && d.price >= 0 && d.price <= 10000000
+        && d.off is int && d.off >= 0 && d.off <= 90
+        && d.desc is string && d.desc.size() <= 1000
+        && d.photos is list && d.photos.size() <= 5
+        && d.link is string && d.link.size() <= 300 && (d.link == "" || d.link.matches('^https://.+'))
+        && d.free is bool;
+    }
+    match /goods/{id} {
+      allow read: if true;
+      allow create: if request.auth != null && !banned() && exists(path("biz", request.auth.uid))
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && goodOK();
+      allow update: if mineEdit() && exists(path("biz", request.auth.uid)) && goodOK();
+      allow delete: if mine();
+    }
+
     match /push/{uid}/tokens/{token} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
