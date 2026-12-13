@@ -4226,6 +4226,10 @@
     .cp-who small { color: var(--sub); font-size: 11.5px; }
     .cp-time { margin: 12px 0 2px; font-size: 22px; font-weight: 700; letter-spacing: .5px; color: var(--ink); }
     .cp-tip { margin: 0; font-size: 12.5px; color: #8a8178; }
+    .pl-biz { border: 1.5px solid #cfe9da; }
+    .pl-about { margin: 4px 0 0; font-size: 13.5px; color: #5a524b; }
+    .pl-perk { display: flex; align-items: center; gap: 6px; width: 100%; margin: 8px 0 2px; padding: 10px 12px; border-radius: 12px; background: #fff3e8; color: #a8503c; font-size: 13.5px; font-weight: 600; text-align: left; }
+    .pl-perk em { margin-left: auto; font-style: normal; font-size: 12.5px; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -6619,7 +6623,7 @@ function mnSwap(root) {
           <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">멍냥스토어</span><span class="pd-ic"></span></div>
           <div class="sh-in">
             <p class="sh-note">🛒 인증 업체가 직접 파는 <b>새 상품</b>이에요${PRODS.some(p => p.real) ? " · <b>예시</b> 표시가 있는 건 보기용 상품이에요" : " · 지금은 입점 준비 중이라 <b>예시 상품</b>이 보여요"}</p>
-            ${myBiz() ? '<button type="button" class="biz-add" data-good-new="1">＋ 우리 업체 상품 올리기</button>' : ""}
+            ${isStore(myBiz()) ? '<button type="button" class="biz-add" data-good-new="1">＋ 우리 업체 상품 올리기</button>' : ""}
             <form class="search" id="shopSearch" role="search"><span>🔍</span>
               <input id="sq" value="${esc(shop.q)}" placeholder="사료, 간식, 하네스 찾기" autocomplete="off" enterkeyhint="search">
               ${shop.q ? '<button type="button" class="clear" data-sq-clear="1" aria-label="지우기">✕</button>' : ""}
@@ -6718,10 +6722,10 @@ function mnSwap(root) {
               ${b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ""))}"><span>📱</span>${esc(b.phone)} <em>전화하기</em></a>` : ""}
               ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener nofollow"><span>🔗</span>업체 홈페이지 <em>열기</em></a>` : ""}
             </div>
-            ${b.perk ? `<button type="button" class="bz-perk" data-coupon="${esc(b.id)}"><span>🎁 이웃 혜택</span><b>${esc(b.perk)}</b><em>쿠폰 보기 ›</em></button>` : ""}
-            ${mine ? `<div class="biz-btns"><button type="button" data-good-new="1">＋ 상품 올리기</button><button type="button" data-biz-edit="1">✏️ 정보·혜택 고치기</button></div>` : ""}
+            ${b.perk && !isStore(b) ? `<button type="button" class="bz-perk" data-coupon="${esc(b.id)}"><span>🎁 이웃 혜택</span><b>${esc(b.perk)}</b><em>쿠폰 보기 ›</em></button>` : ""}
+            ${mine ? `<div class="biz-btns">${isStore(b) ? '<button type="button" data-good-new="1">＋ 상품 올리기</button>' : `<button type="button" data-biz-list="${b.listed ? "0" : "1"}">${b.listed ? "추천에서 내리기" : "📍 추천에 가게 등록"}</button>`}<button type="button" data-biz-edit="1">✏️ 정보 고치기</button></div>` : ""}
             ${me.admin ? `<div class="gd-own"><button type="button" class="warn" data-biz-drop="${esc(b.id)}">관리자: 업체 내리기</button></div>` : ""}
-            ${rows.length ? `<div class="row sh-count"><p class="list-title">이 업체의 상품 ${rows.length}개</p>${storeColsBtns()}</div>${prodGrid(rows)}` : '<p class="empty">아직 올린 상품이 없어요.</p>'}
+            ${!isStore(b) ? "" : rows.length ? `<div class="row sh-count"><p class="list-title">이 업체의 상품 ${rows.length}개</p>${storeColsBtns()}</div>${prodGrid(rows)}` : '<p class="empty">아직 올린 상품이 없어요.</p>'}
           </div>`;
       } else if (cur0.v === "seller") {
         const s = SELLERS[cur0.id];
@@ -7941,6 +7945,27 @@ function mnSwap(root) {
           </article>`;
       }).join("")
         : app.loaded && app.loaded("places") ? `<p class="empty">${pmine ? `${esc(gu)}에는 아직 추천이 없어요.` : pcat ? "이 종류는 아직 추천이 없어요." : "아직 추천한 장소가 없어요."}<br>자주 가는 곳을 이웃에게 알려 주세요 🐾</p>` : "";
+      bizLoad();
+      const bizRows = bizAll.filter(b => b.listed && !isStore(b))
+        .filter(b => !pcat || (BIZ_PCAT[b.cat] || "etc") === pcat)
+        .filter(b => !pmine || !gu || String(b.town || "").startsWith(gu) || String(b.addr || "").includes(gu));
+      const bizItems = bizRows.map(b => {
+        const q = `${b.name} ${b.addr || ""}`;
+        return `
+          <article class="pl pl-biz">
+            <span class="pl-cat">${PCAT_NAME[BIZ_PCAT[b.cat]] || "🐾 " + esc(b.cat)} <i class="biz-badge">✓ 인증 업체</i></span>
+            <b class="pl-name">${esc(b.name)}</b>
+            ${b.about ? `<p class="pl-about">${esc(b.about)}</p>` : ""}
+            ${b.addr ? `<p class="pl-addr">📍 ${esc(b.addr)}</p>` : ""}
+            ${b.hours ? `<p class="pl-addr">🕒 ${esc(b.hours)}</p>` : ""}
+            ${b.perk ? `<button type="button" class="pl-perk" data-coupon="${esc(b.id)}">🎁 ${esc(b.perk)} <em>쿠폰 ›</em></button>` : ""}
+            <div class="pl-btns">
+              <button type="button" data-seller="b_${esc(b.id)}">가게 보기</button>
+              ${b.phone ? `<a href="tel:${esc(b.phone.replace(/[^\d+]/g, ""))}">전화</a>` : ""}
+              <a href="https://map.kakao.com/link/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">카카오맵</a>
+            </div>
+          </article>`;
+      }).join("");
       return `
         <div class="lost-head">
           <h2>추천 장소</h2>
@@ -7951,7 +7976,7 @@ function mnSwap(root) {
           <button type="button" class="${pmine ? "on" : ""}" data-pmine="1">🏘️ 우리 동네${gu ? ` (${esc(gu)})` : ""}</button>
         </div></div>
         <div class="chips pl-chips">${[["", "전체"], ...PCAT].map(([k, t]) => `<button type="button" class="chip${pcat === k ? " on" : ""}" data-pcat="${k}">${t}</button>`).join("")}</div>
-        <div class="pl-list">${items}</div>
+        <div class="pl-list">${bizItems}${bizItems && !groups.length ? "" : items}</div>
         ${moreBtn("places")}
         <button type="button" class="fab" data-place-new="new">＋ 장소 추천하기</button>`;
     }
@@ -8599,13 +8624,22 @@ function mnSwap(root) {
 
     // ===== 업체: 입점 신청 · 인증 업체 · 스토어 상품 · 동네 혜택 =====
     // 사장님은 평소 계정 그대로, 승인되면 "인증 업체"가 붙어요. 상품·혜택은 업체명으로만 보여요 (닉네임 안 보임)
-    const BIZ_CATS = ["동물병원", "미용", "애견카페", "호텔·유치원", "훈련", "용품점", "수제간식", "기타"];
+    // 스토어 사장님: 스토어에 상품만 / 가게 사장님(병원·카페 등): 추천 장소에 가게 등록 + 동네 혜택만
+    const STORE_CAT = "스토어";
+    const SHOP_CATS = ["동물병원", "미용", "애견카페", "호텔·유치원", "훈련", "기타"];
+    const BIZ_CATS = [STORE_CAT, ...SHOP_CATS];
+    const isStore = b => !!b && [STORE_CAT, "용품점", "수제간식"].includes(b.cat);
+    const BIZ_PCAT = { 동물병원: "hos", 미용: "beauty", 애견카페: "cafe", "호텔·유치원": "hotel" };
+    const bizCatSelect = sel => `<select name="cat" aria-label="업종">
+      <optgroup label="🛍️ 물건을 팔아요 (스토어에 상품 올리기)"><option value="${STORE_CAT}" ${sel === STORE_CAT ? "selected" : ""}>스토어 · 사료·간식·용품 판매</option></optgroup>
+      <optgroup label="🏥 가게·서비스 (추천 장소에 가게 등록)">${SHOP_CATS.map(c => `<option ${sel === c ? "selected" : ""}>${c}</option>`).join("")}</optgroup>
+    </select>`;
     const BIZ_COLORS = [["#fff1e6", "#ffd9c2"], ["#f3ecff", "#dccff7"], ["#e9f6ee", "#cbe9d6"], ["#e8f3fb", "#cde3f4"], ["#fff6e3", "#f8e3b8"], ["#eef4ff", "#d6e2fb"]];
     let bizAll = [], bizAt = 0, bizBusy = 0, myApply;   // myApply: undefined=아직 모름, null=신청 안 함
     let goodPics = null;                                      // 상품 올리기에서 고른 사진 파일
     const bizOf = uid => bizAll.find(b => b.uid === uid || b.id === uid);
     const myBiz = () => member() ? bizOf(myUid()) : null;
-    const bizIco = cat => ({ 동물병원: "🏥", 미용: "✂️", 애견카페: "☕", "호텔·유치원": "🏨", 훈련: "🦮", 용품점: "🛍️", 수제간식: "🦴" })[cat] || "🏪";
+    const bizIco = cat => ({ 스토어: "🛍️", 동물병원: "🏥", 미용: "✂️", 애견카페: "☕", "호텔·유치원": "🏨", 훈련: "🦮", 용품점: "🛍️", 수제간식: "🦴" })[cat] || "🏪";
 
     function bizLoad(force) {
       if (!app.biz || Date.now() - bizBusy < 15000 || (!force && Date.now() - bizAt < 5 * 60000)) return;
@@ -8618,7 +8652,7 @@ function mnSwap(root) {
           SELLERS["b_" + b.id] = { name: b.name, ico: bizIco(b.cat), c: BIZ_COLORS[i % BIZ_COLORS.length], about: b.about || b.cat, real: true, b };
         });
         for (let i = PRODS.length - 1; i >= 0; i--) if (PRODS[i].real) PRODS.splice(i, 1);
-        const real = gs.filter(g => SELLERS["b_" + g.uid]).map(g => {
+        const real = gs.filter(g => SELLERS["b_" + g.uid] && isStore(SELLERS["b_" + g.uid].b)).map(g => {
           const ph = (g.photos || [])[0] || null;
           return {
             id: "g_" + g.id, gid: g.id, uid: g.uid, s: "b_" + g.uid, cat: g.cat, pet: g.pet, ico: "🛍️",
@@ -8637,7 +8671,7 @@ function mnSwap(root) {
     function perkRow() {
       bizLoad();
       const gu = myGu();
-      const rows = bizAll.filter(b => b.perk).sort((a, b) => ((b.town || "").startsWith(gu) ? 1 : 0) - ((a.town || "").startsWith(gu) ? 1 : 0));
+      const rows = bizAll.filter(b => b.perk && !isStore(b)).sort((a, b) => ((b.town || "").startsWith(gu) ? 1 : 0) - ((a.town || "").startsWith(gu) ? 1 : 0));
       if (!rows.length) return "";
       return `
         <div class="row"><h2>우리 동네 혜택</h2><small class="perk-sub">멍냥마을 이웃만</small></div>
@@ -8662,11 +8696,18 @@ function mnSwap(root) {
         <div class="my-card biz-box">
           <h3>🏪 내 업체 <span class="biz-badge">✓ 인증 업체</span></h3>
           <p class="biz-name">${esc(b.name)}<small>${esc(b.cat)} · ${esc(b.addr || "")}</small></p>
-          <p class="biz-tip">스토어 상품과 혜택은 닉네임 대신 <b>업체명</b>으로만 보여요.</p>
+          ${isStore(b) ? `
+          <p class="biz-tip">스토어 사장님은 <b>스토어에 상품</b>을 올릴 수 있어요. 상품은 닉네임 대신 <b>업체명</b>으로만 보여요.</p>
           <div class="biz-btns">
             <button type="button" data-good-new="1">＋ 상품 올리기</button>
+            <button type="button" data-biz-edit="1">✏️ 업체 정보 고치기</button>
+          </div>` : `
+          <p class="biz-tip">가게 사장님은 <b>추천 장소</b>에 가게를 등록하고 이웃 혜택을 걸 수 있어요. 닉네임 대신 <b>업체명</b>으로만 보여요.</p>
+          <div class="biz-btns">
+            <button type="button" data-biz-list="${b.listed ? "0" : "1"}">${b.listed ? "추천에서 내리기" : "📍 추천에 가게 등록"}</button>
             <button type="button" data-biz-edit="1">✏️ 정보·혜택 고치기</button>
           </div>
+          ${b.listed ? '<p class="biz-tip">✓ 추천 장소에 "인증 업체"로 올라가 있어요.</p>' : ""}`}
           <button type="button" class="my-row" data-seller="b_${esc(b.id)}">이웃에게 보이는 업체 페이지 보기 ›</button>
         </div>`;
       const a = myApply;
@@ -8688,9 +8729,10 @@ function mnSwap(root) {
       openPanel(`
         <form id="bizApplyForm" class="pe">
           <b class="sheet-title">🏪 업체 입점 신청</b>
-          <p class="sheet-sub">무료예요. 확인 후 "인증 업체"가 되면 스토어에 상품을 올리고 동네 혜택을 걸 수 있어요.</p>
+          <p class="sheet-sub">무료예요. 확인 후 "인증 업체"가 되면 업체명으로 활동할 수 있어요.</p>
           <input name="name" maxlength="20" placeholder="상호 (가게 이름)" value="${esc(a.name || "")}" autocomplete="organization">
-          <select name="cat" aria-label="업종">${BIZ_CATS.map(c => `<option ${a.cat === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+          ${bizCatSelect(a.cat || STORE_CAT)}
+          <p class="biz-tip">스토어는 <b>스토어에 상품</b>만, 병원·카페 같은 가게는 <b>추천 장소에 가게 등록</b>만 할 수 있어요.</p>
           <input name="addr" maxlength="80" placeholder="가게 주소" value="${esc(a.addr || "")}">
           <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호" value="${esc(a.phone || "")}">
           <input name="bizNo" maxlength="12" inputmode="numeric" placeholder="사업자등록번호 10자리 (공개 안 됨)" value="${esc(a.bizNo || "")}">
@@ -8712,8 +8754,8 @@ function mnSwap(root) {
           <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호" value="${esc(b.phone || "")}">
           <input name="hours" maxlength="40" placeholder="영업시간 (예: 매일 10시~20시, 화요일 휴무)" value="${esc(b.hours || "")}">
           <input name="link" maxlength="300" inputmode="url" placeholder="가게 홈페이지·스마트스토어 주소 (https://…)" value="${esc(b.link || "")}">
-          <input name="perk" maxlength="60" placeholder="🎁 이웃 혜택 (예: 첫 미용 10% 할인)" value="${esc(b.perk || "")}">
-          <p class="biz-tip">혜택을 적으면 홈의 "우리 동네 혜택"에 나와요. 이웃이 가게에서 멍냥마을 쿠폰 화면을 보여 주면 혜택을 주시면 돼요.</p>
+          ${isStore(b) ? "" : `<input name="perk" maxlength="60" placeholder="🎁 이웃 혜택 (예: 첫 미용 10% 할인)" value="${esc(b.perk || "")}">
+          <p class="biz-tip">혜택을 적으면 홈의 "우리 동네 혜택"과 추천 장소에 나와요. 이웃이 가게에서 멍냥마을 쿠폰 화면을 보여 주면 혜택을 주시면 돼요.</p>`}
           <button type="submit" class="rv-send">저장하기</button>
           <button type="button" class="cancel" data-sheet-close="1">취소</button>
         </form>`);
@@ -8722,6 +8764,7 @@ function mnSwap(root) {
     function openGoodForm(pid) {
       const b = myBiz();
       if (!b) return toast("인증 업체만 상품을 올릴 수 있어요.");
+      if (!isStore(b)) return toast("상품은 스토어 업체만 올릴 수 있어요. 가게는 추천 장소에 등록해 주세요.");
       const p = pid ? prodOf(pid) : null;
       goodPics = null;
       openPanel(`
@@ -8771,6 +8814,13 @@ function mnSwap(root) {
       if (ds.goodNew) { openGoodForm(); return true; }
       if (ds.goodEdit) { openGoodForm(ds.goodEdit); return true; }
       if (ds.coupon) { openCoupon(ds.coupon); return true; }
+      if (ds.bizList) {
+        const on = ds.bizList === "1";
+        btn.disabled = true;
+        app.biz.save({ listed: on }).then(() => { toast(on ? "추천 장소에 가게를 등록했어요 📍" : "추천 장소에서 내렸어요."); bizLoad(true); })
+          .catch(err => { btn.disabled = false; toast("저장하지 못했어요. (" + (err.code || err.message) + ")"); });
+        return true;
+      }
       if (ds.goodDel) {
         const p = prodOf(ds.goodDel);
         if (!p || !confirm(`"${p.name}" 상품을 지울까요?`)) return true;
@@ -8838,7 +8888,8 @@ function mnSwap(root) {
         return true;
       }
       if (id === "bizEditForm") {
-        const data = { about: val("about"), phone: val("phone"), hours: val("hours"), link: val("link"), perk: val("perk") };
+        const data = { about: val("about"), phone: val("phone"), hours: val("hours"), link: val("link") };
+        if (form.querySelector('[name="perk"]')) data.perk = val("perk");
         if (!okLink(data.link)) return toast("주소는 https:// 로 시작해야 해요.");
         b.disabled = true;
         try { await app.biz.save(data); closeSheet(); toast("저장했어요."); bizLoad(true); }

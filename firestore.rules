@@ -464,7 +464,8 @@ service cloud.firestore {
       allow read: if true;
       allow create: if admin() && request.resource.data.uid == uid;
       allow update: if admin() || (request.auth != null && request.auth.uid == uid && !banned()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["about", "phone", "perk", "link", "hours", "updatedAt"])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["about", "phone", "perk", "link", "hours", "listed", "updatedAt"])
+        && request.resource.data.get("listed", false) is bool
         && request.resource.data.updatedAt == request.time
         && request.resource.data.about is string && request.resource.data.about.size() <= 200
         && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
@@ -480,6 +481,7 @@ service cloud.firestore {
       let d = request.resource.data;
       return d.keys().hasOnly(["uid", "biz", "name", "cat", "pet", "price", "off", "desc", "photos", "link", "free", "createdAt", "updatedAt"])
         && d.biz == get(path("biz", request.auth.uid)).data.name
+        && get(path("biz", request.auth.uid)).data.cat in ["스토어", "용품점", "수제간식"]
         && okText("name", 40) && okText("cat", 10) && d.pet in ["dog", "cat", "all"]
         && d.price is int && d.price >= 0 && d.price <= 10000000
         && d.off is int && d.off >= 0 && d.off <= 90
