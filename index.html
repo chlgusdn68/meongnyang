@@ -4236,6 +4236,65 @@
     .gd-more { position: absolute; left: 16px; right: 16px; bottom: 14px; width: auto; margin: 0; padding: 13px; border-radius: 14px; background: #fff; color: var(--main); font-weight: 600; border: 1.5px solid var(--main); box-shadow: 0 -40px 40px 10px rgba(255, 255, 255, .95); }
     .good-pic.long { display: grid; gap: 4px; }
     .good-pic.long small { color: #a39a91; font-size: 11.5px; line-height: 1.45; }
+    /* 스토어 결제 */
+    .cart-ic { position: relative; font-size: 19px; }
+    .cart-ic i { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #f04452; color: #fff; font-size: 10px; font-style: normal; line-height: 16px; font-weight: 700; }
+    .pay-test { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff7e0; color: #8a6a12; font-size: 12.5px; line-height: 1.5; }
+    .ct-card { margin: 0 0 12px; padding: 14px; border-radius: 20px; background: var(--card, #fff); }
+    .ct-card.warn { background: #fff1f0; }
+    .ct-biz { width: auto; margin: 0 0 8px; padding: 0; background: none; color: var(--ink); font-weight: 600; font-size: 14.5px; }
+    .ct-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #f3eee8; }
+    .ct-row.ct-sm { border: 0; padding: 6px 0; }
+    .ct-img { flex: 0 0 64px; width: 64px; height: 64px; margin: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #f2f4f6; display: block; }
+    .ct-img .sp-art { width: 100%; height: 100%; font-size: 30px; border-radius: 0; }
+    .ct-txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
+    .ct-txt b { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ct-txt em { font-style: normal; font-size: 14px; font-weight: 600; }
+    .ct-del { flex: none; width: 30px; height: 30px; margin: 0; padding: 0; border-radius: 50%; background: #f6f2ec; color: #9a9088; font-size: 12px; }
+    .qty { display: inline-flex; align-items: center; gap: 0; width: max-content; border: 1px solid #e9e2da; border-radius: 10px; overflow: hidden; }
+    .qty button { width: 30px; height: 28px; margin: 0; padding: 0; background: #fff; color: var(--ink); font-size: 16px; border-radius: 0; }
+    .qty span { min-width: 28px; text-align: center; font-size: 13.5px; }
+    .ct-sum { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 10px; border-top: 1px solid #f3eee8; font-size: 12.5px; color: var(--sub); }
+    .ct-sum b { font-size: 17px; color: var(--ink); }
+    .ct-go, .pay-go { width: 100%; margin: 4px 0 0; }
+    .pay-sum { display: grid; gap: 6px; margin: 10px 0; padding: 12px 14px; border-radius: 14px; background: #faf6f1; }
+    .pay-sum > div { display: flex; justify-content: space-between; font-size: 13.5px; color: #6f665e; }
+    .pay-sum > div b { color: var(--ink); font-weight: 600; }
+    .pay-sum .tot { padding-top: 6px; border-top: 1px solid #eee6dc; font-size: 15px; color: var(--ink); }
+    .pay-sum .tot b { color: var(--main); font-size: 17px; }
+    .pay-f { display: grid; gap: 10px; }
+    .pay-f input { width: 100%; margin: 0; padding: 13px 14px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; }
+    .pay-h { margin: 10px 2px 0; font-size: 15px; font-weight: 600; }
+    .pay-f .ct-row.ct-sm { padding: 10px; border-radius: 16px; background: var(--card, #fff); }
+    .pay-f .pay-test { margin: 0; }
+    #payMethods, #payAgree { margin: 0 -8px; }
+    .gd-note a, .biz-tip a { color: var(--main); }
+    .pd-btn.sub { background: var(--soft); color: var(--main); }
+    .sp-bar { gap: 8px; }
+    .od-card { display: grid; gap: 4px; width: 100%; margin: 0 0 10px; padding: 14px 16px; border-radius: 18px; background: var(--card, #fff); text-align: left; color: var(--ink); }
+    .od-top { display: flex; align-items: center; gap: 6px; }
+    .od-top small { margin-left: auto; color: var(--sub); font-size: 12px; }
+    .od-card b { font-size: 15px; font-weight: 600; }
+    .od-sub { color: var(--sub); font-size: 12.5px; }
+    .od-amt { font-style: normal; font-weight: 700; font-size: 15px; }
+    .od-ref { font-style: normal; color: #d9534f; font-weight: 600; }
+    .od-test { font-style: normal; font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: #fff3cf; color: #8a6a12; }
+    .od-st { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 600; }
+    .od-st.gray { background: #f1efec; color: #8a8178; } .od-st.blue { background: #e8f1ff; color: #2e6bd6; } .od-st.green { background: #e7f6ee; color: #2f8f5b; }
+    .od-st.dark { background: #eceae7; color: #3a3530; } .od-st.red { background: #ffecea; color: #d9534f; }
+    .od-head { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; } .od-head small { color: var(--sub); font-size: 12px; }
+    .od-h { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+    .od-p { margin: 0; font-size: 13.5px; color: #5a524b; line-height: 1.55; }
+    .od-link { display: inline-block; margin-top: 8px; color: var(--main); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .od-btns { display: grid; gap: 8px; margin: 6px 0 10px; }
+    .od-btns button { margin: 0; padding: 13px; border-radius: 14px; background: #f6f2ec; color: var(--ink); font-weight: 600; }
+    .od-btns button.main { background: var(--main); color: #fff; }
+    .od-btns button.warn { color: #d9534f; }
+    .sl-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
+    .sl-sum > div { padding: 12px 8px; border-radius: 16px; background: var(--card, #fff); text-align: center; }
+    .sl-sum b { display: block; font-size: 16px; } .sl-sum span { font-size: 11.5px; color: var(--sub); }
+    .od-tabs { display: flex; width: 100%; margin: 0 0 12px; } .od-tabs button { flex: 1; }
+    .my-shop .my-row { margin: 0; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -5319,6 +5378,11 @@ function mnSwap(root) {
             ${p.photo ? '<button type="button" class="my-photo-del" data-ava-photo-del="1">사진 지우고 이모지로 돌아가기</button>' : ""}
           </div>
 
+          <div class="my-card my-shop">
+            <button type="button" class="my-row" data-ord-list="1">🧾 주문 내역</button>
+            <button type="button" class="my-row" data-cart-open="1">🛒 장바구니 ${cartN() ? cartN() + "개" : ""}</button>
+          </div>
+
           ${bizBox()}
 
           <div class="my-card">
@@ -5357,10 +5421,12 @@ function mnSwap(root) {
             ${me.admin ? `<button type="button" class="my-row" data-stats="1">📈 관리자 통계</button>
               <button type="button" class="my-row" data-admin="1">🛡️ 관리자 · 신고 목록</button>
               <button type="button" class="my-row" data-members="1">👥 가입한 사람들</button>
+              <button type="button" class="my-row" data-settle-open="1">💰 스토어 정산 장부</button>
               ${localStorage.getItem("demoCleaned") ? "" : '<button type="button" class="my-row warn" data-demo-all-clear="1">🧹 예시 글 · 시험용 대화방 모두 지우기 (한 번만)</button>'}` : ""}
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
             <button type="button" class="my-row" data-give="1">💝 멍냥마을의 기부 약속</button>
             <a class="my-row" href="terms.html" target="_blank" rel="noopener">📄 이용약관</a>
+            <a class="my-row" href="refund.html" target="_blank" rel="noopener">↩️ 취소·환불 규정</a>
             <a class="my-row" href="privacy.html" target="_blank" rel="noopener">🔐 개인정보처리방침</a>
           </div>
 
@@ -6623,10 +6689,12 @@ function mnSwap(root) {
       if (!shop) return;
       const cur0 = shop.stack[shop.stack.length - 1];
       let html = "";
-      if (cur0.v === "list") {
+      if (SHOP_PAGES[cur0.v]) {
+        html = SHOP_PAGES[cur0.v](cur0);
+      } else if (cur0.v === "list") {
         const rows = shopRows();
         html = `
-          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">멍냥스토어</span><span class="pd-ic"></span></div>
+          <div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">멍냥스토어</span>${cartBtn()}</div>
           <div class="sh-in">
             <p class="sh-note">🛒 인증 업체가 직접 파는 <b>새 상품</b>이에요${PRODS.some(p => p.real) ? " · <b>예시</b> 표시가 있는 건 보기용 상품이에요" : " · 지금은 입점 준비 중이라 <b>예시 상품</b>이 보여요"}</p>
             ${isStore(myBiz()) ? '<button type="button" class="biz-add" data-good-new="1">＋ 우리 업체 상품 올리기</button>' : ""}
@@ -6663,7 +6731,7 @@ function mnSwap(root) {
             <h1 class="pd-title">${esc(p.name)}</h1>
             <p class="pd-price">${p.off ? `<em class="sp-off">${p.off}%</em> ` : ""}${won(p.sale)}${p.off ? ` <s class="sp-was">${won(p.price)}</s>` : ""}</p>
             <div class="pd-info">
-              <div><span>배송</span><b>${p.free ? "무료배송" : "업체 페이지에서 확인"}</b></div>
+              <div><span>배송</span><b>${p.free ? "무료배송" : "배송비 " + won(p.shipFee)}</b></div>
               <div><span>판매</span><b>${esc(s.name)}</b></div>
               ${s.b.phone ? `<div><span>문의</span><b>${esc(s.b.phone)}</b></div>` : ""}
             </div>
@@ -6671,12 +6739,13 @@ function mnSwap(root) {
             ${p.desc ? `<p class="pd-text" style="margin-top:8px">${esc(p.desc)}</p>` : ""}
             ${p.detail.length ? `<div class="gd-detail${p.detail.length > 2 ? " fold" : ""}" id="gdDet">${p.detail.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join("")}
               ${p.detail.length > 2 ? '<button type="button" class="gd-more" data-gd-more="1">상세정보 펼쳐보기 ⌄</button>' : ""}</div>` : !p.desc ? '<p class="pd-text" style="margin-top:8px">설명이 없어요.</p>' : ""}
-            <p class="gd-note">결제·배송·환불은 <b>${esc(s.name)}</b>이(가) 직접 해요. 멍냥마을은 판매 당사자가 아니에요.</p>
+            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(s.name)}</b>이(가) 책임지고, 멍냥마을은 결제를 중개해요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
             ${mine || me.admin ? `<div class="gd-own">${mine ? `<button type="button" data-good-edit="${p.id}">✏️ 고치기</button>` : ""}<button type="button" class="warn" data-good-del="${p.id}">🗑️ 지우기</button></div>` : ""}
           </div>
           <div class="pd-bar sp-bar">
             ${heart("store", p.id, true)}
-            <button type="button" class="pd-btn" data-buy="${p.id}">${p.link ? "구매하러 가기" : s.b.phone ? "전화로 문의" : "업체 보기"}</button>
+            <button type="button" class="pd-btn sub" data-cart-add="${esc(p.gid)}">장바구니</button>
+            <button type="button" class="pd-btn" data-buy-now="${esc(p.gid)}">바로 구매</button>
           </div>`;
       } else if (cur0.v === "prod") {
         const p = prodOf(cur0.id);
@@ -6757,6 +6826,7 @@ function mnSwap(root) {
       $("shop").innerHTML = `<div class="shop-in">${html}</div>`;
       $("shop").className = "show";
       if (top) $("shop").scrollTop = 0;
+      if (cur0.v === "checkout") mountPay(cur0);
     }
 
     // 홈에 보일 스토어 상품 (추천순 앞쪽)
@@ -8109,7 +8179,7 @@ function mnSwap(root) {
 
     // 알림을 누르거나 링크로 들어왔을 때 해당 화면 열기
     function goLink(hash, tries = 0) {
-      const m = String(hash || "").match(/^#(room|p|notes|star|lost|talk|health|admin)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
+      const m = String(hash || "").match(/^#(room|p|notes|star|lost|talk|health|admin|orders|sales)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
       if (!m) return;
       const [, k, a, b] = m;
       const ready = app.auth && app.auth.uid && app.auth.uid();
@@ -8127,6 +8197,10 @@ function mnSwap(root) {
       } else if (k === "health") {
         if (!member()) return again();
         openHealth();
+      } else if (k === "orders" || k === "sales") {
+        if (!member() || !app.shop) return again();
+        ordRefresh();
+        openShop(k === "sales" ? { v: "sales" } : a ? { v: "order", id: a } : { v: "orders" });
       } else if (k === "talk" && a) {
         view = "이야기"; cur = "🏠 홈"; draw(); openStar(a, false, "talk");
       } else if (k === "star" && a) {
@@ -8138,7 +8212,7 @@ function mnSwap(root) {
       }
       history.replaceState(null, "", location.pathname + location.search);
     }
-    if (/^#(room|p|notes|talk|health|admin)/.test(location.hash)) goLink(location.hash);
+    if (/^#(room|p|notes|talk|health|admin|orders|sales)/.test(location.hash)) goLink(location.hash);
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => {
       const m = e.data || {};
       if (m.go) { closeSheet(); if (postOpen) closePost(); goLink(new URL(m.go).hash); }
@@ -8666,13 +8740,13 @@ function mnSwap(root) {
           return {
             id: "g_" + g.id, gid: g.id, uid: g.uid, s: "b_" + g.uid, cat: g.cat, pet: g.pet, ico: "🛍️",
             img: ph ? (ph.t || ph.u) : "", big: ph ? ph.u : "", photos: g.photos || [],
-            detail: g.detail || [],
+            detail: g.detail || [], shipFee: g.free ? 0 : Number.isInteger(g.shipFee) ? g.shipFee : 3000,
             name: g.name, price: g.price, off: g.off || 0, sale: Math.round(g.price * (1 - (g.off || 0) / 100) / 10) * 10,
             star: 0, rev: 0, free: !!g.free, desc: g.desc || "", link: g.link || "", real: true, t: g.t
           };
         });
         PRODS.unshift(...real);
-        if (shop) renderShop(); else if (cur === "🏠 홈") draw();
+        if (shop) { if (shop.stack[shop.stack.length - 1].v !== "checkout") renderShop(); } else if (cur === "🏠 홈") draw();
         if (myOpen) renderMy();
       }).catch(e => { console.warn("업체 불러오기 실패:", e); bizAt = 0; }).finally(() => { bizBusy = 0; });
     }
@@ -8711,7 +8785,8 @@ function mnSwap(root) {
           <div class="biz-btns">
             <button type="button" data-good-new="1">＋ 상품 올리기</button>
             <button type="button" data-biz-edit="1">✏️ 업체 정보 고치기</button>
-          </div>` : `
+          </div>
+          <button type="button" class="my-row" data-sales-open="1">📦 주문 관리 · 발송</button>` : `
           <p class="biz-tip">가게 사장님은 <b>추천 장소</b>에 가게를 등록하고 이웃 혜택을 걸 수 있어요. 닉네임 대신 <b>업체명</b>으로만 보여요.</p>
           <div class="biz-btns">
             <button type="button" data-biz-list="${b.listed ? "0" : "1"}">${b.listed ? "추천에서 내리기" : "📍 추천에 가게 등록"}</button>
@@ -8792,12 +8867,14 @@ function mnSwap(root) {
             <input name="price" inputmode="numeric" maxlength="9" placeholder="정가 (원)" value="${p ? p.price : ""}">
             <input name="off" inputmode="numeric" maxlength="2" placeholder="할인 % (선택)" value="${p && p.off ? p.off : ""}">
           </div>
-          <label class="biz-agree"><input type="checkbox" name="free" value="1" ${p && p.free ? "checked" : ""}> <span>무료배송</span></label>
-          <input name="link" maxlength="300" inputmode="url" placeholder="구매 주소 (스마트스토어 등 https://…)" value="${esc(p ? p.link : b.link || "")}">
+          <div class="good-two">
+            <input name="shipFee" inputmode="numeric" maxlength="6" placeholder="배송비 (원)" value="${p ? (p.free ? "" : p.shipFee) : 3000}">
+            <label class="biz-agree"><input type="checkbox" name="free" value="1" ${p && p.free ? "checked" : ""}> <span>무료배송</span></label>
+          </div>
           <textarea name="desc" maxlength="1000" placeholder="상품 설명 (짧게)">${esc(p ? p.desc : "")}</textarea>
           <label class="good-pic long"><input type="file" name="detail" accept="image/*" multiple hidden><span id="goodDetT">${p && p.detail.length ? `🧾 상세사진 있음 (바꾸려면 누르세요)` : "🧾 상세사진 고르기 (세로로 긴 사진, 10장까지)"}</span><small>쿠팡·스마트스토어에 쓰는 긴 상세 이미지를 그대로 올리면 돼요. 고른 순서대로 이어서 보여요.</small></label>
           ${p && p.detail.length ? '<label class="biz-agree"><input type="checkbox" name="detDel" value="1"> <span>상세사진 지우기</span></label>' : ""}
-          <p class="biz-tip">결제·배송은 구매 주소(업체 페이지)에서 해요. 주소가 없으면 "전화로 문의"가 보여요.</p>
+          <p class="biz-tip">이웃이 멍냥마을에서 바로 결제하면 "주문 관리"로 알려 드려요. 발송 후 송장번호를 입력해 주세요.</p>
           <button type="submit" class="rv-send">${p ? "저장하기" : "올리기"}</button>
           <button type="button" class="cancel" data-sheet-close="1">취소</button>
         </form>`);
@@ -8916,12 +8993,14 @@ function mnSwap(root) {
         const old = gid ? prodOf("g_" + gid) : null;
         const price = parseInt(val("price").replace(/\D/g, ""), 10);
         const off = parseInt(val("off").replace(/\D/g, "") || "0", 10);
-        const data = { biz: biz ? biz.name : "", name: val("name"), cat: val("cat"), pet: val("pet"), price, off, free: !!f.get("free"), link: val("link"), desc: val("desc") };
+        const free = !!f.get("free");
+        const shipFee = free ? 0 : parseInt(val("shipFee").replace(/\D/g, "") || "0", 10);
+        const data = { biz: biz ? biz.name : "", name: val("name"), cat: val("cat"), pet: val("pet"), price, off, free, shipFee, link: "", desc: val("desc") };
         if (!biz) return toast("인증 업체만 올릴 수 있어요.");
         if (!data.name) return toast("상품 이름을 적어 주세요.");
         if (!Number.isFinite(price) || price <= 0) return toast("가격을 숫자로 적어 주세요.");
         if (off < 0 || off > 90) return toast("할인은 0~90% 사이로 적어 주세요.");
-        if (!okLink(data.link)) return toast("구매 주소는 https:// 로 시작해야 해요.");
+        if (!(shipFee >= 0 && shipFee <= 100000)) return toast("배송비를 확인해 주세요.");
         if (!goodPics && !(old && old.photos.length)) return toast("상품 사진을 한 장 이상 골라 주세요.");
         b.disabled = true;
         b.textContent = "올리는 중…";
@@ -8957,6 +9036,322 @@ function mnSwap(root) {
       goodPics = e.target.files && e.target.files.length ? e.target.files : null;
       $("goodPicT").textContent = goodPics ? `📷 사진 ${Math.min(5, goodPics.length)}장 골랐어요` : "📷 상품 사진 고르기 (5장까지)";
     });
+
+    // ===== 스토어 결제: 장바구니 · 주문서 · 토스페이먼츠 · 주문 내역 · 주문 관리 · 정산 =====
+    // 지금은 시험 결제 키예요 (실제로 돈이 나가지 않음). 계약 후 TOSS_CLIENT와 서버의 TOSS_SECRET만 진짜 키로 바꾸면 돼요.
+    const TOSS_CLIENT = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
+    const PAY_TEST = TOSS_CLIENT.startsWith("test_");
+    const FEE_RATE = 0;   // 멍냥마을 판매 수수료 (아직 안 정함)
+    const ORD_ST = { wait: ["결제 대기", "gray"], paid: ["결제 완료", "blue"], ship: ["배송 중", "green"], done: ["구매 확정", "dark"], cancel: ["취소·환불", "red"] };
+    const SHIP_CO = ["CJ대한통운", "롯데택배", "한진택배", "우체국택배", "로젠택배", "기타"];
+    let cart = (() => { try { return JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) { return {}; } })();
+    const cartSave = () => localStorage.setItem("cart", JSON.stringify(cart));
+    const cartN = () => Object.values(cart).reduce((n, q) => n + q, 0);
+    const cartRows = () => Object.entries(cart).map(([gid, qty]) => ({ gid, qty, p: prodOf("g_" + gid) })).filter(r => r.p);
+    const feeOf = rows => Math.max(0, ...rows.map(r => r.p.free ? 0 : r.p.shipFee));
+    const sumOf = rows => rows.reduce((n, r) => n + r.p.sale * r.qty, 0);
+    const ordChip = st => `<span class="od-st ${(ORD_ST[st] || ORD_ST.wait)[1]}">${(ORD_ST[st] || ORD_ST.wait)[0]}</span>`;
+    const testNote = () => PAY_TEST ? '<p class="pay-test">🧪 지금은 <b>시험 결제</b>예요. 실제로 돈이 나가지 않고 상품도 배송되지 않아요.</p>' : "";
+    const shopTop = (t, right = "") => `<div class="pd-top solid"><button type="button" class="pd-ic" data-shop-back="1" aria-label="뒤로">${BACK_SVG}</button><span class="pd-top-t" style="opacity:1">${t}</span>${right || '<span class="pd-ic"></span>'}</div>`;
+    const cartBtn = () => `<button type="button" class="pd-ic cart-ic" data-cart-open="1" aria-label="장바구니">🛒${cartN() ? `<i>${cartN()}</i>` : ""}</button>`;
+    let ord = { mine: null, sales: null, all: null, one: {} };
+    let salesTab = "paid";
+    let payW = null;
+
+    function ordLoad(kind, id) {
+      if (!app.shop || !member()) return;
+      const job = kind === "one" ? app.shop.one(id) : app.shop[kind]();
+      job.then(r => {
+        if (kind === "one") ord.one[id] = r || false; else { ord[kind] = r; r.forEach(o => { ord.one[o.id] = o; }); }
+        if (shop) renderShop();
+      }).catch(e => { console.warn("주문 불러오기 실패:", e); if (kind !== "one") ord[kind] = []; else ord.one[id] = false; if (shop) renderShop(); });
+    }
+    const ordRefresh = () => { ord = { mine: null, sales: null, all: null, one: {} }; };
+
+    const SHOP_PAGES = {
+      cart() {
+        const rows = cartRows();
+        const groups = {};
+        rows.forEach(r => (groups[r.p.s] = groups[r.p.s] || []).push(r));
+        return `${shopTop("장바구니")}
+          <div class="sh-in">${testNote()}
+          ${rows.length ? Object.entries(groups).map(([s, g]) => {
+            const sum = sumOf(g), fee = feeOf(g);
+            return `
+            <div class="ct-card">
+              <button type="button" class="ct-biz" data-seller="${s}">${SELLERS[s].ico} ${esc(SELLERS[s].name)} ›</button>
+              ${g.map(r => `
+                <div class="ct-row">
+                  <button type="button" class="ct-img" data-prod="${r.p.id}">${prodArt(r.p)}</button>
+                  <div class="ct-txt"><b>${esc(r.p.name)}</b><em>${won(r.p.sale)}</em>
+                    <div class="qty"><button type="button" data-cq="${r.gid}:-1" aria-label="빼기">−</button><span>${r.qty}</span><button type="button" data-cq="${r.gid}:1" aria-label="더하기">+</button></div>
+                  </div>
+                  <button type="button" class="ct-del" data-cdel="${r.gid}" aria-label="빼기">✕</button>
+                </div>`).join("")}
+              <div class="ct-sum"><span>상품 ${won(sum)} + 배송비 ${fee ? won(fee) : "무료"}</span><b>${won(sum + fee)}</b></div>
+              <button type="button" class="pd-btn ct-go" data-checkout="${s}">이 업체 상품 주문하기</button>
+            </div>`;
+          }).join("") + '<p class="biz-tip" style="text-align:center">업체마다 따로 주문·배송돼요.</p>'
+            : '<p class="empty">장바구니가 비어 있어요.<br>스토어에서 마음에 드는 상품을 담아 보세요 🛍️</p>'}
+          </div>`;
+      },
+      checkout(c) {
+        const rows = c.now ? [{ gid: c.now.gid, qty: c.now.qty, p: prodOf("g_" + c.now.gid) }].filter(r => r.p) : cartRows().filter(r => r.p.s === c.s);
+        if (!rows.length) return `${shopTop("주문하기")}<div class="sh-in"><p class="empty">주문할 상품이 없어요.</p></div>`;
+        const sum = sumOf(rows), fee = feeOf(rows);
+        let si = {};
+        try { si = JSON.parse(localStorage.getItem("shipInfo") || "{}"); } catch (e) {}
+        return `${shopTop("주문하기")}
+          <form id="payForm" class="sh-in pay-f">${testNote()}
+            <h3 class="pay-h">주문 상품 · ${esc(SELLERS[rows[0].p.s].name)}</h3>
+            ${rows.map(r => `<div class="ct-row ct-sm"><span class="ct-img">${prodArt(r.p)}</span><div class="ct-txt"><b>${esc(r.p.name)}</b><em>${won(r.p.sale)} × ${r.qty}개</em></div></div>`).join("")}
+            <h3 class="pay-h">배송지</h3>
+            <input name="name" maxlength="20" placeholder="받는 분 이름" value="${esc(si.name || "")}" autocomplete="name">
+            <input name="phone" maxlength="20" inputmode="tel" placeholder="받는 분 연락처 (010-0000-0000)" value="${esc(si.phone || "")}" autocomplete="tel">
+            <input name="addr" maxlength="120" placeholder="배송 주소 (도로명 주소와 상세 주소)" value="${esc(si.addr || "")}" autocomplete="street-address">
+            <input name="memo" maxlength="60" placeholder="배송 요청사항 (선택)" value="${esc(si.memo || "")}">
+            <p class="biz-tip">배송지는 이 주문을 보내는 <b>${esc(SELLERS[rows[0].p.s].name)}</b>에게만 전달돼요.</p>
+            <div class="pay-sum">
+              <div><span>상품 금액</span><b>${won(sum)}</b></div>
+              <div><span>배송비</span><b>${fee ? won(fee) : "무료"}</b></div>
+              <div class="tot"><span>결제 금액</span><b>${won(sum + fee)}</b></div>
+            </div>
+            <div id="payMethods"><p class="empty" style="padding:18px 0">결제 수단을 불러오는 중…</p></div>
+            <div id="payAgree"></div>
+            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(SELLERS[rows[0].p.s].name)}</b>이(가) 책임지고, 멍냥마을은 결제를 중개해요. 발송 전에는 주문 내역에서 바로 취소할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
+            <button type="submit" class="pd-btn pay-go" disabled>${won(sum + fee)} 결제하기</button>
+          </form>`;
+      },
+      orders() {
+        if (ord.mine === null) ordLoad("mine");
+        const l = ord.mine;
+        return `${shopTop("주문 내역", cartBtn())}<div class="sh-in">
+          ${!l ? '<p class="empty">불러오는 중…</p>' : !l.length ? '<p class="empty">아직 주문한 상품이 없어요.</p>' : l.map(ordCard).join("")}</div>`;
+      },
+      sales() {
+        if (ord.sales === null) ordLoad("sales");
+        const l = ord.sales || [];
+        const n = st => l.filter(o => o.status === st).length;
+        const rows = l.filter(o => o.status === salesTab);
+        const pay = l.filter(o => ["paid", "ship", "done"].includes(o.status) && !o.test).reduce((a, o) => a + o.amount, 0);
+        return `${shopTop("주문 관리")}<div class="sh-in">
+          <div class="sl-sum"><div><b>${n("paid")}</b><span>새 주문</span></div><div><b>${n("ship")}</b><span>배송 중</span></div><div><b>${won(pay)}</b><span>판매 금액</span></div></div>
+          <div class="seg3 od-tabs">${[["paid", "새 주문"], ["ship", "배송 중"], ["done", "구매 확정"], ["cancel", "취소"]].map(([k, t]) => `<button type="button" class="${salesTab === k ? "on" : ""}" data-sales-tab="${k}">${t}${n(k) ? ` ${n(k)}` : ""}</button>`).join("")}</div>
+          ${!ord.sales ? '<p class="empty">불러오는 중…</p>' : !rows.length ? '<p class="empty">주문이 없어요.</p>' : rows.map(o => ordCard(o, true)).join("")}</div>`;
+      },
+      order(c) {
+        let o = ord.one[c.id];
+        if (o === undefined) { ordLoad("one", c.id); return `${shopTop("주문 상세")}<div class="sh-in"><p class="empty">불러오는 중…</p></div>`; }
+        if (!o) return `${shopTop("주문 상세")}<div class="sh-in"><p class="empty">주문을 찾지 못했어요.</p></div>`;
+        const buyer = o.uid === myUid(), sel = o.seller === myUid() || me.admin;
+        const btns = [];
+        if (buyer && o.status === "wait") btns.push(["drop", "결제 안 한 주문 지우기", ""]);
+        if (buyer && o.status === "paid") btns.push(["cancel", "주문 취소", "warn"]);
+        if (buyer && o.status === "ship") { btns.push(["done", "구매 확정", "main"]); if (!o.refundReq) btns.push(["refund", "환불 요청", "warn"]); }
+        if (sel && o.status === "paid") { btns.push(["ship", "📦 발송 처리 (송장 입력)", "main"]); btns.push(["cancel", "주문 취소·환불", "warn"]); }
+        if (sel && o.status === "ship") btns.push(["cancel", o.refundReq ? "환불 요청 받아 주기 (결제 취소)" : "결제 취소·환불", "warn"]);
+        return `${shopTop("주문 상세")}<div class="sh-in">
+          ${o.test ? '<p class="pay-test">🧪 시험 결제로 만든 주문이에요.</p>' : ""}
+          <div class="od-head">${ordChip(o.status)}<small>${esc(o.when)} · 주문번호 ${esc(o.id.slice(0, 10))}</small></div>
+          <div class="ct-card">
+            <button type="button" class="ct-biz" data-seller="b_${esc(o.seller)}">${esc(o.biz)} ›</button>
+            ${o.items.map(it => `<div class="ct-row ct-sm"><span class="ct-img"><span class="sp-art img">${it.pic ? `<img src="${esc(it.pic)}" alt="" loading="lazy">` : "🛍️"}</span></span><div class="ct-txt"><b>${esc(it.name)}</b><em>${won(it.price)} × ${it.qty}개</em></div></div>`).join("")}
+            <div class="pay-sum"><div><span>상품 금액</span><b>${won(o.goodsSum)}</b></div><div><span>배송비</span><b>${o.shipFee ? won(o.shipFee) : "무료"}</b></div><div class="tot"><span>결제 금액</span><b>${won(o.amount)}</b></div>
+              ${o.method ? `<div><span>결제 수단</span><b>${esc(o.method)}</b></div>` : ""}</div>
+            ${o.receipt ? `<a class="od-link" href="${esc(o.receipt)}" target="_blank" rel="noopener">영수증 보기 ›</a>` : ""}
+          </div>
+          ${o.track ? `<div class="ct-card"><b class="od-h">📦 배송</b><p class="od-p">${esc(o.track.co)} · ${esc(o.track.no)}</p>
+            <a class="od-link" href="https://search.naver.com/search.naver?query=${encodeURIComponent(o.track.co + " " + o.track.no)}" target="_blank" rel="noopener">배송 조회 ›</a></div>` : ""}
+          ${o.refundReq ? `<div class="ct-card warn"><b class="od-h">↩️ 환불 요청</b><p class="od-p">${esc(o.refundReq)}</p></div>` : ""}
+          ${o.status === "cancel" ? `<div class="ct-card"><b class="od-h">취소·환불</b><p class="od-p">${esc(o.cancelReason || "")}${o.paymentKey ? "<br>결제가 취소됐어요. 카드사에 따라 환불까지 며칠 걸릴 수 있어요." : ""}</p></div>` : ""}
+          <div class="ct-card"><b class="od-h">배송지</b><p class="od-p">${esc(o.ship.name)} · ${esc(o.ship.phone)}<br>${esc(o.ship.addr)}${o.ship.memo ? `<br>요청: ${esc(o.ship.memo)}` : ""}</p></div>
+          <div class="od-btns">${btns.map(([a, t, k]) => `<button type="button" class="${k}" data-ord-act="${a}:${esc(o.id)}">${t}</button>`).join("")}</div>
+          ${buyer ? '<p class="biz-tip">발송 전에는 바로 취소할 수 있고, 받은 뒤에는 업체에 환불을 요청할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>' : ""}
+        </div>`;
+      },
+      settle() {
+        if (ord.all === null) ordLoad("all");
+        const l = (ord.all || []).filter(o => ["paid", "ship", "done"].includes(o.status));
+        const real = l.filter(o => !o.test), test = l.filter(o => o.test);
+        const g = {};
+        real.forEach(o => { const x = g[o.seller] = g[o.seller] || { biz: o.biz, n: 0, sum: 0, done: 0 }; x.n++; x.sum += o.amount; if (o.status === "done") x.done += o.amount; });
+        return `${shopTop("정산 장부")}<div class="sh-in">
+          <p class="biz-tip">결제 완료·배송 중·구매 확정 주문의 합계예요. 수수료 ${FEE_RATE * 100}% 기준이고, 실제 업체 정산은 토스페이먼츠 지급대행 계약 후에 해요.</p>
+          ${!ord.all ? '<p class="empty">불러오는 중…</p>' : !Object.keys(g).length ? '<p class="empty">아직 실제 결제가 없어요.</p>' : Object.values(g).map(x => `
+            <div class="ct-card"><b class="od-h">${esc(x.biz)}</b>
+              <div class="pay-sum"><div><span>주문 ${x.n}건</span><b>${won(x.sum)}</b></div><div><span>구매 확정</span><b>${won(x.done)}</b></div>
+              <div class="tot"><span>정산 예정 (수수료 뺀 금액)</span><b>${won(Math.round(x.sum * (1 - FEE_RATE)))}</b></div></div></div>`).join("")}
+          ${test.length ? `<p class="biz-tip">🧪 시험 결제 ${test.length}건 (${won(test.reduce((a, o) => a + o.amount, 0))})은 빼고 계산했어요.</p>` : ""}
+        </div>`;
+      }
+    };
+
+    function ordCard(o, seller) {
+      return `
+        <button type="button" class="od-card" data-ord-open="${esc(o.id)}">
+          <span class="od-top">${ordChip(o.status)}${o.test ? '<i class="od-test">시험</i>' : ""}<small>${esc(o.when)}</small></span>
+          <b>${esc(o.orderName)}</b>
+          <span class="od-sub">${seller ? `${esc(o.ship.name)}님 · ${esc(o.ship.addr.split(" ").slice(0, 3).join(" "))}` : esc(o.biz)}${o.refundReq ? ' · <em class="od-ref">환불 요청</em>' : ""}</span>
+          <em class="od-amt">${won(o.amount)}</em>
+        </button>`;
+    }
+
+    // 토스페이먼츠 결제창 붙이기
+    function loadToss() {
+      if (window.TossPayments) return Promise.resolve();
+      return new Promise((res, rej) => {
+        const sc = document.createElement("script");
+        sc.src = "https://js.tosspayments.com/v2/standard";
+        sc.onload = res;
+        sc.onerror = () => rej(new Error("결제창을 불러오지 못했어요"));
+        document.head.appendChild(sc);
+      });
+    }
+    async function mountPay(c) {
+      const rows = c.now ? [{ qty: c.now.qty, p: prodOf("g_" + c.now.gid) }].filter(r => r.p) : cartRows().filter(r => r.p.s === c.s);
+      if (!rows.length || !$("payMethods")) return;
+      const amount = sumOf(rows) + feeOf(rows);
+      try {
+        await loadToss();
+        const ck = "c_" + String(myUid() || "guest").replace(/[^A-Za-z0-9_\-=.@]/g, "_").slice(0, 48);
+        const widgets = window.TossPayments(TOSS_CLIENT).widgets({ customerKey: ck });
+        $("payMethods").innerHTML = "";
+        await widgets.setAmount({ currency: "KRW", value: amount });
+        await Promise.all([
+          widgets.renderPaymentMethods({ selector: "#payMethods", variantKey: "DEFAULT" }),
+          widgets.renderAgreement({ selector: "#payAgree", variantKey: "AGREEMENT" })
+        ]);
+        payW = { widgets, c };
+        const b = document.querySelector(".pay-go");
+        if (b) b.disabled = false;
+      } catch (e) {
+        console.warn("결제창 실패:", e);
+        if ($("payMethods")) $("payMethods").innerHTML = `<p class="msg bad">결제창을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요. (${esc(e.message || "")})</p>`;
+      }
+    }
+
+    async function paySubmit(form, f) {
+      const b = form.querySelector('[type="submit"]');
+      const c = payW && payW.c;
+      if (!c || !member()) return;
+      const ship = { name: String(f.get("name") || "").trim(), phone: String(f.get("phone") || "").trim(), addr: String(f.get("addr") || "").trim(), memo: String(f.get("memo") || "").trim() };
+      if (!ship.name) return toast("받는 분 이름을 적어 주세요.");
+      if (!/^[0-9+\- ]{9,20}$/.test(ship.phone)) return toast("연락처를 숫자로 적어 주세요.");
+      if (ship.addr.length < 5) return toast("배송 주소를 적어 주세요.");
+      const items = c.now ? [{ gid: c.now.gid, qty: c.now.qty }] : cartRows().filter(r => r.p.s === c.s).map(r => ({ gid: r.gid, qty: r.qty }));
+      localStorage.setItem("shipInfo", JSON.stringify(ship));
+      b.disabled = true;
+      b.textContent = "주문 만드는 중…";
+      try {
+        const o = await app.shop.call("orderCreate", { items, ship });
+        await payW.widgets.setAmount({ currency: "KRW", value: o.amount });
+        localStorage.setItem("payNow", JSON.stringify({ orderId: o.orderId, gids: c.now ? [] : items.map(x => x.gid) }));
+        const base = location.origin + location.pathname;
+        await payW.widgets.requestPayment({ orderId: o.orderId, orderName: o.orderName, customerName: ship.name, successUrl: base + "?pay=ok", failUrl: base + "?pay=fail" });
+      } catch (err) {
+        console.warn("결제 시작 실패:", err);
+        b.disabled = false;
+        b.textContent = "다시 결제하기";
+        if (err && err.code === "USER_CANCEL") return toast("결제를 취소했어요.");
+        toast(String(err.message || err.code || "결제를 시작하지 못했어요."));
+      }
+    }
+
+    // 결제창에서 돌아왔을 때 (?pay=ok&paymentKey&orderId&amount / ?pay=fail&code&message&orderId)
+    async function payReturn(tries = 0) {
+      const q = new URLSearchParams(location.search);
+      const pay = q.get("pay");
+      if (!pay) return;
+      if (!app.shop || !app.auth || !app.auth.uid || !app.auth.uid() || !member()) {
+        if (tries < 60) setTimeout(() => payReturn(tries + 1), 300);
+        return;
+      }
+      history.replaceState(null, "", location.pathname);
+      const orderId = q.get("orderId");
+      if (pay === "fail") {
+        toast(q.get("code") === "PAY_PROCESS_CANCELED" ? "결제를 취소했어요." : "결제하지 못했어요. " + (q.get("message") || ""));
+        if (orderId) app.shop.call("orderAct", { act: "drop", orderId }).catch(() => {});
+        return;
+      }
+      toast("결제를 확인하고 있어요…");
+      try {
+        await app.shop.call("orderConfirm", { paymentKey: q.get("paymentKey"), orderId, amount: Number(q.get("amount")) });
+        let pn = {};
+        try { pn = JSON.parse(localStorage.getItem("payNow") || "{}"); } catch (e) {}
+        if (pn.orderId === orderId) { (pn.gids || []).forEach(g => delete cart[g]); cartSave(); localStorage.removeItem("payNow"); }
+        ordRefresh();
+        toast("주문을 마쳤어요! 업체에 바로 알려 드렸어요 🛍️");
+        openShop({ v: "order", id: orderId });
+      } catch (err) {
+        console.warn("결제 확인 실패:", err);
+        alert("결제를 확인하지 못했어요.\n" + (err.message || "") + "\n돈이 빠져나갔다면 주문 내역을 확인하거나 문의해 주세요.");
+      }
+    }
+    setTimeout(payReturn, 500);
+
+    function payClick(ds, btn) {
+      if (ds.cartOpen) { openShop({ v: "cart" }); return true; }
+      if (ds.ordList) { if (!member()) { openGate("welcome", "주문 내역은 회원만 볼 수 있어요 🐾"); return true; } ord.mine = null; openShop({ v: "orders" }); return true; }
+      if (ds.salesOpen) { ord.sales = null; openShop({ v: "sales" }); return true; }
+      if (ds.settleOpen) { ord.all = null; openShop({ v: "settle" }); return true; }
+      if (ds.salesTab) { salesTab = ds.salesTab; renderShop(); return true; }
+      if (ds.ordOpen) { openShop({ v: "order", id: ds.ordOpen }); return true; }
+      if (ds.cartAdd || ds.buyNow) {
+        const gid = ds.cartAdd || ds.buyNow;
+        const p = prodOf("g_" + gid);
+        if (!p) return true;
+        if (!member()) { openGate("welcome", "상품 주문은 회원만 할 수 있어요 🐾"); return true; }
+        if (p.uid === myUid()) { toast("우리 업체 상품은 주문할 수 없어요."); return true; }
+        if (ds.buyNow) { openShop({ v: "checkout", s: p.s, now: { gid, qty: 1 } }); return true; }
+        cart[gid] = Math.min(99, (cart[gid] || 0) + 1);
+        cartSave();
+        toast("장바구니에 담았어요 🛒");
+        renderShop();
+        return true;
+      }
+      if (ds.cq) {
+        const [gid, d] = ds.cq.split(":");
+        cart[gid] = Math.max(1, Math.min(99, (cart[gid] || 1) + Number(d)));
+        cartSave(); renderShop(); return true;
+      }
+      if (ds.cdel) { delete cart[ds.cdel]; cartSave(); renderShop(); return true; }
+      if (ds.checkout) {
+        if (!member()) { openGate("welcome", "상품 주문은 회원만 할 수 있어요 🐾"); return true; }
+        openShop({ v: "checkout", s: ds.checkout }); return true;
+      }
+      if (ds.ordAct) {
+        const [act, id] = ds.ordAct.split(":");
+        const data = { act, orderId: id };
+        if (act === "drop" && !confirm("결제하지 않은 주문을 지울까요?")) return true;
+        if (act === "done" && !confirm("상품을 잘 받으셨나요?\n구매 확정 뒤에는 취소할 수 없어요.")) return true;
+        if (act === "cancel") {
+          const r = prompt("취소·환불 사유를 적어 주세요", "");
+          if (r == null) return true;
+          if (!confirm("결제를 취소하고 전액 환불할까요?\n되돌릴 수 없어요.")) return true;
+          data.reason = r;
+        }
+        if (act === "refund") {
+          const r = prompt("환불 사유를 적어 주세요 (업체에 전달돼요)", "");
+          if (!r) return true;
+          data.reason = r;
+        }
+        if (act === "ship") {
+          const co = prompt(`택배사를 적어 주세요\n(${SHIP_CO.join(", ")})`, SHIP_CO[0]);
+          if (!co) return true;
+          const no = prompt("송장번호를 적어 주세요", "");
+          if (!no) return true;
+          data.co = co; data.no = no;
+        }
+        btn.disabled = true;
+        app.shop.call("orderAct", data).then(() => {
+          toast({ drop: "주문을 지웠어요.", cancel: "취소·환불했어요.", refund: "환불을 요청했어요. 업체에 알려 드렸어요.", ship: "발송 처리했어요. 이웃에게 알려 드렸어요.", done: "구매 확정했어요. 고마워요!" }[act]);
+          ordRefresh();
+          if (act === "drop") shopBack(); else renderShop();
+        }).catch(err => { btn.disabled = false; toast(String(err.message || "처리하지 못했어요.")); });
+        return true;
+      }
+      return false;
+    }
 
     // ===== 멍냥마을의 기부 약속 =====
     const GIVE_RATE = 5;          // 순이익의 몇 %
@@ -9322,6 +9717,7 @@ function mnSwap(root) {
       if (srClick(ds)) return;
       if (pushPrefClick(ds)) return;
       if (bizClick(ds, btn)) return;
+      if (payClick(ds, btn)) return;
       if (ds.give) { openGive(); return; }
       if (ds.unhide && app.posts && app.posts.unhide) {
         const [k, ...r] = ds.unhide.split(":");
@@ -9948,6 +10344,7 @@ function mnSwap(root) {
       if (form.closest("#gate")) return;   // 시작·로그인·가입 화면은 따로 처리
 
       if (await bizSubmit(form, f)) return;
+      if (form.getAttribute("id") === "payForm") return paySubmit(form, f);
 
       if (form.getAttribute("id") === "planForm") {
         const r = room;
@@ -10861,6 +11258,20 @@ function mnSwap(root) {
         },
         reject: (uid, note) => updateDoc(doc(db, "bizApply", uid), { state: "no", note: String(note || "").slice(0, 100) }),
         drop: uid => deleteDoc(doc(db, "biz", uid))
+      };
+
+      // ===== 스토어 주문 (만들기·결제 확인·취소는 서버 함수) =====
+      const ordRow = x => ({ id: x.id, ...x.data(), t: ms(x.get("createdAt")), when: when(x.get("createdAt")) });
+      const byNew = a => a.sort((p, q) => q.t - p.t);
+      app.shop = {
+        call: async (name, data) => {
+          const { getFunctions, httpsCallable } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-functions.js`);
+          return (await httpsCallable(getFunctions(fb, "asia-northeast3"), name)(data)).data;
+        },
+        mine: async () => byNew((await getDocs(query(collection(db, "orders"), where("uid", "==", auth.currentUser.uid), limit(200)))).docs.map(ordRow)),
+        sales: async () => byNew((await getDocs(query(collection(db, "orders"), where("seller", "==", auth.currentUser.uid), limit(300)))).docs.map(ordRow)),
+        all: async () => byNew((await getDocs(query(collection(db, "orders"), limit(1000)))).docs.map(ordRow)),
+        one: async id => { const sn = await getDoc(doc(db, "orders", id)); return sn.exists() ? ordRow(sn) : null; }
       };
 
       // 내가 쓴 글 (최신 30개)
