@@ -13,6 +13,10 @@ const cut = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n 
 // 한 사람의 모든 기기로 보내기 (없어진 기기는 지우기)
 async function pushTo(uid, msg) {
   if (!uid) return;
+  if (msg.type) {
+    const pref = await db.collection("push").doc(uid).get().catch(() => null);
+    if (pref && pref.exists && (pref.get("off") || {})[msg.type]) return;   // 이 종류는 끈 사람
+  }
   const col = db.collection("push").doc(uid).collection("tokens");
   const snap = await col.limit(10).get();
   const tokens = snap.docs.map(d => d.id);
@@ -37,7 +41,7 @@ exports.onDm = onDocumentCreated("rooms/{roomId}/msgs/{msgId}", async e => {
   if (!peer || (room.mute && room.mute[peer])) return;
   const nick = ((room.info || {})[m.uid] || {}).nick || "이웃";
   const body = m.img ? "📷 사진을 보냈어요" : m.plan ? `📅 약속: ${m.plan.when} · ${m.plan.place}` : m.text;
-  await pushTo(peer, { title: `💬 ${nick}`, body, url: "./#room/" + e.params.roomId, tag: "room_" + e.params.roomId });
+  await pushTo(peer, { title: `💬 ${nick}`, body, type: "chat", url: "./#room/" + e.params.roomId, tag: "room_" + e.params.roomId });
 });
 
 // 알림함에 새 알림 → 그 사람에게
@@ -52,7 +56,7 @@ exports.onNote = onDocumentCreated("notes/{uid}/items/{id}", async e => {
   if (!n || !NOTE[n.type]) return;
   const [k, id] = String(n.ref || "").split(":");
   const url = (k === "star" || k === "talk") && id ? `./#${k}/${id}` : "./#notes";
-  await pushTo(e.params.uid, { title: NOTE[n.type](n), body: n.text || "눌러서 확인해 보세요", url, tag: n.type === "like" ? "like_" + id : "note" });
+  await pushTo(e.params.uid, { title: NOTE[n.type](n), body: n.text || "눌러서 확인해 보세요", type: "note", url, tag: n.type === "like" ? "like_" + id : "note" });
 });
 
 // 마켓 새 물건 → 키워드 알림을 걸어 둔 사람에게
@@ -66,7 +70,7 @@ exports.onUsed = onDocumentCreated("used/{id}", async e => {
   alerts.forEach(a => {
     if (a.id === x.uid) return;
     const hit = (a.get("words") || []).find(w => norm(w).length >= 2 && text.includes(norm(w)));
-    if (hit) jobs.push(pushTo(a.id, { title: `🔔 '${hit}' 새 물건이 올라왔어요`, body: `${x.name} · ${x.price} · ${x.town}`, url: "./#p/used/" + e.params.id, tag: "kw_" + e.params.id }));
+    if (hit) jobs.push(pushTo(a.id, { title: `🔔 '${hit}' 새 물건이 올라왔어요`, body: `${x.name} · ${x.price} · ${x.town}`, type: "kw", url: "./#p/used/" + e.params.id, tag: "kw_" + e.params.id }));
   });
   await Promise.all(jobs);
 });
@@ -80,7 +84,7 @@ exports.onLost = onDocumentCreated("lost/{id}", async e => {
   const users = await db.collection("users").where("town", ">=", gu).where("town", "<=", gu + "").limit(1000).get();
   const title = x.type === "seen" ? `👀 ${gu}에서 이런 아이를 봤대요` : `🚨 ${gu}에서 아이를 찾고 있어요`;
   await Promise.all(users.docs.filter(u => u.id !== x.uid).map(u =>
-    pushTo(u.id, { title, body: `${x.title} · ${x.place} (${x.desc})`, url: "./#lost/" + e.params.id, tag: "lost_" + e.params.id })));
+    pushTo(u.id, { title, body: `${x.title} · ${x.place} (${x.desc})`, type: "lost", url: "./#lost/" + e.params.id, tag: "lost_" + e.params.id })));
 });
 
 // 관리자 통계: 가입자 · 접속자 · 글 수 (관리자만)
@@ -96,8 +100,19 @@ exports.onReport = onDocumentCreated("reports/{id}", async e => {
   if (!r) return;
   const open = await db.collection("reports").limit(50).get().catch(() => null);
   const n = open && !open.empty ? open.size : 0;
+  // 같은 글에 서로 다른 이웃 3명이 신고하면 자동으로 숨기기 (관리자가 확인 후 풀거나 지움)
+  let hid = false;
+  if (POST_KINDS.includes(r.kind) && r.kind !== "chat" && /^[\w-]{1,40}$/.test(String(r.postId || ""))) {
+    const same = await db.collection("reports").where("postId", "==", r.postId).limit(10).get().catch(() => null);
+    const who = new Set(same ? same.docs.filter(d => d.get("kind") === r.kind).map(d => d.get("uid")) : []);
+    if (who.size >= 3) {
+      const ref = db.collection(r.kind).doc(r.postId);
+      const p = await ref.get();
+      if (p.exists && p.get("hidden") !== true && p.get("uid") !== ADMIN_UID) { await ref.update({ hidden: true }); hid = true; }
+    }
+  }
   await pushTo(ADMIN_UID, {
-    title: `🚩 새 신고 · ${KIND_KO[r.kind] || "글"}`,
+    title: `🚩 ${hid ? "신고 3번 · 글을 숨겼어요" : "새 신고"} · ${KIND_KO[r.kind] || "글"}`,
     body: `사유: ${r.reason || "-"}${n > 1 ? ` (처리 안 한 신고 ${n}건)` : ""}`,
     url: "./#admin",
     tag: "report"
@@ -174,7 +189,7 @@ exports.healthDaily = onSchedule({ schedule: "0 9 * * *", timeZone: "Asia/Seoul"
     const who = x => (x.pet ? x.pet + " " : "") + x.name;
     const title = now.length ? `💉 오늘은 ${who(pick[0])} 날이에요` : `💉 내일은 ${who(pick[0])} 날이에요`;
     const body = pick.length > 1 ? `외 ${pick.length - 1}개 일정이 있어요. 눌러서 확인해 보세요` : "잊지 말고 챙겨 주세요 🐾 다 하면 ‘했어요’를 눌러 주세요";
-    await pushTo(d.id, { title, body, url: "./#health", tag: "health" });
+    await pushTo(d.id, { title, body, type: "health", url: "./#health", tag: "health" });
   }));
 });
 

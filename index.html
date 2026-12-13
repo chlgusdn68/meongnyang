@@ -4116,6 +4116,39 @@
     .ts-card em { font-style: normal; color: #c0703f; font-weight: 600; }
     .ts-btns { display: flex; gap: 6px; margin-top: 12px; }
     .ts-btns button { flex: 1 1 0; width: auto; min-width: 0; margin: 0; border: 0; background: #f6f1ea; color: var(--ink, #2b2520); border-radius: 12px; padding: 10px 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .pp-list { width: 100%; margin: 14px 0 6px; text-align: left; }
+    .pp-row { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin: 0 !important; padding: 12px 2px !important; border: 0 !important; border-bottom: 1px solid #f2ede6 !important; border-radius: 0 !important; background: none !important; text-align: left; color: var(--ink, #2b2520) !important; }
+    .pp-row span { display: flex; flex-direction: column; gap: 2px; }
+    .pp-row b { font-weight: 500; font-size: 14.5px; }
+    .pp-row small { font-size: 12px; color: #9a9088; }
+    .pp-sw { flex: none; width: 44px; height: 26px; border-radius: 99px; background: #ddd5cc; position: relative; transition: background .2s; }
+    .pp-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: left .2s; }
+    .pp-sw.on { background: #c0703f; }
+    .pp-sw.on::after { left: 21px; }
+    .pd-tag.mt { background: #eef1f5; color: #5b6b80; }
+    .pd-tag.mt.warm { background: #e8f5ee; color: #2f8f5b; }
+    .pd-tag.mt.hot { background: #fdeee4; color: #c0602f; }
+    .mt-box { width: 100%; margin: 12px 0 2px; text-align: left; }
+    .mt-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: #8a8178; }
+    .mt-top b { font-size: 16px; font-weight: 600; color: #5b6b80; }
+    .mt-top b.warm { color: #2f8f5b; } .mt-top b.hot { color: #c0602f; }
+    .mt-bar { height: 7px; border-radius: 99px; background: #efe9e1; margin: 6px 0 5px; overflow: hidden; }
+    .mt-bar i { display: block; height: 100%; border-radius: 99px; background: #8fa3bd; }
+    .mt-bar i.warm { background: #4fb07b; } .mt-bar i.hot { background: #e58a4e; }
+    .mt-box small { font-size: 11.5px; color: #a39a91; }
+    .lm-seg { display: flex; gap: 6px; margin: 0 16px 10px; }
+    .lm-seg button { flex: 1; width: auto; margin: 0; border: 0; border-radius: 12px; padding: 9px; background: #fff; color: #8a8178; font-size: 13.5px; font-weight: 500; }
+    .lm-seg button.on { background: var(--ink, #2b2520); color: #fff; }
+    .lm-slot { margin: 0 16px; height: 62vh; min-height: 320px; border-radius: 20px; overflow: hidden; background: #e9e4dc; }
+    .lost-map { width: 100%; height: 100%; }
+    .lm-note { margin: 8px 18px 0; font-size: 12px; color: #9a9088; }
+    .lm-pin { border-radius: 50%; background: #fff; border: 3px solid #e0533d; display: grid !important; place-items: center; font-size: 19px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+    .lm-pin.seen { border-color: #e0a23d; } .lm-pin.found { border-color: #4fb07b; }
+    .lm-pin img { width: 100%; height: 100%; object-fit: cover; }
+    .lm-pop { display: flex; flex-direction: column; gap: 4px; min-width: 170px; font-family: inherit; }
+    .lm-pop b { font-weight: 600; font-size: 13.5px; }
+    .lm-pop small { font-size: 12px; color: #8a8178; }
+    .lm-pop button { margin: 6px 0 0; border: 0; border-radius: 10px; padding: 8px; background: #c0703f; color: #fff; font-size: 13px; width: 100%; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -5119,6 +5152,7 @@
           ${copy ? `<button type="button" data-copy="${esc(id)}">📋 복사</button>` : ""}
           <button type="button" data-report-start="${kind}:${esc(id)}">🚨 신고하기</button>
           ${x.u ? `<button type="button" data-block="${esc(x.u)}" data-block-nick="${nick}">🙈 ${nick} 님 차단하기</button>` : ""}
+          ${me.admin && x.hidden ? `<button type="button" data-unhide="${kind}:${esc(id)}">👀 숨김 풀기 (관리자)</button>` : ""}
           ${me.admin ? `<button type="button" class="warn" data-del="${kind}:${esc(id)}">🗑️ 글 삭제 (관리자)</button>` : ""}
           ${me.admin && x.u && !x.admin ? `<button type="button" class="warn" data-ban="${esc(x.u)}" data-ban-nick="${nick}">⛔ ${nick} 님 이용 정지 (관리자)</button>` : ""}
           <button type="button" class="cancel" data-sheet-close="1">취소</button>
@@ -5787,13 +5821,14 @@
             </div>
             ${x.mine
               ? `<span class="pd-tag me">내 글</span>`
-              : `<span class="pd-tag">${used ? "🐾 멍냥 이웃" : lost ? "🐾 이웃" : "🏠 보호자"}</span>`}
+              : used && x.u ? mannerChip(x.u) : `<span class="pd-tag">${lost ? "🐾 이웃" : "🏠 보호자"}</span>`}
             ${x.u ? '<svg class="pd-go" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}
           </${x.u ? "button" : "div"}>
 
           <div class="pd-main">
             <span class="pd-chip${lost ? " lost" : ""}">${used ? "중고거래" : lost ? LOST_T[seen ? "seen" : "lost"] : "입양"}</span>${x.st ? `<span class="pd-chip st ${x.st}">${ST_NAME[kind][x.st]}</span>` : ""}
             <h1 class="pd-title">${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</h1>
+            ${x.hidden ? '<p class="demo-note">🚩 신고가 여러 번 들어와 다른 이웃에게는 숨겨진 글이에요. 관리자가 확인한 뒤 다시 보이거나 지워져요.</p>' : ""}
             ${x.demo ? '<p class="demo-note">화면을 보여 드리려고 만든 예시 글이에요. 실제 거래·분양은 할 수 없어요.</p>' : ""}
             ${used ? `<p class="pd-price${/나눔|무료/.test(v[2] || "") || v[2] === "0원" ? " free" : ""}">${won}</p>` : ""}
             <p class="pd-meta">${x.t ? ago(x.t) : "방금"}${x.edited ? " · 수정됨" : ""}</p>
@@ -7299,6 +7334,60 @@
     ST_NAME.lost = { "": "찾는 중", found: "찾았어요" };
     let petsSeg = "adopt";    // 유기펫 탭: adopt(입양) · lost(실종·목격)
     let lostF = "";           // 실종 목록 거르기: "" · lost · seen · found
+    let lostMapOn = false;    // 실종: 지도로 보기
+
+    // ===== 실종 지도 (Leaflet + OpenStreetMap) =====
+    let LF = null, lmap = null, lmapEl = null, lmapLayer = null, lmapFit = false;
+    function loadLeaflet() {
+      if (LF) return LF;
+      LF = new Promise((res, rej) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+        css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; css.crossOrigin = "";
+        document.head.appendChild(css);
+        const js = document.createElement("script");
+        js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; js.crossOrigin = "";
+        js.onload = () => res(window.L); js.onerror = () => { LF = null; rej(new Error("지도 불러오기 실패")); };
+        document.head.appendChild(js);
+      });
+      return LF;
+    }
+    async function mountLostMap(rows) {
+      const slot = $("lostMapSlot");
+      if (!slot) return;
+      let L;
+      try { L = await loadLeaflet(); } catch (e) { slot.innerHTML = '<p class="empty">지도를 불러오지 못했어요. 잠시 후 다시 해 주세요.</p>'; return; }
+      if (!$("lostMapSlot")) return;
+      const c = myPin() || myGeo || { lat: 35.1596, lng: 129.0603 };
+      if (!lmap) {
+        lmapEl = document.createElement("div");
+        lmapEl.className = "lost-map";
+        $("lostMapSlot").appendChild(lmapEl);
+        lmap = L.map(lmapEl, { zoomControl: false, attributionControl: true }).setView([c.lat, c.lng], 13);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(lmap);
+        L.control.zoom({ position: "bottomright" }).addTo(lmap);
+        lmapLayer = L.layerGroup().addTo(lmap);
+        if (myPin() || myGeo) L.circle([c.lat, c.lng], { radius: 3000, color: "#c0703f", weight: 1, fillOpacity: .05 }).addTo(lmap);
+      } else $("lostMapSlot").appendChild(lmapEl);
+      setTimeout(() => lmap.invalidateSize(), 30);
+      lmapLayer.clearLayers();
+      const seenAt = {};
+      const pts = [];
+      rows.forEach(x => {
+        if (typeof x.lat !== "number" || typeof x.lng !== "number") return;
+        const k = x.lat + "," + x.lng, i = seenAt[k] = (seenAt[k] || 0) + 1;
+        const a = i * 2.4, r = i > 1 ? 0.0018 * Math.sqrt(i) : 0;   // 같은 자리 글은 조금씩 비켜서
+        const ll = [x.lat + r * Math.sin(a), x.lng + r * Math.cos(a)];
+        const kind = x.st === "found" ? "found" : x.type === "seen" ? "seen" : "lost";
+        const ph = photoOf(x);
+        const icon = L.divIcon({ className: "lm-pin " + kind, html: ph ? `<img src="${esc(ph.t || ph.u)}" alt="">` : (kind === "found" ? "🎉" : kind === "seen" ? "👀" : "🚨"), iconSize: [42, 42], iconAnchor: [21, 21] });
+        L.marker(ll, { icon }).addTo(lmapLayer).bindPopup(`<div class="lm-pop"><b>${kind === "found" ? "🎉 찾았어요" : kind === "seen" ? "👀 목격" : "🚨 실종"} · ${esc(vals(x)[0] || "")}</b><small>${esc(x.place || "")}${x.t ? " · " + ago(x.t) : ""}</small><button type="button" data-post="lost:${esc(x.id)}">자세히 보기</button></div>`);
+        pts.push(ll);
+      });
+      if (!lmapFit && pts.length && !(myPin() || myGeo)) { lmap.fitBounds(pts, { padding: [30, 30], maxZoom: 14 }); }
+      lmapFit = true;
+    }
     const lostActive = () => (d.lost || []).filter(x => x.st !== "found" && (!x.u || !blocked[x.u]));
 
     const lostCard = x => {
@@ -7332,6 +7421,8 @@
       need("lost");
       const rows = (d.lost || []).filter(x => !x.u || !blocked[x.u]).filter(x =>
         !lostF ? true : lostF === "found" ? x.st === "found" : (x.type || "lost") === lostF && x.st !== "found");
+      const noGeo = rows.filter(x => typeof x.lat !== "number").length;
+      if (lostMapOn) setTimeout(() => mountLostMap(rows), 0);
       const items = rows.length ? rows.map(lostCard).join("")
         : app.loaded && app.loaded("lost") ? '<p class="empty">지금은 올라온 글이 없어요 🙏<br>잃어버렸거나 길에서 본 아이가 있으면 알려 주세요.</p>' : "";
       return `
@@ -7340,7 +7431,11 @@
           <p class="sub-line">실종 · 목격 글은 우리 동네 이웃 모두에게 보여요</p>
         </div>
         <div class="sh-filter"><div class="seg3">${[["", "전체"], ["lost", "🚨 실종"], ["seen", "👀 목격"], ["found", "🎉 찾음"]].map(([k, t]) => `<button type="button" class="${lostF === k ? "on" : ""}" data-lost-f="${k}">${t}</button>`).join("")}</div></div>
-        <div class="lc-list">${items}</div>
+        <div class="lm-seg"><button type="button" class="${lostMapOn ? "" : "on"}" data-lost-map="0">📋 목록</button><button type="button" class="${lostMapOn ? "on" : ""}" data-lost-map="1">🗺️ 지도</button></div>
+        ${lostMapOn
+          ? `<div id="lostMapSlot" class="lm-slot"></div>
+             <p class="lm-note">핀은 글을 올린 곳 근처(약 1km 단위)예요.${noGeo ? ` 위치가 없는 글 ${noGeo}개는 목록에서 봐 주세요.` : ""}</p>`
+          : `<div class="lc-list">${items}</div>`}
         ${moreBtn("lost")}
         <button type="button" class="fab lost" data-write="lost">＋ 실종 · 목격 알리기</button>`;
     }
@@ -7639,7 +7734,7 @@
 
     function pushBox() {
       if (!member()) return "";
-      if (pushOn()) return `<div class="push-box on"><span>📲 폰 알림이 켜져 있어요</span><button type="button" data-push-off="1">끄기</button></div>`;
+      if (pushOn()) return `<div class="push-box on"><span>📲 폰 알림이 켜져 있어요</span><button type="button" data-push-prefs="1">종류 고르기</button><button type="button" data-push-off="1">끄기</button></div>`;
       if (isIOS && !standalone) return `<div class="push-box"><span><b>📲 폰으로 알림 받기</b><small>아이폰은 Safari 아래 공유 버튼 → <b>홈 화면에 추가</b>를 한 뒤, 홈 화면의 멍냥마을 앱에서 켤 수 있어요.</small></span></div>`;
       if (typeof Notification === "undefined" || !("serviceWorker" in navigator)) return `<div class="push-box"><span><b>📲 폰 알림</b><small>이 브라우저는 알림을 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.</small></span></div>`;
       if (Notification.permission === "denied") return `<div class="push-box"><span><b>📲 알림이 막혀 있어요</b><small>폰 설정 → 앱(또는 브라우저) → 알림에서 멍냥마을을 허용해 주세요.</small></span></div>`;
@@ -8158,6 +8253,67 @@
       return false;
     }
 
+    // ===== 매너 온도: 처음 36.5°C, 받은 거래 후기·칭찬이 쌓이면 올라감 =====
+    const mtCache = {}, mtBusy = {};
+    const mannerOf = rv => Math.min(99, 36.5 + rv.length * 0.4 + rv.reduce((n, r) => n + (r.tags || []).length, 0) * 0.1);
+    const mtCls = v => v >= 40 ? "hot" : v >= 37 ? "warm" : "";
+    function mannerChip(uid) {
+      if (!uid) return "";
+      const v = mtCache[uid];
+      if (v == null && app.reviews && !mtBusy[uid]) {
+        mtBusy[uid] = 1;
+        app.reviews.of(uid).then(l => {
+          mtCache[uid] = mannerOf(l);
+          document.querySelectorAll(`[data-mt="${CSS.escape(uid)}"]`).forEach(e => { e.outerHTML = mannerChip(uid); });
+        }).catch(() => { mtBusy[uid] = 0; });
+      }
+      const t = v == null ? 36.5 : v;
+      return `<span class="pd-tag mt ${mtCls(t)}" data-mt="${esc(uid)}">🌡️ ${t.toFixed(1)}°C</span>`;
+    }
+    function mannerBar(rv) {
+      if (!rv) return "";
+      const v = mannerOf(rv);
+      const pct = Math.max(4, Math.min(100, (v - 30) / 20 * 100));
+      return `<div class="mt-box"><div class="mt-top"><span>매너 온도</span><b class="${mtCls(v)}">${v.toFixed(1)}°C</b></div>
+        <div class="mt-bar"><i class="${mtCls(v)}" style="width:${pct}%"></i></div>
+        <small>${rv.length ? `거래 후기 ${rv.length}개로 쌓인 온도예요` : "처음엔 모두 36.5°C로 시작해요"}</small></div>`;
+    }
+
+    // ===== 알림 종류 고르기 =====
+    const PUSH_KINDS = [["chat", "💬 채팅", "새 1:1 채팅 메시지"], ["note", "❤️ 댓글 · 발바닥 · 후기", "내 글에 달린 반응"], ["kw", "🔔 키워드 물건", "등록한 키워드가 들어간 새 물건"], ["lost", "🚨 우리 동네 실종", "가까운 곳의 실종 · 목격 소식"], ["health", "💉 건강 수첩", "예방접종 · 구충제 날짜"]];
+    let pushOff = null;
+    async function openPushPrefs() {
+      if (!app.push || !app.push.getPrefs) return;
+      try { pushOff = await app.push.getPrefs(); } catch (e) { pushOff = {}; }
+      renderPushPrefs();
+    }
+    function renderPushPrefs() {
+      $("sheet").innerHTML = `
+        <button type="button" class="sheet-bg" data-sheet-close="1" aria-label="닫기"></button>
+        <div class="sheet-panel">
+          <div class="grab"></div>
+          <b class="sheet-nick">🔔 받을 알림 고르기</b>
+          <div class="pp-list">${PUSH_KINDS.map(([k, t, sub]) => `
+            <button type="button" class="pp-row" data-pp="${k}">
+              <span><b>${t}</b><small>${sub}</small></span>
+              <i class="pp-sw${pushOff[k] ? "" : " on"}"></i>
+            </button>`).join("")}</div>
+          <button type="button" class="cancel" data-sheet-close="1">닫기</button>
+        </div>`;
+      $("sheet").className = "show";
+    }
+    function pushPrefClick(ds) {
+      if (ds.pushPrefs) { openPushPrefs(); return true; }
+      if (ds.pp && pushOff) {
+        pushOff = { ...pushOff, [ds.pp]: !pushOff[ds.pp] };
+        Object.keys(pushOff).forEach(k => { if (!pushOff[k]) delete pushOff[k]; });
+        renderPushPrefs();
+        app.push.setPrefs(pushOff).catch(e => { console.warn("알림 설정 저장 실패:", e); toast("저장하지 못했어요. 잠시 후 다시 해 주세요."); });
+        return true;
+      }
+      return false;
+    }
+
     // ===== 통합 검색 =====
     const SR_KINDS = [["used", "🛍️ 마켓"], ["pets", "🐾 유기펫"], ["lost", "🚨 실종·목격"], ["talk", "💬 이야기"], ["star", "📸 펫스타"], ["places", "📍 추천 장소"], ["walk", "🦮 산책 모임"]];
     const SR_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -8271,7 +8427,7 @@
       renderProfile();
       $("prof").scrollTop = 0;
       if (!app.users) return;
-      if (app.reviews) app.reviews.of(uid).then(l => { if (prof && prof.uid === uid) { prof.reviews = l; renderProfile(); } })
+      if (app.reviews) app.reviews.of(uid).then(l => { mtCache[uid] = mannerOf(l); if (prof && prof.uid === uid) { prof.reviews = l; renderProfile(); } })
         .catch(e => { console.warn("후기 불러오기 실패:", e); if (prof && prof.uid === uid) { prof.reviews = []; renderProfile(); } });
       Promise.all([app.users.get(uid), app.users.posts(uid)]).then(([u, rows]) => {
         if (!prof || prof.uid !== uid) return;
@@ -8314,6 +8470,7 @@
             <span class="pf-ava">${u.gone ? "🐾" : av(u.ava, u.photo)}</span>
             <b class="pf-nick">${u.gone ? "찾을 수 없는 이웃" : esc(u.nick || "…")}${u.admin ? '<span class="badge">관리자</span>' : ""}</b>
             <p class="pf-town">${u.gone ? "탈퇴했거나 정보를 볼 수 없어요" : `📍 ${esc(u.town || "우리 동네")} ${townBadge(u.townAt)}`}</p>
+            ${u.gone ? "" : mannerBar(prof.reviews)}
             ${badgeRow(prof.reviews)}
             <div class="pf-stats">${tabs.map(([k, t]) => `<button type="button" class="${prof.tab === k ? "on" : ""}" data-prof-tab="${k}"><b>${n(k)}</b><span>${t}</span></button>`).join("")}</div>
             ${u.pets && u.pets.length ? petChips(u.pets, false) : ""}
@@ -8444,6 +8601,13 @@
 
       if (ds.welcome) { closeMy(); openWelcome(); }
       if (srClick(ds)) return;
+      if (pushPrefClick(ds)) return;
+      if (ds.unhide && app.posts && app.posts.unhide) {
+        const [k, ...r] = ds.unhide.split(":");
+        closeSheet();
+        app.posts.unhide(k, r.join(":")).then(() => toast("숨김을 풀었어요. 다시 모두에게 보여요.")).catch(e => { console.warn(e); toast("풀지 못했어요."); });
+        return;
+      }
       if (ds.tsHide) { try { localStorage.setItem("tsHide", "1"); } catch (e) {} draw(); toast("동네 카드를 닫았어요"); return; }
       if (ds.tsTalk) { if (needTown()) { view = "이야기"; cur = "🏠 홈"; draw(); openWrite("talk"); } return; }
       if (ds.tsInvite) {
@@ -8467,6 +8631,7 @@
       // 실종 · 채팅 사진·약속 · 장소 · 키워드
       if (ds.petsSeg) { petsSeg = ds.petsSeg; draw(); window.scrollTo(0, 0); }
       if (ds.lostF !== undefined) { lostF = ds.lostF; draw(); }
+      if (ds.lostMap !== undefined) { lostMapOn = ds.lostMap === "1"; draw(); }
       if (ds.lostAll) { cur = "🐾 유기펫"; petsSeg = "lost"; draw(); window.scrollTo(0, 0); }
       if (ds.lostShare) shareLost(ds.lostShare);
       if (ds.lType && w) {
@@ -9601,8 +9766,11 @@
         type: x.get("type") || "",
         cat: x.get("cat") || "",
         rate: x.get("rate") || 0,
+        hidden: x.get("hidden") === true,     // 신고가 쌓여 자동으로 숨긴 글
         v: shape[kind].keys.map(k => x.get(k) || "")
       });
+      // 숨긴 글은 글쓴이와 관리자만 보기
+      const visible = r => !r.hidden || r.mine || curUser.uid === ADMIN_UID;
 
       const wantedKinds = () => Object.keys(shape).filter(k => app.isWanted(k));
 
@@ -9612,7 +9780,7 @@
         let prev = L.stop;
         const q = query(collection(db, kind), orderBy("createdAt", "desc"), limit(L.n));
         L.stop = onSnapshot(q, snap => {
-          const rows = snap.docs.map(x => toRow(kind, x));
+          const rows = snap.docs.map(x => toRow(kind, x)).filter(visible);
           L.more = snap.docs.length >= L.n;
           L.loaded = true;
           if (prev) { prev(); prev = null; }
@@ -9725,7 +9893,7 @@
         hot: async () => {
           const since = new Date(Date.now() - 7 * 86400000);
           const s0 = await getDocs(query(collection(db, "star"), where("createdAt", ">=", since), orderBy("createdAt", "desc"), limit(80)));
-          return s0.docs.map(x => toRow("star", x))
+          return s0.docs.map(x => toRow("star", x)).filter(visible)
             .filter(x => (x.likes || []).length + (x.cmt || 0) > 0)
             .sort((a, b) => ((b.likes || []).length * 2 + (b.cmt || 0)) - ((a.likes || []).length * 2 + (a.cmt || 0)))
             .slice(0, 8);
@@ -9794,7 +9962,13 @@
           localStorage.removeItem("pushTok");
           localStorage.removeItem("pushUid");
           if (t && uid && auth.currentUser && auth.currentUser.uid === uid) await deleteDoc(doc(db, "push", uid, "tokens", t)).catch(() => {});
-        }
+        },
+        // 알림 종류별 끄기 { chat, note, kw, lost, health: true면 꺼짐 }
+        getPrefs: async () => {
+          const sn = await getDoc(doc(db, "push", auth.currentUser.uid));
+          return (sn.exists() && sn.get("off")) || {};
+        },
+        setPrefs: off => setDoc(doc(db, "push", auth.currentUser.uid), { off, at: serverTimestamp() })
       };
 
       // 실종 글 하나 (공유 링크로 들어왔을 때)
@@ -9830,7 +10004,7 @@
             const t = w0.toLowerCase().replace(/\s+/g, "");
             if (t.length < 2) return;
             const snap = await getDocs(query(collection(db, "used"), where("kw", "array-contains", t.slice(0, 2)), limit(40)));
-            snap.docs.map(x => toRow("used", x))
+            snap.docs.map(x => toRow("used", x)).filter(visible)
               .filter(r => !r.mine && r.t > since && r.st !== "sold" && (r.v.join(" ") + " " + r.body).toLowerCase().replace(/\s+/g, "").includes(t))
               .forEach(r => { if (!all[r.id]) all[r.id] = { ...r, kw0: w0 }; });
           }));
@@ -9883,7 +10057,7 @@
           const out = {};
           await Promise.all(["star", "used", "pets"].map(async k => {
             const s = await getDocs(query(collection(db, k), where("uid", "==", uid), limit(60)));
-            out[k] = s.docs.map(x => toRow(k, x)).sort((a, b) => b.t - a.t);
+            out[k] = s.docs.map(x => toRow(k, x)).filter(visible).sort((a, b) => b.t - a.t);
           }));
           return out;
         }
@@ -10071,13 +10245,14 @@
         // 거래 상태 · 끌어올리기
         setSt: (kind, id, st) => updateDoc(doc(db, kind, id), { st, updatedAt: serverTimestamp() }),
         bump: id => updateDoc(doc(db, "used", id), { createdAt: serverTimestamp(), up: increment(1) }),
+        unhide: (kind, id) => updateDoc(doc(db, kind, id), { hidden: deleteField() }),
 
         // 마켓 검색: 검색어 앞 두 글자로 서버에서 찾고, 전체 검색어로 한 번 더 거르기
         search: async q => {
           const t = q.toLowerCase().replace(/\s+/g, "");
           if (!t) return [];
           const snap = await getDocs(query(collection(db, "used"), where("kw", "array-contains", t.slice(0, 2)), limit(60)));
-          return snap.docs.map(x => toRow("used", x))
+          return snap.docs.map(x => toRow("used", x)).filter(visible)
             .filter(r => (r.v.join(" ") + " " + r.body).toLowerCase().replace(/\s+/g, "").includes(t))
             .sort((a, b) => b.t - a.t);
         },
@@ -10519,7 +10694,7 @@
           if (profile?.nick) b.delete(doc(db, "nicknames", profile.nick.toLowerCase()));
           b.delete(doc(db, "users", u.uid));
           // 나만 보는 정보: 건강 수첩 · 키워드 · 찜
-          ["health", "alerts", "wish"].forEach(c => b.delete(doc(db, c, u.uid)));
+          ["health", "alerts", "wish", "push"].forEach(c => b.delete(doc(db, c, u.uid)));
           await b.commit();
           try { if (app.push) await app.push.off(); } catch (_) {}
           await u.delete();
