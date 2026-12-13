@@ -3667,7 +3667,7 @@
     .town-ok::before { content: "✓ "; }
 
     /* 글 자세히: 프로필 칸을 누를 수 있게 */
-    button.pd-prof { width: auto; color: var(--ink); font-weight: 400; text-align: left; }
+    button.pd-prof { width: calc(100% - 32px); box-sizing: border-box; color: var(--ink); font-weight: 400; text-align: left; }
     button.pd-prof .pd-who { flex: 1; }
     .pd-go { flex: 0 0 auto; color: #b9b9bf; }
     .msg-row button.ava { margin: 0; padding: 0; cursor: pointer; overflow: hidden; }
@@ -4078,6 +4078,41 @@
     .hl .cancel { width: 100%; margin-top: 8px; padding: 12px; border-radius: 16px; background: none; color: var(--sub); font-weight: 600; }
     .hl .warn-t { color: #f04452; }
     .hl .chips { margin-bottom: 8px; }
+    .town-tip { font-size: 13px; color: var(--sub, #8a8178); background: #fff; border-radius: 12px; padding: 11px 13px; margin: 4px 0 2px; line-height: 1.55; }
+    .town-tip b { color: var(--ink, #2b2520); font-weight: 600; }
+    .wr-town b { flex: 1; font-weight: 500; font-size: 15px; }
+    .wr-town em { font-style: normal; font-size: 11.5px; color: #2f8f5b; background: #e8f5ee; border-radius: 99px; padding: 3px 8px; }
+    #srch { position: fixed; inset: 0; z-index: 9000; background: var(--bg, #f8f5f0); display: none; flex-direction: column; }
+    #srch.show { display: flex; }
+    .sr-top { display: flex; align-items: center; gap: 6px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px 6px; }
+    .sr-box { flex: 1; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 0 14px; height: 44px; color: #9a9088; }
+    .sr-box svg { width: 18px; height: 18px; flex: none; }
+    .sr-box input { flex: 1; border: 0; outline: 0; background: none; font-size: 15px; color: var(--ink, #2b2520); min-width: 0; padding: 0; height: 100%; }
+    .sr-body { flex: 1; overflow-y: auto; padding: 4px 16px 40px; -webkit-overflow-scrolling: touch; }
+    .sr-h { display: flex; align-items: center; justify-content: space-between; margin: 14px 2px 8px; font-size: 13px; color: #8a8178; }
+    .sr-h em { font-style: normal; font-size: 12px; }
+    .sr-h button { border: 0; background: none; color: #9a9088; font-size: 12.5px; padding: 4px; }
+    .sr-recent { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sr-recent button { border: 0; background: #fff; border-radius: 99px; padding: 8px 14px; font-size: 13.5px; color: var(--ink, #2b2520); }
+    .sr-g { background: #fff; border-radius: 18px; padding: 4px 14px 6px; margin-top: 10px; }
+    .sr-g .sr-h { margin: 10px 0 4px; }
+    .sr-item { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 9px 0; text-align: left; }
+    .sr-item + .sr-item { border-top: 1px solid #f2ede6; }
+    .sr-th { width: 46px; height: 46px; border-radius: 12px; background: #f4efe8; flex: none; display: grid; place-items: center; font-size: 20px; overflow: hidden; }
+    .sr-th img { width: 100%; height: 100%; object-fit: cover; }
+    .sr-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .sr-tx b { font-weight: 500; font-size: 14.5px; color: var(--ink, #2b2520); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sr-tx small { font-size: 12px; color: #9a9088; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sr-empty { text-align: center; color: #9a9088; font-size: 14px; line-height: 1.7; margin-top: 70px; }
+    .sr-btn svg { width: 21px; height: 21px; }
+    .demo-tag { display: inline-block; vertical-align: 2px; font-style: normal; font-size: 10.5px; font-weight: 500; color: #8a7f74; background: #efe9e1; border-radius: 6px; padding: 2px 6px; margin-right: 5px; }
+    .demo-note { margin: 6px 0 0; font-size: 12.5px; color: #8a7f74; background: #f4efe8; border-radius: 10px; padding: 8px 11px; }
+    .ts-card { margin: 4px 16px 18px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(25,31,40,.06); }
+    .ts-card > b { display: block; font-weight: 600; font-size: 15.5px; color: var(--ink, #2b2520); }
+    .ts-card > p { margin: 5px 0 0; font-size: 13px; color: #8a8178; line-height: 1.55; }
+    .ts-card em { font-style: normal; color: #c0703f; font-weight: 600; }
+    .ts-btns { display: flex; gap: 6px; margin-top: 12px; }
+    .ts-btns button { flex: 1 1 0; width: auto; min-width: 0; margin: 0; border: 0; background: #f6f1ea; color: var(--ink, #2b2520); border-radius: 12px; padding: 10px 8px; font-size: 13px; font-weight: 500; white-space: nowrap; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
@@ -4467,7 +4502,7 @@
           ${topbar(edit ? "close" : "join")}
           <div class="ava big-ava" id="bigAva">${esc(pickAva)}</div>
           <h2 class="screen-title center">${edit ? "프로필 수정" : "마지막이에요! 🎉"}</h2>
-          <p class="screen-sub center">${edit ? "닉네임, 동네, 캐릭터를 바꿀 수 있어요" : "이웃들에게 보여 줄 프로필을 만들어 주세요"}</p>
+          <p class="screen-sub center">${edit ? "닉네임과 캐릭터를 바꿀 수 있어요" : "이웃들에게 보여 줄 프로필을 만들어 주세요"}</p>
           <div class="ava-pick">
             ${AVAS.map(a => `<button type="button" class="${a === pickAva ? "on" : ""}" data-ava="${a}" aria-label="캐릭터 ${a}">${a}</button>`).join("")}
           </div>
@@ -4478,8 +4513,7 @@
               <button type="button" class="mini${edit ? " done" : ""}" data-check="nick">${edit ? "확인됨" : "중복확인"}</button>
             </div>
             <div class="msg" id="nickMsg"></div>
-            <label class="lbl" for="ptown">우리 동네</label>
-            <input id="ptown" name="town" maxlength="20" placeholder="예: 해운대구 우동" value="${esc(p.town || "")}">
+            <p class="town-tip">📍 동네는 ${edit && p.townAt ? `<b>${esc(p.town)}</b>로 인증돼 있어요. 이사했다면 나의 멍냥에서 다시 인증해 주세요.` : "가입한 뒤 <b>지금 위치로 인증</b>해요. 인증해야 글을 올릴 수 있어요."}</p>
             <div class="msg bad" id="profMsg"></div>
             <button type="submit" class="cta">${edit ? "저장하기" : "멍냥마을 시작하기"}</button>
           </form>
@@ -4876,10 +4910,9 @@
       // 프로필 만들기 / 수정
       if (form.getAttribute("id") === "profileForm") {
         const nick = val("nick");
-        const town = val("town");
+        const town = me.profile && me.profile.townAt ? me.profile.town || "" : "";
         if (!NICK_RE.test(nick)) return say("nickMsg", "한글·영문·숫자로 2~12자로 만들어 주세요. (띄어쓰기 없이)", "bad");
         if (checked.nick !== nick) return say("nickMsg", "닉네임 중복확인을 해 주세요.", "bad");
-        if (!town) return say("profMsg", "우리 동네를 적어 주세요.", "bad");
         const edit = join.via === "edit";
         btn.disabled = true;
         try {
@@ -4887,6 +4920,7 @@
           gate = null;
           renderGate();
           toast(edit ? "프로필을 저장했어요." : `${nick}님, 멍냥마을에 오신 걸 환영해요! 🎉`);
+          if (!edit && !town) setTimeout(() => toast("📍 나의 멍냥에서 동네 인증을 하면 글을 올릴 수 있어요"), 3200);
         } catch (err) {
           console.warn("프로필 저장 실패:", err);
           say("profMsg", `저장에 실패했어요. 닉네임을 다시 확인하고 시도해 주세요. (${errName(err)})`, "bad");
@@ -4904,7 +4938,7 @@
           <div class="grab"></div>
           <div class="ava big-ava">${av(p.ava, p.photo)}</div>
           <b class="sheet-nick">${esc(p.nick)}${me.admin ? '<span class="badge">관리자</span>' : ""}</b>
-          <p>📍 ${esc(p.town)}</p>
+          <p>📍 ${p.town ? esc(p.town) : "동네 인증 전"}</p>
           <p style="font-size:12.5px">${me.idName ? "아이디 " + esc(me.idName) : esc(me.email || "")}</p>
           ${me.banned ? '<p class="msg bad" style="text-align:center">이용이 정지된 계정이에요. 글을 쓸 수 없어요.</p>' : ""}
           ${me.phone ? "" : '<button type="button" data-verify-phone="1" style="margin-top:18px">📱 휴대폰 인증하기</button>'}
@@ -4977,7 +5011,7 @@
               <button type="button" class="ava my-ava" data-ava-photo="1" aria-label="프로필 사진 바꾸기">${av(p.ava, p.photo)}<i class="my-cam"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="currentColor"/><circle cx="12" cy="12.3" r="3.2" fill="#c4654d"/></svg></i></button>
               <div>
                 <b>${esc(p.nick)}${me.admin ? '<span class="badge">관리자</span>' : ""}</b>
-                <p>📍 ${esc(p.town)} ${townBadge(p.townAt)}</p>
+                <p>📍 ${p.town ? esc(p.town) : "동네 인증 전"} ${townBadge(p.townAt)}</p>
               </div>
             </div>
             ${startCard()}
@@ -5634,7 +5668,7 @@
         <button type="button" class="m-item${x.st === "sold" ? " dim" : ""}" ${x.id ? `data-post="used:${esc(x.id)}"` : ""}>
           <span class="m-thumb">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}${stBadge("used", x.st)}${x.id ? heart("used", x.id) : ""}</span>
           <span class="m-info">
-            <b>${esc(v[0] || "")}</b>
+            <b>${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</b>
             <small>${esc(v[1] || "")}${distText(x) ? ` · <em class="dist">${distText(x)}</em>` : ""}${x.t ? " · " + (x.up ? "끌올 " : "") + ago(x.t) : ""}</small>
             <strong>${priceText(v[2])}</strong>
           </span>
@@ -5648,7 +5682,7 @@
       return `
         <button type="button" class="p-card${x.st === "done" ? " dim" : ""}" ${x.id ? `data-post="pets:${esc(x.id)}"` : ""}>
           <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0], "pets")}${stBadge("pets", x.st)}${x.id ? heart("pets", x.id) : ""}</span>
-          <span class="p-txt"><b>${esc(v[0] || "")}</b><small>${esc(v[1] || "")}</small>
+          <span class="p-txt"><b>${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</b><small>${esc(v[1] || "")}</small>
             <span class="p-more">${x.body ? `<span class="p-body">${esc(x.body)}</span>` : ""}<span class="p-by">${esc(x.nick || "이웃")}${x.t ? " · " + ago(x.t) : ""}</span></span>
           </span>
         </button>`;
@@ -5756,7 +5790,8 @@
 
           <div class="pd-main">
             <span class="pd-chip${lost ? " lost" : ""}">${used ? "중고거래" : lost ? LOST_T[seen ? "seen" : "lost"] : "입양"}</span>${x.st ? `<span class="pd-chip st ${x.st}">${ST_NAME[kind][x.st]}</span>` : ""}
-            <h1 class="pd-title">${esc(v[0] || "")}</h1>
+            <h1 class="pd-title">${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</h1>
+            ${x.demo ? '<p class="demo-note">화면을 보여 드리려고 만든 예시 글이에요. 실제 거래·분양은 할 수 없어요.</p>' : ""}
             ${used ? `<p class="pd-price${/나눔|무료/.test(v[2] || "") || v[2] === "0원" ? " free" : ""}">${won}</p>` : ""}
             <p class="pd-meta">${x.t ? ago(x.t) : "방금"}${x.edited ? " · 수정됨" : ""}</p>
 
@@ -5863,7 +5898,7 @@
       const isTalk = kind === "talk";
       const price = x && used ? String(v[2] || "") : "";
       w = { kind, id, photos: x ? [...(x.photos || [])] : [], files: [], free: /나눔/.test(price), busy: false,
-        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : ((used || isLost) && myGeo ? { lat: r2(myGeo.lat), lng: r2(myGeo.lng) } : null),
+        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : ((used || isLost) && myPin() ? { lat: myPin().lat, lng: myPin().lng } : null),
         ltype: x ? x.type || "lost" : "lost" };
       const CAM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.3" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
       w.cam = CAM;
@@ -5898,9 +5933,10 @@
               </div>
               <div class="wr-free" id="wFreeBox" ${w.free ? "" : "hidden"}>🧡 이웃에게 무료로 나눠요</div>
 
-              <p class="wr-q">어디서 거래할까요?</p>
-              <label class="wr-field"><span>📍</span><input name="town" id="wTown" maxlength="40" value="${esc(v[1] || (myGeo && !x ? myGeo.town : "") || (me.profile && me.profile.town) || "")}" placeholder="예) 해운대구 우동"><button type="button" class="wr-geo" data-w-geo="1">현재 위치</button></label>
-              <p class="wr-sub" id="wGeoNote">${w.geo ? "✓ 내 위치가 약 1km 단위로 함께 올라가요. 가까운 이웃에게 먼저 보여요." : "‘현재 위치’를 누르면 가까운 이웃에게 먼저 보여요."}</p>`
+              <p class="wr-q">거래 동네</p>
+              <div class="wr-field wr-town"><span>📍</span><b>${esc(x ? v[1] || myTown() : myTown())}</b><em>인증</em></div>
+              <input type="hidden" name="town" value="${esc(x ? v[1] || myTown() : myTown())}">
+              <p class="wr-sub">동네 인증한 곳으로 올라가요. 가까운 이웃에게 먼저 보여요.</p>`
             : `
               <p class="wr-q">어디에 있나요?</p>
               <label class="wr-field"><span>🏠</span><input name="desc" maxlength="80" value="${esc(v[1] || "")}" placeholder="보호소 · 지역 · 특징"></label>
@@ -6464,9 +6500,9 @@
         <select id="mSort" aria-label="정렬">${[["new", "최신순"], ["near", "가까운순"], ["low", "낮은 가격순"], ["high", "높은 가격순"]].map(([k, t]) => `<option value="${k}" ${mf.sort === k ? "selected" : ""}>${t}</option>`).join("")}</select>
       </div>
       <div class="km-row">
-        <span class="km-at">📍 ${mf.km || mf.sort === "near" ? esc(myGeo ? myGeo.town : "위치 확인 중") : "전국"}</span>
+        <span class="km-at">📍 ${mf.km || mf.sort === "near" ? esc(myTown() || (myGeo ? myGeo.town : "위치 확인 중")) : "전국"}</span>
         <div class="km-seg">${[[0, "전국"], [3, "3km"], [5, "5km"], [10, "10km"], [20, "20km"]].map(([k, t]) => `<button type="button" class="${mf.km === k ? "on" : ""}" data-km="${k}">${t}</button>`).join("")}</div>
-        ${myGeo && (mf.km || mf.sort === "near") ? '<button type="button" class="km-re" data-km-re="1" aria-label="위치 새로고침">↻</button>' : ""}
+        ${!myPin() && myGeo && (mf.km || mf.sort === "near") ? '<button type="button" class="km-re" data-km-re="1" aria-label="위치 새로고침">↻</button>' : ""}
       </div>`;
     const petsFilterBar = () => `
       <form class="search" id="petSearch" role="search"><span>🔍</span>
@@ -6495,12 +6531,34 @@
       return `
         <button type="button" class="p-card u-card" ${x.id ? `data-post="used:${esc(x.id)}"` : ""}>
           <span class="p-photo">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : emojiOf(v[0])}${x.id ? heart("used", x.id) : ""}</span>
-          <span class="p-txt"><b>${esc(v[0] || "")}</b><small>${esc(v[1] || "")}${x.t ? " · " + ago(x.t) : ""}</small><strong class="u-price">${priceText(v[2])}</strong></span>
+          <span class="p-txt"><b>${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</b><small>${esc(v[1] || "")}${x.t ? " · " + ago(x.t) : ""}</small><strong class="u-price">${priceText(v[2])}</strong></span>
         </button>`;
     };
 
+    // 우리 동네 시작 카드: 진짜 이웃 글이 아직 적을 때
+    let nbr = { gu: "", n: -1, at: 0 };
+    function townStart() {
+      if (!member()) return "";
+      const gu = myGu();
+      const real = ["used", "star", "talk", "lost"].reduce((n, k) => n + (d[k] || []).filter(x => typeof x === "object" && !x.demo).length, 0);
+      if (real >= 12) return "";
+      if (gu && app.users && app.users.countGu && (nbr.gu !== gu || Date.now() - nbr.at > 10 * 60 * 1000)) {
+        nbr = { gu, n: nbr.gu === gu ? nbr.n : -1, at: Date.now() };
+        app.users.countGu(gu).then(n => { nbr.n = n; if (cur === "🏠 홈") draw(); }).catch(() => {});
+      }
+      const head = !gu
+        ? `<b>📍 동네 인증부터 해 볼까요?</b><p>인증하면 우리 동네 이웃 글을 먼저 보고, 글도 올릴 수 있어요.</p>`
+        : `<b>🏡 ${esc(myTown())}</b><p>${nbr.n > 1 ? `${esc(gu)}에서 이웃 <em>${nbr.n}명</em>이 함께하고 있어요.` : `${esc(gu)}의 첫 이웃이 되어 주세요!`} 첫 글이 동네를 깨워요 🐾</p>`;
+      return `<div class="ts-card">${head}
+        <div class="ts-btns">${gu
+          ? `<button type="button" data-write="used">🛍️ 물건 올리기</button><button type="button" data-ts-talk="1">💬 이야기 쓰기</button>`
+          : `<button type="button" data-town-verify="1">📍 지금 위치로 인증</button>`}
+          <button type="button" data-ts-invite="1">💛 이웃 초대</button></div>
+      </div>`;
+    }
+
     function homeView() {
-      return `${lostRow()}
+      return `${townStart()}${lostRow()}
         <div class="store-head">
           <h2>멍냥스토어<span class="store-tag">새상품</span></h2>
           <p class="sub-line">업체가 직접 파는 새 반려용품이에요</p>
@@ -6528,9 +6586,9 @@
       return new Promise((res, rej) => {
         if (!navigator.geolocation) return rej(Object.assign(new Error("no geo"), { code: "geo/none" }));
         navigator.geolocation.getCurrentPosition(
-          p => res({ lat: p.coords.latitude, lng: p.coords.longitude }),
+          p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy || 0 }),
           e => rej(Object.assign(new Error(e.message), { code: e.code === 1 ? "geo/denied" : "geo/fail" })),
-          { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+          { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
       });
     }
 
@@ -6553,7 +6611,7 @@
       const p = await getPos();
       const town = String(await townOf(p.lat, p.lng) || "").slice(0, 20);
       if (!town) throw Object.assign(new Error("no town"), { code: "geo/fail" });
-      myGeo = { lat: p.lat, lng: p.lng, town, at: Date.now() };
+      myGeo = { lat: p.lat, lng: p.lng, acc: p.acc, town, at: Date.now() };
       try { localStorage.setItem("myGeo", JSON.stringify(myGeo)); } catch (e) {}
       return myGeo;
     }
@@ -6561,13 +6619,33 @@
       ? "위치 권한이 꺼져 있어요. 휴대폰 설정에서 이 사이트(브라우저)의 위치 접근을 허용해 주세요."
       : "위치를 찾지 못했어요. 잠시 후 다시 해 주세요.";
 
+    // 인증한 동네 (인증 안 했으면 빈 값) · 그 동네의 위치(약 1km 단위)
+    const myTown = () => me.profile && me.profile.townAt ? String(me.profile.town || "") : "";
+    const myPin = () => {
+      const g = myTown() && me.profile.geo;
+      return g && typeof g.lat === "number" ? g : null;
+    };
     const kmTo = x => {
-      if (!myGeo || typeof x.lat !== "number" || typeof x.lng !== "number") return null;
+      const c = myPin() || myGeo;
+      if (!c) return null;
+      if (typeof x.lat !== "number" || typeof x.lng !== "number") {
+        // 위치가 없는 예전 글: 같은 동네면 가까운 걸로
+        const t = String(x.town || "").trim(), mt = myTown();
+        if (!t || !mt) return null;
+        if (t === mt) return 0;
+        return !t.includes(" ") && mt.split(" ")[0] === t ? 2 : null;   // 구 이름만 적힌 글: 같은 구면 약 2km
+      }
       const R = 6371, rad = v => v * Math.PI / 180;
-      const dLa = rad(x.lat - myGeo.lat), dLo = rad(x.lng - myGeo.lng);
-      const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(myGeo.lat)) * Math.cos(rad(x.lat)) * Math.sin(dLo / 2) ** 2;
+      const dLa = rad(x.lat - c.lat), dLo = rad(x.lng - c.lng);
+      const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(c.lat)) * Math.cos(rad(x.lat)) * Math.sin(dLo / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(h));
     };
+    // 글쓰기 전에: 동네 인증을 했는지
+    function needTown(what = "글을 올리려면") {
+      if (myTown()) return true;
+      if (confirm(`${what} 동네 인증이 필요해요.\n지금 위치로 동네를 인증할까요?\n(믿을 수 있는 이웃 거래를 위해서예요)`)) verifyTown();
+      return false;
+    }
     const distText = x => {
       const k = kmTo(x);
       return k == null ? "" : k < 1.5 ? "1km 이내" : `약 ${k < 10 ? k.toFixed(1) : Math.round(k)}km`;
@@ -6579,9 +6657,11 @@
       toast("📍 지금 위치를 확인하고 있어요…");
       try {
         const g = await locate();
+        if (g.acc > 3000) return alert("위치가 정확하지 않아요. (오차 약 " + Math.round(g.acc / 1000) + "km)\n와이파이와 GPS를 켜고 밖이나 창가에서 다시 해 주세요.");
         if (!confirm(`지금 계신 곳은 '${g.town}'이에요.\n이 동네로 인증할까요?`)) return;
-        await app.auth.setTown(g.town);
+        await app.auth.setTown(g.town, { lat: r2(g.lat), lng: r2(g.lng) });
         toast(`✓ ${g.town} 동네 인증을 마쳤어요!`);
+        draw();
       } catch (e) {
         console.warn("동네 인증 실패:", e);
         alert(String(e.code || "").startsWith("geo/") ? geoMsg(e) : "인증하지 못했어요. 잠시 후 다시 해 주세요. (" + (e.code || e.message) + ")");
@@ -6591,11 +6671,13 @@
 
     // 거리 고르기 (마켓)
     async function setRange(km) {
-      mf.km = km;
-      if (km && !myGeo) {
-        toast("📍 지금 위치를 확인하고 있어요…");
-        try { await locate(); } catch (e) { mf.km = 0; alert(geoMsg(e)); }
+      if (km && !myPin()) {
+        if (!member()) { mf.km = km; if (!myGeo) { toast("📍 지금 위치를 확인하고 있어요…"); try { await locate(); } catch (e) { mf.km = 0; alert(geoMsg(e)); } } return draw(); }
+        mf.km = 0; draw();
+        needTown("거리로 보려면");
+        return;
       }
+      mf.km = km;
       draw();
     }
 
@@ -7220,7 +7302,7 @@
         <button type="button" class="lc${done ? " dim" : ""}" data-post="lost:${esc(x.id)}">
           <span class="lc-ph">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : "🐾"}<i class="lc-tag ${done ? "found" : x.type || "lost"}">${done ? "🎉 찾았어요" : LOST_T[x.type] || LOST_T.lost}</i></span>
           <span class="lc-tx">
-            <b>${esc(v[0] || "")}</b>
+            <b>${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</b>
             <small>📍 ${esc(v[2] || "-")}</small>
             <small>🕒 ${esc(v[1] || "-")}</small>
             <em>${x.town ? esc(x.town) + " · " : ""}${x.t ? ago(x.t) : ""}</em>
@@ -7291,8 +7373,8 @@
             <p class="wr-q" id="lWhereQ">${seen ? "어디서 봤나요?" : "어디서 잃어버렸나요?"}</p>
             <label class="wr-field"><span>📍</span><input name="place" maxlength="100" value="${esc(x ? x.place || "" : "")}" placeholder="예) 온천천 연안교 근처" autocomplete="off"></label>
             <p class="wr-q">동네</p>
-            <label class="wr-field"><span>🏘️</span><input name="town" id="wTown" maxlength="40" value="${esc(x ? x.town || "" : (myGeo && myGeo.town) || (me.profile && me.profile.town) || "")}" placeholder="예) 동래구 온천동"><button type="button" class="wr-geo" data-w-geo="1">현재 위치</button></label>
-            <p class="wr-sub" id="wGeoNote">${w.geo ? "✓ 위치가 약 1km 단위로 함께 올라가요." : "‘현재 위치’를 누르면 동네가 자동으로 채워져요."}</p>
+            <label class="wr-field"><span>🏘️</span><input name="town" id="wTown" maxlength="40" value="${esc(x ? x.town || "" : myTown())}" placeholder="예) 동래구 온천동"><button type="button" class="wr-geo" data-w-geo="1">현재 위치</button></label>
+            <p class="wr-sub" id="wGeoNote">${w.geo ? "✓ 인증한 동네 위치가 약 1km 단위로 함께 올라가요. 다른 곳이면 ‘현재 위치’를 눌러요." : "‘현재 위치’를 누르면 동네가 자동으로 채워져요."}</p>
             <p class="wr-q">특징 · 하고 싶은 말</p>
             <label class="wr-field area"><textarea name="body" maxlength="2000" placeholder="목줄·옷 색깔, 성격(겁이 많아요 등), 이름을 부르면 오는지, 사례금이 있는지 적어 주세요.">${esc(x ? x.body || "" : "")}</textarea></label>
             <p class="wr-note">전화번호는 적지 않는 게 안전해요. 이웃이 ‘제보하기’ 채팅으로 연락해요.</p>
@@ -7396,7 +7478,7 @@
     const PCAT_NAME = Object.fromEntries(PCAT);
     let pcat = "";
     let pmine = false;   // true면 우리 동네(같은 구)만
-    const myGu = () => String((myGeo && myGeo.town) || (me.profile && me.profile.town) || "").split(" ")[0];
+    const myGu = () => myTown().split(" ")[0];
     let pl = null;   // 장소 추천 쓰는 중 { cat, rate }
     const starsOf = n => "★★★★★".slice(0, Math.round(n)) + "☆☆☆☆☆".slice(0, 5 - Math.round(n));
 
@@ -7573,7 +7655,7 @@
 
     // 알림을 누르거나 링크로 들어왔을 때 해당 화면 열기
     function goLink(hash, tries = 0) {
-      const m = String(hash || "").match(/^#(room|p|notes|star|lost|talk|health)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
+      const m = String(hash || "").match(/^#(room|p|notes|star|lost|talk|health|admin)(?:\/([\w-]+))?(?:\/([\w-]{4,60}))?$/);
       if (!m) return;
       const [, k, a, b] = m;
       const ready = app.auth && app.auth.uid && app.auth.uid();
@@ -7585,6 +7667,9 @@
       } else if (k === "notes") {
         if (!member()) return again();
         openNotes();
+      } else if (k === "admin") {
+        if (!member() || !me.admin) return again();
+        openAdmin();
       } else if (k === "health") {
         if (!member()) return again();
         openHealth();
@@ -7599,7 +7684,7 @@
       }
       history.replaceState(null, "", location.pathname + location.search);
     }
-    if (/^#(room|p|notes|talk|health)/.test(location.hash)) goLink(location.hash);
+    if (/^#(room|p|notes|talk|health|admin)/.test(location.hash)) goLink(location.hash);
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => {
       const m = e.data || {};
       if (m.go) { closeSheet(); if (postOpen) closePost(); goLink(new URL(m.go).hash); }
@@ -8065,6 +8150,104 @@
       return false;
     }
 
+    // ===== 통합 검색 =====
+    const SR_KINDS = [["used", "🛍️ 마켓"], ["pets", "🐾 유기펫"], ["lost", "🚨 실종·목격"], ["talk", "💬 이야기"], ["star", "📸 펫스타"], ["places", "📍 추천 장소"], ["walk", "🦮 산책 모임"]];
+    const SR_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    let sq = "", srv = null, stm = null, srOn = false;
+    const srNorm = t => String(t || "").toLowerCase().replace(/\s+/g, "");
+    const srText = x => srNorm(vals(x).join(" ") + " " + (x.body || "") + " " + (x.town || "") + " " + (x.place || "") + " " + (x.nick || ""));
+    const SR_RECENT = () => { try { return JSON.parse(localStorage.getItem("srRecent") || "[]"); } catch (e) { return []; } };
+    function srSaveRecent(q) {
+      const a = [q, ...SR_RECENT().filter(x => x !== q)].slice(0, 8);
+      try { localStorage.setItem("srRecent", JSON.stringify(a)); } catch (e) {}
+    }
+    function openSearch() {
+      SR_KINDS.forEach(([k]) => need(k));
+      let el = $("srch");
+      if (!el) { el = document.createElement("div"); el.id = "srch"; document.body.appendChild(el); }
+      el.innerHTML = `
+        <div class="sr-top">
+          <button type="button" class="back" data-sr-close="1" aria-label="닫기">${BACK_ICON}</button>
+          <label class="sr-box">${SR_ICON}<input id="srIn" type="search" enterkeyhint="search" maxlength="30" placeholder="동네 소식, 물건, 장소 찾기" autocomplete="off" value="${esc(sq)}"></label>
+        </div>
+        <div id="srBody" class="sr-body"></div>`;
+      el.className = "show";
+      srOn = true;
+      document.body.style.overflow = "hidden";
+      srDraw();
+      setTimeout(() => $("srIn") && $("srIn").focus(), 60);
+    }
+    function closeSearch() {
+      const el = $("srch");
+      if (el) el.className = "";
+      srOn = false;
+      document.body.style.overflow = "";
+    }
+    function srRun(q) {
+      sq = q;
+      clearTimeout(stm);
+      srv = null;
+      srDraw();
+      const t = srNorm(q);
+      if (t.length < 1) return;
+      stm = setTimeout(() => {
+        (app.posts && t.length >= 2 ? app.posts.search(q) : Promise.resolve([]))
+          .catch(() => [])
+          .then(found => { if (sq !== q) return; srv = found; srDraw(); });
+      }, 350);
+    }
+    function srCard(k, x) {
+      remember(k, x);
+      const v = vals(x);
+      const ph = photoOf(x);
+      const title = k === "talk" || k === "star" ? String(v[0] || "").slice(0, 60) : v[0];
+      const sub = k === "used" ? [v[2], x.town] : k === "lost" ? [x.type === "seen" ? "목격" : "실종", x.place || v[2]] : k === "places" ? [PCAT_NAME[x.cat] || "", v[1]] : k === "walk" ? [v[1], v[2]] : k === "pets" ? [v[1]] : [x.town];
+      const act = k === "talk" ? `data-talk-open="${esc(x.id)}"` : k === "places" || k === "walk" ? `data-sr-tab="${k}"` : `data-post="${k}:${esc(x.id)}"`;
+      return `<button type="button" class="sr-item" ${act} data-sr-pick="1">
+          <span class="sr-th">${ph ? `<img src="${esc(ph.t || ph.u)}" alt="" loading="lazy">` : (POST_ICON[k] || "🐾")}</span>
+          <span class="sr-tx"><b>${esc(title || "")}</b><small>${sub.filter(Boolean).map(esc).join(" · ")}${x.t ? " · " + ago(x.t) : ""}</small></span>
+        </button>`;
+    }
+    function srDraw() {
+      const box = $("srBody");
+      if (!box) return;
+      const t = srNorm(sq);
+      if (!t) {
+        const rec = SR_RECENT();
+        box.innerHTML = rec.length
+          ? `<div class="sr-h"><span>최근 검색</span><button type="button" data-sr-clear="1">모두 지우기</button></div>
+             <div class="sr-recent">${rec.map(r => `<button type="button" data-sr-q="${esc(r)}">${esc(r)}</button>`).join("")}</div>`
+          : `<p class="sr-empty">🔍 사료, 산책, 동물병원, 실종…<br>궁금한 걸 한 번에 찾아보세요</p>`;
+        return;
+      }
+      const groups = SR_KINDS.map(([k, name]) => {
+        const all = {};
+        (d[k] || []).forEach(x => { if (typeof x === "object" && x.id && !(x.u && blocked[x.u]) && srText(x).includes(t)) all[x.id] = x; });
+        if (k === "used" && srv) srv.forEach(x => { if (!(x.u && blocked[x.u])) all[x.id] = x; });
+        const rows = Object.values(all).sort((a, b) => (b.t || 0) - (a.t || 0));
+        return rows.length ? { k, name, rows } : null;
+      }).filter(Boolean);
+      box.innerHTML = groups.length
+        ? groups.map(g => `<section class="sr-g"><div class="sr-h"><span>${g.name}</span><em>${g.rows.length}</em></div>${g.rows.slice(0, 8).map(x => srCard(g.k, x)).join("")}</section>`).join("")
+        : srv === null ? `<p class="sr-empty">찾는 중…</p>` : `<p class="sr-empty">'${esc(sq)}' 검색 결과가 없어요.<br>다른 말로 찾아보세요.</p>`;
+    }
+    document.addEventListener("input", e => { if (e.target && e.target.id === "srIn") srRun(e.target.value); });
+    document.addEventListener("keydown", e => {
+      if (e.target && e.target.id === "srIn" && e.key === "Enter") { e.preventDefault(); const q = e.target.value.trim(); if (q) srSaveRecent(q); e.target.blur(); }
+    });
+    function srClick(ds) {
+      if (ds.srOpen) { openSearch(); return true; }
+      if (ds.srClose) { closeSearch(); return true; }
+      if (ds.srClear) { try { localStorage.removeItem("srRecent"); } catch (e) {} srDraw(); return true; }
+      if (ds.srQ) { $("srIn").value = ds.srQ; srRun(ds.srQ); return true; }
+      if (ds.srPick) {
+        if (sq.trim()) srSaveRecent(sq.trim());
+        closeSearch();
+        if (ds.srTab) { cur = "☰ 카테고리"; draw(); window.scrollTo(0, 0); toast(ds.srTab === "walk" ? "산책 모임에서 찾아보세요 🦮" : "추천 장소에서 찾아보세요 📍"); return true; }
+      }
+      return false;
+    }
+
     // ===== 이웃 프로필 =====
     let prof = null;        // { uid, user, rows, tab }
     let profBack = false;   // 프로필에서 글을 열었는지
@@ -8198,10 +8381,10 @@
         .map(v => `<button type="button" class="${v === view ? "on" : ""}" data-v="${v}">${v === "발견" ? "🛒 스토어" : v === "펫스타" ? "📸 펫스타" : "💬 이야기"}</button>`)
         .join("");
 
-      $("mebox").innerHTML = !me.ready || me.loading ? ""
+      $("mebox").innerHTML = (me.ready && !me.loading ? `<button type="button" class="bell sr-btn" data-sr-open="1" aria-label="검색">${SR_ICON}</button>` : "") + (!me.ready || me.loading ? ""
         : member()
           ? `<button type="button" class="bell" data-notes="1" aria-label="알림">${BELL}${unreadNotes() ? `<i>${unreadNotes() > 99 ? "99+" : unreadNotes()}</i>` : ""}</button><button type="button" class="me-chip" data-my="1"><span class="ava">${av(me.profile.ava, me.profile.photo)}</span>${esc(me.profile.nick)}</button>`
-          : `<button type="button" class="me-chip login" data-gate="1">로그인</button>`;
+          : `<button type="button" class="me-chip login" data-gate="1">로그인</button>`);
 
       const H = () => document.documentElement.scrollHeight;
       const fromBottom = H() - scrollY - innerHeight;
@@ -8252,6 +8435,15 @@
       const ds = btn.dataset;
 
       if (ds.welcome) { closeMy(); openWelcome(); }
+      if (srClick(ds)) return;
+      if (ds.tsTalk) { if (needTown()) { view = "이야기"; cur = "🏠 홈"; draw(); openWrite("talk"); } return; }
+      if (ds.tsInvite) {
+        const url = "https://chlgusdn68.github.io/meongnyang/";
+        const text = `우리 동네 반려생활 앱 멍냥마을에서 같이 이웃해요 🐾${myGu() ? ` (${myGu()})` : ""}`;
+        if (navigator.share) navigator.share({ title: "멍냥마을", text, url }).catch(() => {});
+        else navigator.clipboard.writeText(text + "\n" + url).then(() => toast("초대 글을 복사했어요. 카톡에 붙여 넣어 보내 주세요 💛")).catch(() => toast(url));
+        return;
+      }
       if (healthClick(ds, btn)) return;
 
       // 앱 설치 안내
@@ -8286,7 +8478,7 @@
       if (ds.talkEdit) { closeSheet(); openWrite("talk", ds.talkEdit); }
       if (ds.talkCat) { talkCat = ds.talkCat === "all" ? "" : ds.talkCat; draw(); }
       if (ds.talkMine !== undefined) {
-        if (ds.talkMine === "1" && !myGu()) toast("나의 멍냥에서 동네 인증을 하면 우리 동네만 볼 수 있어요 📍");
+        if (ds.talkMine === "1" && !myGu()) { if (member()) needTown("우리 동네만 보려면"); else toast("가입하고 동네 인증을 하면 우리 동네만 볼 수 있어요 📍"); }
         else { talkMine = ds.talkMine === "1"; draw(); }
       }
       if (ds.wCat && w) {
@@ -8295,7 +8487,7 @@
       }
       if (ds.pcat !== undefined) { pcat = ds.pcat; draw(); }
       if (ds.pmine !== undefined) {
-        if (ds.pmine === "1" && !myGu()) toast("나의 멍냥에서 동네 인증을 하면 우리 동네만 볼 수 있어요 📍");
+        if (ds.pmine === "1" && !myGu()) { if (member()) needTown("우리 동네만 보려면"); else toast("가입하고 동네 인증을 하면 우리 동네만 볼 수 있어요 📍"); }
         else { pmine = ds.pmine === "1"; draw(); }
       }
       if (ds.placeNew) {
@@ -8303,7 +8495,7 @@
           if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "장소를 추천하려면 회원가입이나 로그인을 해 주세요 🐾");
         } else if (me.banned) toast("이용이 정지된 계정이라 추천할 수 없어요.");
-        else openPlaceForm(ds.placeNew);
+        else if (needTown("장소를 추천하려면")) openPlaceForm(ds.placeNew);
       }
       if (ds.plCat && pl) {
         pl.cat = ds.plCat;
@@ -8346,7 +8538,7 @@
           if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "모임을 만들려면 회원가입이나 로그인을 해 주세요 🐾");
         } else if (me.banned) toast("이용이 정지된 계정이라 모임을 만들 수 없어요.");
-        else openWalkForm();
+        else if (needTown("모임을 만들려면")) openWalkForm();
       }
       if (ds.walkJoin) walkJoin(ds.walkJoin);
       if (ds.walkMenu) walkMenu(ds.walkMenu);
@@ -8529,7 +8721,7 @@
           if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
           else openGate("welcome", "글을 올리려면 회원가입이나 로그인을 해 주세요 🐾");
         } else if (me.banned) toast("이용이 정지된 계정이라 글을 쓸 수 없어요.");
-        else openWrite(btn.dataset.write);
+        else if (needTown()) openWrite(btn.dataset.write);
       }
       if (btn.dataset.editPost && postOpen) {
         closeSheet();
@@ -8792,7 +8984,7 @@
       if (e.target.id === "sSort" && shop) { shop.sort = e.target.value; renderShop(false); }
       if (e.target.id === "mSort") {
         mf.sort = e.target.value;
-        if (mf.sort === "near" && !myGeo) setRange(mf.km); else draw();
+        if (mf.sort === "near" && !myGeo && !myPin()) setRange(mf.km); else draw();
       }
     });
     const refocus = id => {
@@ -8877,7 +9069,7 @@
         const b = form.querySelector('[type="submit"]');
         b.disabled = true;
         try {
-          await app.places.add({ cat: pl.cat, name, addr, rate: pl.rate, body: text, town: (myGeo && myGeo.town) || (me.profile && me.profile.town) || "" });
+          await app.places.add({ cat: pl.cat, name, addr, rate: pl.rate, body: text, town: myTown() });
           closeSheet();
           pl = null;
           pcat = "";
@@ -8913,7 +9105,7 @@
         try {
           const data = { title, when, place, body, max: w.max || 4 };
           if (w.id) await app.walk.update(w.id, data);
-          else await app.walk.create({ ...data, town: (myGeo && myGeo.town) || (me.profile && me.profile.town) || "" });
+          else await app.walk.create({ ...data, town: myTown() });
           const edit = !!w.id;
           closeWrite();
           toast(edit ? "모임을 고쳤어요." : "모임을 만들었어요! 이웃이 참여하면 알려 드릴게요 🦮");
@@ -8998,7 +9190,8 @@
         if (isBad(allText)) return msg(BAD_MSG);
         if (isScam(allText)) return msg(SCAM_POST_MSG);
         if (used && !w.free && !num) return msg("가격을 입력하거나 나눔을 골라 주세요.");
-        if (used && !town) return msg("거래 희망 동네를 입력해 주세요.");
+        if (!w.id && !myTown()) return msg("동네 인증을 먼저 해 주세요. (나의 멍냥 → 동네 인증)");
+        if (used && !town) return msg("거래 동네가 없어요. 동네 인증을 해 주세요.");
         const lwhen = isLost ? (w.id ? String(f.get("when") || "").trim() : whenText(String(f.get("day") || ""), String(f.get("time") || ""))) : "";
         if (isLost && !lwhen) return msg("날짜와 시간을 골라 주세요.");
         if (isLost && !place) return msg("장소를 적어 주세요.");
@@ -9027,9 +9220,9 @@
           const data = isLost
             ? { type: w.ltype === "seen" ? "seen" : "lost", title, desc: lwhen, place, town, body, photos, ...(w.geo ? { lat: w.geo.lat, lng: w.geo.lng } : {}) }
             : isTalk
-            ? { text: stext, cat: TALK_CAT[String(f.get("cat"))] ? String(f.get("cat")) : "q", photos, ...(w.id ? {} : { town: (me.profile && me.profile.town) || "" }) }
+            ? { text: stext, cat: TALK_CAT[String(f.get("cat"))] ? String(f.get("cat")) : "q", photos, ...(w.id ? {} : { town: myTown() }) }
             : isStar
-            ? { text: stext, photos, ...(w.id ? {} : { town: (me.profile && me.profile.town) || "" }) }
+            ? { text: stext, photos, ...(w.id ? {} : { town: myTown() }) }
             : used
             ? { name: title, town, price: w.free ? "나눔" : Number(num).toLocaleString("ko-KR") + "원", body, photos, ...(w.geo ? { lat: w.geo.lat, lng: w.geo.lng } : {}) }
             : { title, desc, body, photos, ...(place ? { place } : {}) };
@@ -9225,7 +9418,7 @@
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
       const {
         getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, getDoc, getDocs, doc, writeBatch,
-        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment, deleteField, arrayUnion, arrayRemove
+        query, orderBy, limit, where, onSnapshot, serverTimestamp, increment, deleteField, arrayUnion, arrayRemove, getCountFromServer
       } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
 
       const fb = initializeApp(firebaseConfig);
@@ -9669,6 +9862,8 @@
 
       // 이웃 프로필
       app.users = {
+        // 같은 구에 사는 회원 수 (동네 이름이 "부산진구 …"로 시작)
+        countGu: async gu => (await getCountFromServer(query(collection(db, "users"), where("town", ">=", gu), where("town", "<=", gu + "\uf8ff")))).data().count,
         get: async uid => {
           const s = await getDoc(doc(db, "users", uid));
           if (!s.exists()) return null;
@@ -10108,6 +10303,7 @@
       const saveUser = async data => {
         const uid = auth.currentUser.uid;
         if (profile?.pets && !("pets" in data)) data = { ...data, pets: profile.pets };
+        if (profile?.geo && data.townAt && !("geo" in data)) data = { ...data, geo: profile.geo };
         const key = data.nick.toLowerCase();
         const b = writeBatch(db);
         b.set(doc(db, "users", uid), data);
@@ -10237,12 +10433,13 @@
         },
 
         // 동네 인증: GPS로 찾은 동네로 바꾸고 인증 시각 남기기
-        setTown: async town => {
+        setTown: async (town, geo) => {
           const { nick, ava } = profile;
           await saveUser({
             nick, ava, town,
             ...(profile.photo ? { photo: profile.photo } : {}),
-            townAt: serverTimestamp()
+            townAt: serverTimestamp(),
+            ...(geo ? { geo } : {})
           });
         },
 
@@ -10256,7 +10453,7 @@
           b.set(doc(db, "users", uid), {
             ...p,
             ...(profile?.photo ? { photo: profile.photo } : {}),
-            ...(profile?.townAt && profile.town === p.town ? { townAt: profile.townAt } : {}),
+            ...(profile?.townAt && profile.town === p.town ? { townAt: profile.townAt, ...(profile.geo ? { geo: profile.geo } : {}) } : {}),
             ...(profile?.pets ? { pets: profile.pets } : {})
           });
           const own = await getDoc(doc(db, "nicknames", key));

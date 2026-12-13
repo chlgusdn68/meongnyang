@@ -34,9 +34,10 @@ service cloud.firestore {
       return exists(path("bans", request.auth.uid));
     }
 
-    // 새 글 공통 조건: 회원만, 글쓴이 = 나, 작성 시간 = 서버 시간, 닉네임·캐릭터 포함
+    // 새 글 공통 조건: 동네 인증한 회원만, 글쓴이 = 나, 작성 시간 = 서버 시간, 닉네임·캐릭터 포함
     function base() {
       return member() && !banned()
+        && (get(path("users", request.auth.uid)).data.get("townAt", null) is timestamp || admin())
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
         && okText("nick", 12) && okText("ava", 8);
@@ -66,8 +67,12 @@ service cloud.firestore {
              && (request.auth.token.get("email", null) is string
                  || request.auth.uid.matches("^kakao:[0-9]+$"))) || admin())
         && okNick(request.resource.data.nick)
-        && okText("town", 20) && okText("ava", 8)
-        && request.resource.data.keys().hasOnly(["nick", "town", "ava", "photo", "townAt", "pets"])
+        && request.resource.data.town is string && request.resource.data.town.size() <= 20
+        && okText("ava", 8)
+        && request.resource.data.keys().hasOnly(["nick", "town", "ava", "photo", "townAt", "pets", "geo"])
+        && (!("geo" in request.resource.data)
+            || (request.resource.data.geo is map && request.resource.data.geo.keys().hasOnly(["lat", "lng"])
+                && request.resource.data.geo.lat is number && request.resource.data.geo.lng is number))
         && (!("pets" in request.resource.data) || (request.resource.data.pets is list && request.resource.data.pets.size() <= 5))
         && (!("townAt" in request.resource.data) || request.resource.data.townAt is timestamp)
         && (!("photo" in request.resource.data)

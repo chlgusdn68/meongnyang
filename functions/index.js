@@ -89,6 +89,21 @@ const ADMIN_UID = "ag6xAUzWiUZSmVmcquw3S2mUDoE2";
 const KST = 9 * 3600000;
 const dayKey = ms => new Date(ms + KST).toISOString().slice(0, 10);   // 한국 날짜
 
+// 새 신고 → 관리자 폰으로 바로
+const KIND_KO = { used: "마켓", pets: "유기펫", chat: "채팅", dm: "1:1 채팅", star: "펫스타", walk: "산책 모임", lost: "실종·목격", places: "추천 장소", talk: "이야기" };
+exports.onReport = onDocumentCreated("reports/{id}", async e => {
+  const r = e.data && e.data.data();
+  if (!r) return;
+  const open = await db.collection("reports").limit(50).get().catch(() => null);
+  const n = open && !open.empty ? open.size : 0;
+  await pushTo(ADMIN_UID, {
+    title: `🚩 새 신고 · ${KIND_KO[r.kind] || "글"}`,
+    body: `사유: ${r.reason || "-"}${n > 1 ? ` (처리 안 한 신고 ${n}건)` : ""}`,
+    url: "./#admin",
+    tag: "report"
+  });
+});
+
 exports.adminStats = onCall(async req => {
   if (!req.auth || req.auth.uid !== ADMIN_UID) throw new HttpsError("permission-denied", "관리자만 볼 수 있어요");
   const now = Date.now();
