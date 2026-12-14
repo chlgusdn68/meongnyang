@@ -4954,7 +4954,8 @@ function mnSwap(root) {
     const kakaoBack = () => location.origin + location.pathname;
     function kakaoGo() {
       const st = Math.random().toString(36).slice(2, 12);
-      try { sessionStorage.setItem("kkState", st); } catch (_) {}
+      // 카톡 앱으로 로그인하면 새 탭으로 돌아올 수 있어서, 탭마다 따로인 sessionStorage 대신 localStorage에 10분만 둠
+      try { localStorage.setItem("kkState", st + "|" + Date.now()); } catch (_) {}
       location.href = `https://kauth.kakao.com/oauth/authorize?client_id=${KAKAO_REST}&redirect_uri=${encodeURIComponent(kakaoBack())}&response_type=code&state=${st}`;
     }
     // 카카오에서 돌아왔을 때 (주소에 ?code= 가 붙어 옴)
@@ -4964,12 +4965,19 @@ function mnSwap(root) {
       if (!code && !q.get("error")) return;
       history.replaceState(null, "", location.pathname + location.hash);
       let saved = "";
-      try { saved = sessionStorage.getItem("kkState") || ""; sessionStorage.removeItem("kkState"); } catch (_) {}
+      let when = 0;
+      try {
+        [saved, when] = (localStorage.getItem("kkState") || "|0").split("|");
+        localStorage.removeItem("kkState");
+      } catch (_) {}
       if (!code) return toast("카카오 로그인을 취소했어요.");
-      if (!st || st !== saved) return;
+      if (!st || st !== saved || Date.now() - Number(when) > 600000) return toast("카카오 로그인이 끊겼어요. 카카오 버튼을 한 번 더 눌러 주세요.");
       let n = 0;
       const t = setInterval(async () => {
-        if (!(app.auth && app.auth.kakao && me.ready)) { if (++n > 60) clearInterval(t); return; }
+        if (!(app.auth && app.auth.kakao && me.ready)) {
+          if (++n > 80) { clearInterval(t); toast("서버 연결이 늦어요. 카카오 버튼을 한 번 더 눌러 주세요."); }
+          return;
+        }
         clearInterval(t);
         toast("카카오로 로그인하는 중이에요…");
         try {
@@ -9540,6 +9548,13 @@ function mnSwap(root) {
       }, 350);
     }
     function srCard(k, x) {
+      if (k === "store") {
+        const c = SELLERS[x.s].c || ["#f4e6e0", "#f4e6e0"];
+        return `<button type="button" class="sr-item" data-prod="${esc(x.id)}" data-sr-pick="1">
+          <span class="sr-th"${x.real ? "" : ` style="background:linear-gradient(145deg,${c[0]},${c[1]})"`}>${x.real ? (x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : "🛍️") : x.ico}</span>
+          <span class="sr-tx"><b>${esc(x.name)}</b><small>${esc(SELLERS[x.s].name)} · ${won(x.sale)}</small></span>
+        </button>`;
+      }
       remember(k, x);
       const v = vals(x);
       const ph = photoOf(x);
@@ -9570,6 +9585,10 @@ function mnSwap(root) {
         const rows = Object.values(all).sort((a, b) => (b.t || 0) - (a.t || 0));
         return rows.length ? { k, name, rows } : null;
       }).filter(Boolean);
+      // 스토어 상품도 같이 찾기 (맨 위)
+      const goods = PRODS.filter(p => SELLERS[p.s] && (p.name + SELLERS[p.s].name + p.cat).toLowerCase().replace(/\s+/g, "").includes(t))
+        .sort((a, b) => (b.rev || 0) - (a.rev || 0));
+      if (goods.length) groups.unshift({ k: "store", name: "🛒 스토어", rows: goods });
       box.innerHTML = groups.length
         ? groups.map(g => `<section class="sr-g"><div class="sr-h"><span>${g.name}</span><em>${g.rows.length}</em></div>${g.rows.slice(0, 8).map(x => srCard(g.k, x)).join("")}</section>`).join("")
         : srv === null ? `<p class="sr-empty">찾는 중…</p>` : `<p class="sr-empty">'${esc(sq)}' 검색 결과가 없어요.<br>다른 말로 찾아보세요.</p>`;
