@@ -7185,10 +7185,12 @@ function mnSwap(root) {
     // 거리 고르기 (마켓)
     async function setRange(km) {
       if (km && !myPin()) {
-        if (!member()) { mf.km = km; if (!myGeo) { toast("📍 지금 위치를 확인하고 있어요…"); try { await locate(); } catch (e) { mf.km = 0; alert(geoMsg(e)); } } return draw(); }
-        mf.km = 0; draw();
-        needTown("거리로 보려면");
-        return;
+        // 동네 인증을 안 한 회원만 인증하라고 하기
+        if (member() && !myTown()) { mf.km = 0; draw(); needTown("거리로 보려면"); return; }
+        // 손님, 또는 위치 기능이 생기기 전에 동네 인증을 한 회원: 지금 위치로 보기
+        mf.km = km;
+        if (!myGeo) { toast("📍 지금 위치를 확인하고 있어요…"); try { await locate(); } catch (e) { mf.km = 0; alert(geoMsg(e)); } }
+        return draw();
       }
       mf.km = km;
       draw();
@@ -10417,7 +10419,11 @@ function mnSwap(root) {
       if (e.target.id === "sSort" && shop) { shop.sort = e.target.value; renderShop(false); }
       if (e.target.id === "mSort") {
         mf.sort = e.target.value;
-        if (mf.sort === "near" && !myGeo && !myPin()) setRange(mf.km); else draw();
+        if (mf.sort === "near" && !myGeo && !myPin()) {
+          // 위치를 모르면 가까운순으로 줄 세울 수 없으니 지금 위치부터 찾기
+          toast("📍 지금 위치를 확인하고 있어요…");
+          locate().then(draw, e => { mf.sort = "new"; draw(); alert(geoMsg(e)); });
+        } else draw();
       }
     });
     const refocus = id => {
