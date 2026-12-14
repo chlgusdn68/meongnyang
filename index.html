@@ -4314,7 +4314,7 @@
 </head>
 <body>
   <header>
-    <img class="logo" src="icon-192.png" alt=""><b>멍냥마을</b><small>시험판</small>
+    <img class="logo" src="icon-192.png" alt=""><b>멍냥마을</b>
     <span id="mebox"></span>
     <div class="break"></div>
     <div id="seg"></div>
@@ -5467,7 +5467,7 @@ function mnSwap(root) {
             <button type="button" class="my-row warn" data-withdraw="1">회원 탈퇴</button>
           </div>
 
-          <p class="my-ver">멍냥마을 시험판</p>
+          
           <div class="biz-foot">
             <b>멍냥마을</b> · 대표 최현우<br>
             사업자등록번호 563-44-01391 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5634401391" target="_blank" rel="noopener">사업자 정보 확인</a><br>
@@ -6696,6 +6696,12 @@ function mnSwap(root) {
       }));
     };
 
+    // 받침 있으면 "이", 없으면 "가" (영어·숫자로 끝나면 "이(가)")
+    const josaIGa = w => {
+      const c = String(w || "").trim().slice(-1).charCodeAt(0);
+      if (!(c >= 0xac00 && c <= 0xd7a3)) return "이(가)";
+      return (c - 0xac00) % 28 ? "이" : "가";
+    };
     const stars = v => `<span class="stars">★</span> ${v.toFixed(1)}`;
     const prodArt = (p, big) => {
       if (p.real) return `<span class="sp-art img${big ? " big" : ""}">${p.img ? `<img src="${esc(big ? p.big || p.img : p.img)}" alt="" loading="lazy">` : "🛍️"}</span>`;
@@ -6813,7 +6819,7 @@ function mnSwap(root) {
             ${p.desc ? `<p class="pd-text" style="margin-top:8px">${esc(p.desc)}</p>` : ""}
             ${p.detail.length ? `<div class="gd-detail${p.detail.length > 2 ? " fold" : ""}" id="gdDet">${p.detail.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join("")}
               ${p.detail.length > 2 ? '<button type="button" class="gd-more" data-gd-more="1">상세정보 펼쳐보기 ⌄</button>' : ""}</div>` : !p.desc ? '<p class="pd-text" style="margin-top:8px">설명이 없어요.</p>' : ""}
-            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(s.name)}</b>이(가) 책임지고, 멍냥마을은 결제를 중개해요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
+            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(s.name)}</b>${josaIGa(s.name)} 책임지고, 멍냥마을은 결제를 중개해요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
             ${mine || me.admin ? `<div class="gd-own">${mine ? `<button type="button" data-good-edit="${p.id}">✏️ 고치기</button>` : ""}<button type="button" class="warn" data-good-del="${p.id}">🗑️ 지우기</button></div>` : ""}
           </div>
           <div class="pd-bar sp-bar">
@@ -7282,6 +7288,11 @@ function mnSwap(root) {
         const list = api ? await api.comments(id) : [];
         if (!postOpen || postOpen.id !== id) return;
         cmts = list;
+        // 댓글 수는 실제로 불러온 댓글 개수로 맞추기 (내 화면에서 따로 +1 하면 두 번 세어짐)
+        const x = findRow(postOpen.kind, id);
+        if (x && list.length < 300) x.cmt = list.length;
+        const n = $("cmtN");
+        if (n) n.textContent = "💬 댓글 " + list.length;
       } catch (e) {
         console.warn("댓글 불러오기 실패:", e);
         cmts = [];
@@ -8553,7 +8564,7 @@ function mnSwap(root) {
           ${(x.photos || []).map(p => `<button type="button" class="tk-img" data-msg-img="${esc(p.u || p.t)}"><img src="${esc(p.u || p.t)}" alt="" loading="lazy"></button>`).join("")}
           <div class="tk-acts">
             <button type="button" class="tk-like${on ? " on" : ""}" data-talk-like="${id}">${THEART(on)} 공감${n ? ` ${n}` : ""}</button>
-            <span>💬 댓글 ${x.cmt || 0}</span>
+            <span id="cmtN">💬 댓글 ${x.cmt || 0}</span>
           </div>
         </article>`;
     }
@@ -9194,7 +9205,7 @@ function mnSwap(root) {
             </div>
             <div id="payMethods"><p class="empty" style="padding:18px 0">결제 수단을 불러오는 중…</p></div>
             <div id="payAgree"></div>
-            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(SELLERS[rows[0].p.s].name)}</b>이(가) 책임지고, 멍냥마을은 결제를 중개해요. 발송 전에는 주문 내역에서 바로 취소할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
+            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(SELLERS[rows[0].p.s].name)}</b>${josaIGa(SELLERS[rows[0].p.s].name)} 책임지고, 멍냥마을은 결제를 중개해요. 발송 전에는 주문 내역에서 바로 취소할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
             <button type="submit" class="pd-btn pay-go" disabled>${won(sum + fee)} 결제하기</button>
           </form>`;
       },
@@ -9514,7 +9525,7 @@ function mnSwap(root) {
     }
 
     // ===== 통합 검색 =====
-    const SR_KINDS = [["used", "🛍️ 마켓"], ["pets", "🐾 유기펫"], ["lost", "🚨 실종·목격"], ["talk", "💬 이야기"], ["star", "📸 펫스타"], ["places", "📍 추천 장소"], ["walk", "🦮 산책 모임"]];
+    const SR_KINDS = [["used", "🛍️ 마켓"], ["pets", "🐾 유기펫"], ["lost", "🚨 실종·목격"], ["talk", "💬 이야기"], ["star", "📸 펫스타"], ["places", "📍 추천 장소"]];   // 산책 모임은 지금 화면에 들어가는 곳이 없어서 검색에서 뺌
     const SR_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
     let sq = "", srv = null, stm = null, srOn = false;
     const srNorm = t => String(t || "").toLowerCase().replace(/\s+/g, "");
@@ -9987,7 +9998,7 @@ function mnSwap(root) {
       if (ds.starEdit) { closeSheet(); openWrite("star", ds.starEdit); }
       if (ds.cmtDel && postOpen && app[postOpen.kind] && confirm("이 댓글을 지울까요?")) {
         const pid = postOpen.id, pk = postOpen.kind;
-        app[pk].delComment(pid, ds.cmtDel).then(() => { const x = findRow(pk, pid); if (x) x.cmt = Math.max(0, (x.cmt || 1) - 1); loadCmts(pid); })
+        app[pk].delComment(pid, ds.cmtDel).then(() => loadCmts(pid))
           .catch(err => { console.warn("댓글 삭제 실패:", err); toast("지우지 못했어요."); });
       }
       if (ds.user) openProfile(ds.user);
@@ -10580,7 +10591,6 @@ function mnSwap(root) {
           await app[pk].addComment(pid, text.slice(0, 300));
           const x = findRow(pk, pid);
           if (x && app.notes) app.notes.send(x.u, "cmt", text.slice(0, 60), pk + ":" + pid);
-          if (x) x.cmt = (x.cmt || 0) + 1;
           await loadCmts(pid);
           const l = $("cmtList");
           if (l && l.lastElementChild) l.lastElementChild.scrollIntoView({ block: "nearest" });
@@ -10674,7 +10684,7 @@ function mnSwap(root) {
           try { localStorage.setItem("tsHide", "1"); } catch (e) {}
           closeWrite();
           if (editId && postOpen) closePost();
-          toast(editId ? "글을 고쳤어요." : isTalk ? "이웃에게 이야기를 올렸어요 💬" : isStar ? "펫스타에 올렸어요! 📸" : isLost ? "이웃에게 알렸어요. 꼭 다시 만나길 바라요 🙏" : "글을 올렸어요! 🎉");
+          toast(editId ? "글을 고쳤어요." : isTalk ? "이웃에게 이야기를 올렸어요 💬" : isStar ? "펫스타에 올렸어요! 📸" : isLost ? (data.type === "seen" ? "제보해 줘서 고마워요. 이웃에게 알렸어요 🙏" : "이웃에게 알렸어요. 꼭 다시 만나길 바라요 🙏") : "글을 올렸어요! 🎉");
           if (isLost && !editId) { cur = "🐾 유기펫"; petsSeg = "lost"; draw(); }
           if (isTalk && !editId) { cur = "🏠 홈"; view = "이야기"; talkCat = ""; draw(); }
         } catch (err) {
