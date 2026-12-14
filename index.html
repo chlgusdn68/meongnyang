@@ -4780,7 +4780,7 @@ function mnSwap(root) {
             <form id="findPhoneForm" class="stack">
               ${pw ? '<input name="id" placeholder="아이디" autocomplete="username" autocapitalize="off" spellcheck="false">' : ""}
               <div class="inrow">
-                <input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (- 없이)" autocomplete="tel">
+                <input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010-0000-0000)" autocomplete="tel">
                 <button type="submit" class="mini" id="sendBtn">인증문자 받기</button>
               </div>
             </form>
@@ -4824,7 +4824,7 @@ function mnSwap(root) {
           ${agreed() ? "" : agreeBox()}
           <form id="phoneForm" class="stack">
             <div class="inrow">
-              <input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (- 없이)" autocomplete="tel">
+              <input name="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (010-0000-0000)" autocomplete="tel">
               <button type="submit" class="mini" id="sendBtn">인증문자 받기</button>
             </div>
           </form>
@@ -5145,7 +5145,7 @@ function mnSwap(root) {
           find.wantId = val("id").toLowerCase();
           if (!ID_RE.test(find.wantId)) return say("phoneMsg0", "아이디를 확인해 주세요.", "bad");
         }
-        if (!/^01[016789]\d{7,8}$/.test(phone)) return say("phoneMsg0", "휴대폰 번호를 다시 확인해 주세요. 예: 01012345678", "bad");
+        if (!/^01[016789]\d{7,8}$/.test(phone)) return say("phoneMsg0", "휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678", "bad");
         if (!app.auth) return say("phoneMsg0", "서버에 연결하는 중이에요. 잠시 후 다시 해 주세요.", "bad");
         btn.disabled = true;
         say("phoneMsg0", "인증문자를 보내는 중이에요…");
@@ -5214,7 +5214,7 @@ function mnSwap(root) {
       if (form.getAttribute("id") === "phoneForm") {
         const phone = val("phone").replace(/\D/g, "");
         if (!agreed()) return say("phoneMsg0", "약관에 동의해 주세요.", "bad");
-        if (!/^01[016789]\d{7,8}$/.test(phone)) return say("phoneMsg0", "휴대폰 번호를 다시 확인해 주세요. 예: 01012345678", "bad");
+        if (!/^01[016789]\d{7,8}$/.test(phone)) return say("phoneMsg0", "휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678", "bad");
         if (!app.auth) return say("phoneMsg0", "서버에 연결하는 중이에요. 잠시 후 다시 해 주세요.", "bad");
         btn.disabled = true;
         say("phoneMsg0", "인증문자를 보내는 중이에요…");
@@ -8893,8 +8893,8 @@ function mnSwap(root) {
           ${bizCatSelect(a.cat || STORE_CAT)}
           <p class="biz-tip">스토어는 <b>스토어에 상품</b>만, 병원·카페 같은 가게는 <b>추천 장소에 가게 등록</b>만 할 수 있어요.</p>
           <input name="addr" maxlength="80" placeholder="가게 주소" value="${esc(a.addr || "")}">
-          <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호" value="${esc(a.phone || "")}">
-          <input name="bizNo" maxlength="12" inputmode="numeric" placeholder="사업자등록번호 10자리 (공개 안 됨)" value="${esc(a.bizNo || "")}">
+          <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호 (051-000-0000)" value="${esc(a.phone || "")}">
+          <input name="bizNo" maxlength="12" inputmode="numeric" placeholder="사업자등록번호 (000-00-00000, 공개 안 됨)" value="${esc(a.bizNo || "")}">
           <textarea name="about" maxlength="200" placeholder="가게 소개 (예: 소형견 전문 미용, 예약제로 운영해요)">${esc(a.about || "")}</textarea>
           <label class="biz-agree"><input type="checkbox" name="ok" value="1"> <span>상품 판매·배송·환불과 혜택 제공은 업체가 직접 책임지며, 멍냥마을은 판매 당사자가 아님을 확인해요. 사업자등록번호는 확인용으로만 쓰여요.</span></label>
           <button type="submit" class="rv-send">신청하기</button>
@@ -8910,7 +8910,7 @@ function mnSwap(root) {
           <b class="sheet-title">✏️ ${esc(b.name)}</b>
           <p class="sheet-sub">상호·업종·주소를 바꾸려면 입점 신청을 다시 해 주세요.</p>
           <textarea name="about" maxlength="200" placeholder="가게 소개">${esc(b.about || "")}</textarea>
-          <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호" value="${esc(b.phone || "")}">
+          <input name="phone" maxlength="20" inputmode="tel" placeholder="가게 전화번호 (051-000-0000)" value="${esc(b.phone || "")}">
           <input name="hours" maxlength="40" placeholder="영업시간 (예: 매일 10시~20시, 화요일 휴무)" value="${esc(b.hours || "")}">
           <input name="link" maxlength="300" inputmode="url" placeholder="가게 홈페이지·스마트스토어 주소 (https://…)" value="${esc(b.link || "")}">
           ${isStore(b) ? "" : `<input name="perk" maxlength="60" placeholder="🎁 이웃 혜택 (예: 첫 미용 10% 할인)" value="${esc(b.perk || "")}">
@@ -9604,6 +9604,33 @@ function mnSwap(root) {
         : srv === null ? `<p class="sr-empty">찾는 중…</p>` : `<p class="sr-empty">'${esc(sq)}' 검색 결과가 없어요.<br>다른 말로 찾아보세요.</p>`;
     }
     document.addEventListener("input", e => { if (e.target && e.target.id === "srIn") srRun(e.target.value); });
+
+    // 전화번호·사업자번호 칸: 숫자를 치면 - 를 저절로 넣기 (010-1234-5678, 02-123-4567, 1588-0000, 123-45-67890)
+    const fmtPhone = v => {
+      const d = v.replace(/\D/g, "").slice(0, 11);
+      if (/^1[5-9]/.test(d)) return d.length > 4 ? d.slice(0, 4) + "-" + d.slice(4, 8) : d;
+      if (d.startsWith("02")) {
+        if (d.length <= 2) return d;
+        if (d.length <= 5) return d.slice(0, 2) + "-" + d.slice(2);
+        if (d.length <= 9) return d.slice(0, 2) + "-" + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+        return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+      }
+      if (d.length <= 3) return d;
+      if (d.length <= 6) return d.slice(0, 3) + "-" + d.slice(3);
+      if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+      return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    };
+    const fmtBiz = v => {
+      const d = v.replace(/\D/g, "").slice(0, 10);
+      return d.length <= 3 ? d : d.length <= 5 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5);
+    };
+    document.addEventListener("input", e => {
+      const el = e.target;
+      if (!el || el.tagName !== "INPUT" || (el.name !== "phone" && el.name !== "bizNo")) return;
+      if (e.inputType && e.inputType.startsWith("delete")) return;   // 지울 때는 그대로 두기
+      const nv = el.name === "phone" ? fmtPhone(el.value) : fmtBiz(el.value);
+      if (nv !== el.value) el.value = nv;
+    });
     document.addEventListener("keydown", e => {
       if (e.target && e.target.id === "srIn" && e.key === "Enter") { e.preventDefault(); const q = e.target.value.trim(); if (q) srSaveRecent(q); e.target.blur(); }
     });
