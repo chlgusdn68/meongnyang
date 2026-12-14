@@ -5281,12 +5281,22 @@ function mnSwap(root) {
 
       // 프로필 만들기 / 수정
       if (form.getAttribute("id") === "profileForm") {
-        const nick = val("nick");
+        const nick = val("nick").replace(/\s+/g, "");
         const town = me.profile && me.profile.townAt ? me.profile.town || "" : "";
-        if (!NICK_RE.test(nick)) return say("nickMsg", "한글·영문·숫자로 2~12자로 만들어 주세요. (띄어쓰기 없이)", "bad");
-        if (checked.nick !== nick) return say("nickMsg", "닉네임 중복확인을 해 주세요.", "bad");
+        if (!NICK_RE.test(nick)) return say("nickMsg", "한글·영문·숫자로 2~12자로 만들어 주세요. (띄어쓰기 없이, ㅋㅋ 같은 자음만은 안 돼요)", "bad");
+        if (RESERVED.includes(nick.toLowerCase()) && !me.admin) return say("nickMsg", "쓸 수 없는 닉네임이에요.", "bad");
         const edit = join.via === "edit";
         btn.disabled = true;
+        // 중복확인을 안 눌렀으면 여기서 대신 확인
+        if (checked.nick !== nick) {
+          try {
+            if (!(await app.auth.checkNick(nick))) { btn.disabled = false; return say("nickMsg", "이미 누가 쓰고 있는 닉네임이에요. 다른 닉네임을 적어 주세요.", "bad"); }
+            checked.nick = nick;
+          } catch (err) {
+            btn.disabled = false;
+            return say("nickMsg", "확인에 실패했어요. 잠시 후 다시 해 주세요.", "bad");
+          }
+        }
         try {
           await app.auth.saveProfile({ nick, town, ava: pickAva }, me.profile && me.profile.nick);
           gate = null;
@@ -6326,7 +6336,7 @@ function mnSwap(root) {
       const isTalk = kind === "talk";
       const price = x && used ? String(v[2] || "") : "";
       w = { kind, id, photos: x ? [...(x.photos || [])] : [], files: [], free: /나눔/.test(price), busy: false,
-        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : ((used || isLost) && myPin() ? { lat: myPin().lat, lng: myPin().lng } : null),
+        geo: x ? (typeof x.lat === "number" ? { lat: x.lat, lng: x.lng } : null) : ((used || isLost) && (myPin() || myGeo) ? { lat: r2((myPin() || myGeo).lat), lng: r2((myPin() || myGeo).lng) } : null),
         ltype: x ? x.type || "lost" : "lost" };
       const CAM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1.5 1.5 0 0 1 10.2 3.5h3.6a1.5 1.5 0 0 1 1.2.7L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.3" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
       w.cam = CAM;

@@ -34,13 +34,18 @@ service cloud.firestore {
       return exists(path("bans", request.auth.uid));
     }
 
+    // 글·댓글에 적는 닉네임은 내 프로필 닉네임과 같아야 함 (남의 닉네임으로 쓰기 막기)
+    function myNick() {
+      return request.resource.data.nick == get(path("users", request.auth.uid)).data.nick;
+    }
+
     // 새 글 공통 조건: 동네 인증한 회원만, 글쓴이 = 나, 작성 시간 = 서버 시간, 닉네임·캐릭터 포함
     function base() {
       return member() && !banned()
         && (get(path("users", request.auth.uid)).data.get("townAt", null) is timestamp || admin())
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time
-        && okText("nick", 12) && okText("ava", 8);
+        && okText("nick", 12) && okText("ava", 8) && myNick();
     }
 
     // 내 글 고치기: 내 글만, 글쓴이·작성 시간은 못 바꿈
@@ -49,7 +54,8 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data.updatedAt == request.time
+        && (request.resource.data.get("nick", null) == resource.data.get("nick", null) || myNick());
     }
 
     // 지우기: 내 글이거나 관리자
@@ -273,7 +279,7 @@ service cloud.firestore {
           && exists(path("star", id))
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.createdAt == request.time
-          && okText("text", 300) && okText("nick", 12) && okText("ava", 8)
+          && okText("text", 300) && okText("nick", 12) && okText("ava", 8) && myNick()
           && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
           && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
         allow delete: if request.auth != null
@@ -313,7 +319,7 @@ service cloud.firestore {
           && exists(path("talk", id))
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.createdAt == request.time
-          && okText("text", 300) && okText("nick", 12) && okText("ava", 8)
+          && okText("text", 300) && okText("nick", 12) && okText("ava", 8) && myNick()
           && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
           && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
         allow delete: if request.auth != null
@@ -358,7 +364,7 @@ service cloud.firestore {
         && request.resource.data.tags is list && request.resource.data.tags.size() >= 1 && request.resource.data.tags.size() <= 6
         && request.resource.data.text is string && request.resource.data.text.size() <= 200
         && request.resource.data.title is string && request.resource.data.title.size() <= 80
-        && okText("nick", 12) && okText("ava", 8)
+        && okText("nick", 12) && okText("ava", 8) && myNick()
         && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasOnly(["room", "from", "to", "tags", "text", "title", "nick", "ava", "pic", "createdAt"]);
@@ -385,7 +391,7 @@ service cloud.firestore {
         && request.resource.data.type in ["cmt", "like", "review", "walk"]
         && request.resource.data.text is string && request.resource.data.text.size() <= 120
         && request.resource.data.ref is string && request.resource.data.ref.size() <= 80
-        && okText("nick", 12) && okText("ava", 8)
+        && okText("nick", 12) && okText("ava", 8) && myNick()
         && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
         && request.resource.data.read == false
         && request.resource.data.createdAt == request.time
