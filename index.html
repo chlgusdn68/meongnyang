@@ -1757,7 +1757,10 @@
     }
 
     .p-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
       width: 100%;
       margin: 0;
       padding: 0;
@@ -1846,7 +1849,7 @@
 
     /* 한 개씩: 왼쪽 사진(두 개씩 보기와 같은 크기) + 오른쪽 설명 */
     .p-grid.one { grid-template-columns: 1fr; gap: 12px; }
-    .p-grid.one .p-card { display: flex; align-items: stretch; border-radius: 20px; }
+    .p-grid.one .p-card { display: flex; flex-direction: row; align-items: stretch; border-radius: 20px; }
     .p-grid.one .p-photo { flex: 0 0 calc(50% - 6px); aspect-ratio: 1; font-size: 54px; }
     .p-grid.one .p-txt {
       flex: 1;
@@ -2929,7 +2932,10 @@
     .sp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .sp-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
       width: 100%;
       margin: 0;
       padding: 0;
@@ -2958,7 +2964,7 @@
 
     /* 한 개씩: 왼쪽 사진 + 오른쪽 설명 (마켓처럼) */
     .sp-grid.one { grid-template-columns: 1fr; gap: 10px; }
-    .sp-grid.one .sp-card { display: flex; align-items: center; gap: 4px; padding: 10px; }
+    .sp-grid.one .sp-card { display: flex; flex-direction: row; align-items: center; gap: 4px; padding: 10px; }
     .sp-grid.one .sp-img { flex: 0 0 116px; }
     .sp-grid.one .sp-art { border-radius: 14px; font-size: 50px; }
     .sp-grid.one .sp-txt { flex: 1; min-width: 0; padding: 2px 6px 2px 10px; }
