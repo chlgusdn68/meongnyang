@@ -6233,7 +6233,7 @@ function mnSwap(root) {
             <span class="pd-chip${lost ? " lost" : ""}">${used ? "중고거래" : lost ? LOST_T[seen ? "seen" : "lost"] : "입양"}</span>${x.st ? `<span class="pd-chip st ${x.st}">${ST_NAME[kind][x.st]}</span>` : ""}
             <h1 class="pd-title">${x.demo ? '<i class="demo-tag">예시</i>' : ""}${esc(v[0] || "")}</h1>
             ${x.hidden ? '<p class="demo-note">🚩 신고가 여러 번 들어와 다른 이웃에게는 숨겨진 글이에요. 관리자가 확인한 뒤 다시 보이거나 지워져요.</p>' : ""}
-            ${x.demo ? '<p class="demo-note">화면을 보여 드리려고 만든 예시 글이에요. 실제 거래·분양은 할 수 없어요.</p>' : ""}
+            ${x.demo ? '<p class="demo-note">화면을 보여 드리려고 만든 예시 글이에요. 사진도 실제가 아니라 만든 것이고, 거래·분양은 할 수 없어요.</p>' : ""}
             ${used ? `<p class="pd-price${/나눔|무료/.test(v[2] || "") || v[2] === "0원" ? " free" : ""}">${won}</p>` : ""}
             <p class="pd-meta">${x.t ? ago(x.t) : "방금"}${x.edited ? " · 수정됨" : ""}</p>
 
