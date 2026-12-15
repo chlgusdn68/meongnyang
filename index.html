@@ -6647,22 +6647,22 @@ function mnSwap(root) {
     const CATS = ["사료", "간식", "장난감", "산책", "위생·배변", "하우스·방석", "미용·목욕", "건강·영양"];
     // [번호, 업체, 분류, 대상(dog/cat/all), 그림, 이름, 정가, 할인%, 별점, 리뷰 수, 무료배송, 설명]
     const P = [
-      ["p1", "s1", "간식", "dog", "🍗", "국내산 닭가슴살 육포 300g", 18900, 15, 4.8, 1284, 1, "국내산 닭가슴살만 저온에서 천천히 말렸어요. 첨가물 없이 한 가지 재료로 만들어 알러지가 있는 아이도 안심하고 먹을 수 있어요."],
+      ["p1", "s1", "간식", "dog", "🍗", "수제 강아지 비스킷 300g", 18900, 15, 4.8, 1284, 1, "뼈다귀와 꽃 모양으로 구운 한입 크기 간식이에요. 훈련할 때 하나씩 주기 좋아요."],
       ["p2", "s1", "간식", "dog", "🦴", "오리목뼈 덴탈껌 20개입", 15900, 10, 4.7, 862, 0, "자연스럽게 씹으면서 치석 관리를 돕는 오리목뼈예요. 하루 1~2개를 추천해요."],
       ["p3", "s1", "사료", "dog", "🥣", "그레인프리 연어 사료 2kg", 42000, 20, 4.6, 2103, 1, "곡물을 넣지 않은 연어 사료예요. 피부와 털 건강에 좋은 오메가3가 풍부해요."],
       ["p4", "s1", "사료", "cat", "🐟", "참치 습식 파우치 12개입", 21600, 12, 4.8, 1712, 1, "촉촉한 참치 살코기 파우치예요. 수분 섭취가 부족한 고양이에게 좋아요."],
       ["p5", "s1", "간식", "cat", "🧀", "동결건조 북어 트릿 100g", 12900, 0, 4.9, 945, 0, "북어를 통째로 동결건조해 바삭해요. 기호성이 아주 좋아요."],
       ["p6", "s1", "간식", "all", "🍠", "고구마 말랭이 무첨가 200g", 9900, 0, 4.5, 433, 0, "국내산 고구마를 그대로 말렸어요. 강아지·고양이 모두 먹을 수 있어요."],
-      ["p7", "s2", "장난감", "cat", "🪶", "깃털 낚싯대 장난감 3종", 11900, 20, 4.7, 1530, 0, "길이가 다른 낚싯대 3개와 바꿔 끼우는 깃털이 들어 있어요."],
-      ["p8", "s2", "하우스·방석", "cat", "🪵", "원목 캣타워 4단", 129000, 25, 4.8, 612, 1, "튼튼한 원목으로 만든 4단 캣타워예요. 스크래처와 해먹이 함께 있어요."],
+      ["p7", "s2", "장난감", "cat", "🪶", "고양이 장난감 7종 세트", 11900, 20, 4.7, 1530, 0, "깃털 낚싯대, 쥐돌이, 생선 인형, 공까지 일곱 가지가 들어 있어요."],
+      ["p8", "s2", "하우스·방석", "cat", "🪵", "포근한 캣타워 (숨숨집 포함)", 129000, 25, 4.8, 612, 1, "숨숨집과 바구니 침대가 있는 캣타워예요. 기둥은 스크래처로 쓸 수 있어요."],
       ["p9", "s2", "장난감", "cat", "🐭", "캣닢 쥐돌이 5개 세트", 8900, 0, 4.6, 2210, 0, "캣닢을 듬뿍 넣은 쥐돌이 인형이에요."],
       ["p10", "s2", "하우스·방석", "cat", "📦", "골판지 스크래처 하우스", 24900, 10, 4.7, 803, 1, "숨숨집과 스크래처가 하나로! 골판지는 갈아 끼울 수 있어요."],
       ["p11", "s2", "장난감", "cat", "🎾", "자동 레이저 장난감", 19800, 15, 4.3, 377, 0, "혼자 있을 때도 놀 수 있게 레이저가 자동으로 움직여요."],
-      ["p12", "s3", "산책", "dog", "🦺", "에어메쉬 하네스 S~XL", 26000, 10, 4.8, 3021, 1, "통기성 좋은 에어메쉬 하네스예요. 목에 부담 없이 가슴으로 감싸요."],
+      ["p12", "s3", "산책", "dog", "🦺", "에어메쉬 하네스 + 산책줄", 26000, 10, 4.8, 3021, 1, "통기성 좋은 에어메쉬 하네스예요. 목에 부담 없이 가슴으로 감싸고, 산책줄도 함께 와요."],
       ["p13", "s3", "산책", "dog", "🪢", "자동 리드줄 5m", 21900, 0, 4.6, 1188, 0, "버튼 하나로 길이를 조절하는 자동 리드줄이에요."],
       ["p14", "s3", "산책", "dog", "💧", "휴대용 물병 겸 물그릇", 12800, 20, 4.7, 954, 0, "물병을 눌러 그릇에 물을 따라 줄 수 있어요. 산책 필수품!"],
       ["p15", "s3", "산책", "dog", "👜", "산책 배변봉투 + 케이스", 6900, 0, 4.5, 1652, 0, "생분해 배변봉투 120매와 리드줄에 거는 케이스예요."],
-      ["p16", "s3", "산책", "all", "🎒", "반려동물 이동 가방", 39000, 15, 4.6, 488, 1, "통풍창이 넓은 이동 가방이에요. 병원 갈 때 좋아요."],
+      ["p16", "s3", "산책", "all", "🎒", "튼튼한 하드케이스 이동장", 39000, 15, 4.6, 488, 1, "옆면에 바람구멍이 있는 플라스틱 이동장이에요. 병원 갈 때 좋아요."],
       ["p17", "s4", "위생·배변", "dog", "🧻", "초흡수 배변패드 100매", 19900, 18, 4.7, 4120, 1, "한 장으로 여러 번 흡수해요. 새지 않는 4중 구조예요."],
       ["p18", "s4", "위생·배변", "cat", "🪨", "두부 모래 7L 3개", 29700, 10, 4.8, 2876, 1, "먼지가 적고 변기에 버릴 수 있는 두부 모래예요."],
       ["p19", "s4", "위생·배변", "all", "🧴", "눈물자국 클렌저 150ml", 13500, 0, 4.4, 517, 0, "순한 성분으로 눈가를 깨끗하게 닦아 줘요."],
@@ -6676,10 +6676,14 @@ function mnSwap(root) {
       ["p27", "s6", "건강·영양", "dog", "🦴", "관절 영양제 60정", 32000, 15, 4.7, 1180, 1, "글루코사민과 초록입홍합으로 관절 건강을 도와요."],
       ["p28", "s6", "건강·영양", "cat", "💧", "고양이 신장 케어 파우더", 28000, 10, 4.6, 634, 1, "물에 타 먹이는 신장 건강 파우더예요."],
       ["p29", "s6", "건강·영양", "all", "🦠", "반려동물 유산균 30포", 24900, 20, 4.8, 2045, 1, "장 건강을 돕는 유산균이에요. 사료 위에 뿌려 주세요."],
-      ["p30", "s6", "건강·영양", "all", "👁️", "눈 건강 영양제 60정", 26900, 0, 4.4, 391, 0, "루테인과 빌베리로 눈 건강을 도와요."]
+      ["p30", "s6", "건강·영양", "all", "👁️", "눈 건강 영양제 60정", 26900, 0, 4.4, 391, 0, "루테인과 빌베리로 눈 건강을 도와요."],
+      ["p31", "s5", "사료", "all", "🍽️", "자동 급식기 5L", 45000, 10, 4.6, 731, 1, "정해 둔 시간에 사료가 나와요. 남은 양이 보이는 창이 있어요."],
+      ["p32", "s3", "산책", "dog", "🛒", "접이식 강아지 유모차", 98000, 20, 4.7, 564, 1, "접어서 차에 실을 수 있는 유모차예요. 아래에 짐 바구니가 있어요."]
     ];
+    // 사진이 있는 예시 상품 (AI로 만든 사진)
+    const PICS = { p1: "snack", p7: "toys", p8: "tower", p12: "harness", p16: "carrier", p31: "feeder", p32: "stroller" };
     const PRODS = P.map(([id, s, cat, pet, ico, name, price, off, star, rev, free, desc]) =>
-      ({ id, s, cat, pet, ico, name, price, off, star, rev, free: !!free, desc, demo: true, sale: Math.round(price * (1 - off / 100) / 100) * 100 }));
+      ({ id, s, cat, pet, ico, name, price, off, star, rev, free: !!free, desc, demo: true, img: PICS[id] ? `shop/${PICS[id]}.jpg` : "", sale: Math.round(price * (1 - off / 100) / 100) * 100 }));
     const prodOf = id => PRODS.find(x => x.id === id);
     const won = n => n.toLocaleString("ko-KR") + "원";
 
@@ -6714,7 +6718,7 @@ function mnSwap(root) {
     };
     const stars = v => `<span class="stars">★</span> ${v.toFixed(1)}`;
     const prodArt = (p, big) => {
-      if (p.real) return `<span class="sp-art img${big ? " big" : ""}">${p.img ? `<img src="${esc(big ? p.big || p.img : p.img)}" alt="" loading="lazy">` : "🛍️"}</span>`;
+      if (p.real || p.img) return `<span class="sp-art img${big ? " big" : ""}">${p.img ? `<img src="${esc(big ? p.big || p.img : p.img)}" alt="" loading="lazy">` : "🛍️"}</span>`;
       const c = SELLERS[p.s].c;
       return `<span class="sp-art${big ? " big" : ""}" style="background:linear-gradient(145deg,${c[0]},${c[1]})">${p.ico}</span>`;
     };
@@ -6748,7 +6752,7 @@ function mnSwap(root) {
         star: (a, b) => b.star - a.star || b.rev - a.rev
       };
       const f = by[shop.sort] || by.rec;
-      return rows.sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0) || (a.real && b.real && shop.sort === "rec" ? b.t - a.t : f(a, b)));
+      return rows.sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0) || (a.real && b.real && shop.sort === "rec" ? b.t - a.t : (shop.sort === "rec" ? (b.img ? 1 : 0) - (a.img ? 1 : 0) : 0) || f(a, b)));
     }
 
     function openShop(view) {
@@ -6852,7 +6856,8 @@ function mnSwap(root) {
           </button>
           <div class="pd-main">
             <span class="pd-chip">${esc(p.cat)} · ${p.pet === "dog" ? "강아지" : p.pet === "cat" ? "고양이" : "강아지·고양이"}</span>
-            <h1 class="pd-title">${esc(p.name)}</h1>
+            <h1 class="pd-title"><i class="demo-tag">예시</i>${esc(p.name)}</h1>
+            <p class="demo-note">화면을 보여 드리려고 만든 예시 상품이에요. 사진·별점·리뷰도 실제가 아니고, 구매할 수 없어요.</p>
             <p class="sp-rate">${stars(p.star)} <a href="#rv" class="sp-rvlink">리뷰 ${p.rev.toLocaleString("ko-KR")}개</a></p>
             <p class="pd-price">${p.off ? `<em class="sp-off">${p.off}%</em> ` : ""}${won(p.sale)}${p.off ? ` <s class="sp-was">${won(p.price)}</s>` : ""}</p>
             <div class="pd-info">
@@ -6920,7 +6925,7 @@ function mnSwap(root) {
     }
 
     // 홈에 보일 스토어 상품 (추천순 앞쪽)
-    const homeProds = () => [...PRODS].sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0) || (a.real ? b.t - a.t : b.rev * b.star - a.rev * a.star)).slice(0, 12);
+    const homeProds = () => PRODS.filter(p => p.real || p.img).sort((a, b) => (b.real ? 1 : 0) - (a.real ? 1 : 0) || (a.real ? b.t - a.t : b.rev * b.star - a.rev * a.star)).slice(0, 12);
 
     // ===== 찜 =====
     // 회원은 서버에 (어느 기기에서나), 둘러보기는 이 기기에만
@@ -9584,7 +9589,7 @@ function mnSwap(root) {
       if (k === "store") {
         const c = SELLERS[x.s].c || ["#f4e6e0", "#f4e6e0"];
         return `<button type="button" class="sr-item" data-prod="${esc(x.id)}" data-sr-pick="1">
-          <span class="sr-th"${x.real ? "" : ` style="background:linear-gradient(145deg,${c[0]},${c[1]})"`}>${x.real ? (x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : "🛍️") : x.ico}</span>
+          <span class="sr-th"${x.real || x.img ? "" : ` style="background:linear-gradient(145deg,${c[0]},${c[1]})"`}>${x.real || x.img ? (x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : "🛍️") : x.ico}</span>
           <span class="sr-tx"><b>${esc(x.name)}</b><small>${esc(SELLERS[x.s].name)} · ${won(x.sale)}</small></span>
         </button>`;
       }
