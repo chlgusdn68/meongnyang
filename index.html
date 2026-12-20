@@ -16,6 +16,14 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.json">
+  <!-- 서버 연결에 필요한 파일을 하나씩 말고 한꺼번에 받기 (아래 V 버전과 같아야 함) -->
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js">
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4318,11 +4326,13 @@
     .od-do { margin-top: 4px; padding: 9px 12px; border-radius: 12px; background: var(--soft); color: var(--main); font-size: 13px; font-weight: 600; text-align: center; }
     .od-do.warn { background: #fff1f0; color: #d9534f; }
   </style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <!-- 글꼴은 화면을 먼저 보여 준 뒤에 불러옴 (글꼴 때문에 하얀 화면이 길어지지 않게) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 </head>
 <body>
   <header>
-    <img class="logo" src="icon-192.png" alt=""><b>멍냥마을</b>
+    <img class="logo" src="logo.webp" alt=""><b>멍냥마을</b>
     <span id="mebox"></span>
     <div class="break"></div>
     <div id="seg"></div>
@@ -4700,7 +4710,7 @@ function mnSwap(root) {
       // 1) 처음 화면: 회원가입 / 로그인 / 둘러보기
       welcome: () => `
         <div class="gate-in welcome">
-          <img class="gate-logo" src="icon-512.png" alt="멍냥마을">
+          <img class="gate-logo" src="logo.webp" alt="멍냥마을">
           <h1>우리 동네 반려생활,<br><em>멍냥마을</em></h1>
           <p class="lead">중고 거래부터 유기동물 분양까지,<br>지금 이웃과 함께 시작해 보세요!</p>
           ${gateWhy ? `<div class="why">${esc(gateWhy)}</div>` : ""}
@@ -8378,7 +8388,7 @@ function mnSwap(root) {
       el.id = "inst";
       el.innerHTML = `
         <div class="inst-card">
-          <img src="icon-192.png" alt="" class="inst-ico">
+          <img src="logo.webp" alt="" class="inst-ico">
           <div class="inst-tx">
             <b>멍냥마을을 앱으로 써 보세요</b>
             <p>홈 화면에서 바로 열리고${isIOS ? ", 아이폰은 이렇게 해야" : ""} 새 채팅 · 우리 동네 실종 소식을 폰 알림으로 받을 수 있어요.</p>

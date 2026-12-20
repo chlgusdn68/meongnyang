@@ -1,16 +1,15 @@
 // 멍냥마을 서비스워커: 앱 파일을 저장해 두고 오프라인에서도 열리게 함
-const CACHE = "meongnyang-v71";
+const CACHE = "meongnyang-v72";
 const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./apple-touch-icon.png"
+  "./logo.webp",
+  "./icon-192.png"
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))));
   self.skipWaiting();
 });
 
@@ -23,22 +22,41 @@ self.addEventListener("activate", e => {
   self.clients.claim();
 });
 
-// 인터넷이 되면 최신 파일, 안 되면 저장해 둔 파일
+// 앱 화면과 그림: 저장해 둔 것을 바로 보여 주고, 화면은 뒤에서 최신 파일을 받아 둠 (다음에 열 때 적용)
+// 그 밖의 파일(약관 등): 인터넷이 되면 최신 파일, 안 되면 저장해 둔 파일
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
   // 서버(Firebase)와 주고받는 요청은 건드리지 않음
-  if (new URL(e.request.url).origin !== location.origin) return;
-  // 화면(html)·서비스워커는 항상 서버에 새 버전이 있는지 물어봄 (GitHub의 10분 저장을 건너뜀)
-  const fresh = e.request.mode === "navigate" || /\/(index\.html)?$/.test(new URL(e.request.url).pathname);
-  e.respondWith(
-    fetch(e.request, fresh ? { cache: "no-cache" } : undefined)
-      .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
-  );
+  if (url.origin !== location.origin) return;
+  const root = new URL("./", self.registration.scope).pathname;
+  const isApp = url.pathname === root || url.pathname === root + "index.html";
+  const isPic = /\.(png|jpe?g|webp)$/i.test(url.pathname);
+  // 주소 뒤에 ?가 붙어도 앱 화면은 하나로 저장
+  const key = isApp ? "./index.html" : e.request;
+
+  const net = () => fetch(e.request, isApp ? { cache: "no-cache" } : undefined).then(async res => {
+    if (res.ok) {
+      const copy = res.clone();
+      const c = await caches.open(CACHE);
+      await c.put(key, copy).catch(() => {});
+    }
+    return res;
+  });
+
+  e.respondWith((async () => {
+    const saved = await (await caches.open(CACHE)).match(key);
+    if (saved && (isApp || isPic)) {
+      if (isApp) e.waitUntil(net().catch(() => {}));
+      return saved;
+    }
+    try { return await net(); }
+    catch (err) {
+      if (saved) return saved;
+      if (e.request.mode === "navigate") { const h = await caches.match("./index.html"); if (h) return h; }
+      return Response.error();
+    }
+  })());
 });
 
 // ===== 폰 알림 =====
