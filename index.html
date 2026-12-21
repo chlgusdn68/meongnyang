@@ -4353,14 +4353,14 @@
     <div class="links">
       <a href="terms.html" target="_blank" rel="noopener">이용약관</a>
       <a href="privacy.html" target="_blank" rel="noopener"><b>개인정보처리방침</b></a>
-      <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a>
+      <a href="refund.html" target="_blank" rel="noopener">배송·교환·환불 규정</a>
     </div>
-    <b>멍냥마을</b> · 대표자 최현우 · 사업자등록번호 563-44-01391
+    <b>멍냥마을</b> · 대표자 최현우 · 사업자등록번호 563-44-01391 (간이과세자)
     <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5634401391" target="_blank" rel="noopener">사업자 정보 확인</a><br>
     통신판매업 신고번호 신고 준비 중<br>
     주소 부산광역시 동래구 명장로 149, 3층 W281호<br>
     전화 010-5222-6391 · 팩스 0504-177-6391 · 이메일 <a href="mailto:meongnyangmaeul@gmail.com">meongnyangmaeul@gmail.com</a><br>
-    주문 취소·환불(청약철회)은 상품을 받은 날부터 7일 안에 할 수 있어요. 자세한 내용은 취소·환불 규정을 봐 주세요.<br>
+    상품은 결제 후 7일 안에 받아요. 주문 취소·교환·환불(청약철회)은 상품을 받은 날부터 7일 안에 할 수 있어요. 자세한 내용은 배송·교환·환불 규정을 봐 주세요.<br>
     멍냥마을은 통신판매중개자이며 스토어 상품의 판매 당사자가 아니에요. 상품·배송·환불의 책임은 각 판매 업체에 있어요.
   </footer>
   <nav id="n"></nav>
@@ -5502,7 +5502,7 @@ function mnSwap(root) {
             <button type="button" class="my-row" data-blocklist="1">🙈 차단한 이웃 ${blockedN ? blockedN + "명" : ""}</button>
             <button type="button" class="my-row" data-give="1">💝 멍냥마을의 기부 약속</button>
             <a class="my-row" href="terms.html" target="_blank" rel="noopener">📄 이용약관</a>
-            <a class="my-row" href="refund.html" target="_blank" rel="noopener">↩️ 취소·환불 규정</a>
+            <a class="my-row" href="refund.html" target="_blank" rel="noopener">↩️ 배송·교환·환불 규정</a>
             <a class="my-row" href="privacy.html" target="_blank" rel="noopener">🔐 개인정보처리방침</a>
           </div>
 
@@ -5514,7 +5514,7 @@ function mnSwap(root) {
           
           <div class="biz-foot">
             <b>멍냥마을</b> · 대표 최현우<br>
-            사업자등록번호 563-44-01391 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5634401391" target="_blank" rel="noopener">사업자 정보 확인</a><br>
+            사업자등록번호 563-44-01391 (간이과세자) <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5634401391" target="_blank" rel="noopener">사업자 정보 확인</a><br>
             통신판매업 신고번호 신고 준비 중<br>
             부산광역시 동래구 명장로 149, 3층 W281호<br>
             문의 <a href="mailto:meongnyangmaeul@gmail.com">meongnyangmaeul@gmail.com</a><br>
@@ -6868,7 +6868,7 @@ function mnSwap(root) {
             ${p.desc ? `<p class="pd-text" style="margin-top:8px">${esc(p.desc)}</p>` : ""}
             ${p.detail.length ? `<div class="gd-detail${p.detail.length > 2 ? " fold" : ""}" id="gdDet">${p.detail.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join("")}
               ${p.detail.length > 2 ? '<button type="button" class="gd-more" data-gd-more="1">상세정보 펼쳐보기 ⌄</button>' : ""}</div>` : !p.desc ? '<p class="pd-text" style="margin-top:8px">설명이 없어요.</p>' : ""}
-            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(s.name)}</b>${josaIGa(s.name)} 책임지고, 멍냥마을은 결제를 중개해요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
+            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(s.name)}</b>${josaIGa(s.name)} 책임지고, 멍냥마을은 결제를 중개해요. <a href="refund.html" target="_blank" rel="noopener">배송·교환·환불 규정</a></p>
             ${mine || me.admin ? `<div class="gd-own">${mine ? `<button type="button" data-good-edit="${p.id}">✏️ 고치기</button>` : ""}<button type="button" class="warn" data-good-del="${p.id}">🗑️ 지우기</button></div>` : ""}
           </div>
           <div class="pd-bar sp-bar">
@@ -9256,7 +9256,7 @@ function mnSwap(root) {
               <div class="tot"><span>결제 금액</span><b>${won(sum + fee)}</b></div>
             </div>
             <div id="payMethods"><p class="empty" style="padding:18px 0">결제 수단을 불러오는 중…</p></div>
-            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(SELLERS[rows[0].p.s].name)}</b>${josaIGa(SELLERS[rows[0].p.s].name)} 책임지고, 멍냥마을은 결제를 중개해요. 발송 전에는 주문 내역에서 바로 취소할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
+            <p class="gd-note">판매·배송·교환·환불은 <b>${esc(SELLERS[rows[0].p.s].name)}</b>${josaIGa(SELLERS[rows[0].p.s].name)} 책임지고, 멍냥마을은 결제를 중개해요. 발송 전에는 주문 내역에서 바로 취소할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">배송·교환·환불 규정</a></p>
             <button type="submit" class="pd-btn pay-go" disabled>${won(sum + fee)} 결제하기</button>
           </form>`;
       },
@@ -9304,7 +9304,7 @@ function mnSwap(root) {
           ${o.status === "cancel" ? `<div class="ct-card"><b class="od-h">취소·환불</b><p class="od-p">${esc(o.cancelReason || "")}${o.paymentKey ? "<br>결제가 취소됐어요. 카드사에 따라 환불까지 며칠 걸릴 수 있어요." : ""}</p></div>` : ""}
           <div class="ct-card"><b class="od-h">배송지</b><p class="od-p">${esc(o.ship.name)} · ${esc(o.ship.phone)}<br>${esc(o.ship.addr)}${o.ship.memo ? `<br>요청: ${esc(o.ship.memo)}` : ""}</p></div>
           <div class="od-btns">${btns.map(([a, t, k]) => `<button type="button" class="${k}" data-ord-act="${a}:${esc(o.id)}">${t}</button>`).join("")}</div>
-          ${buyer ? '<p class="biz-tip">발송 전에는 바로 취소할 수 있고, 받은 뒤에는 업체에 환불을 요청할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>' : ""}
+          ${buyer ? '<p class="biz-tip">발송 전에는 바로 취소할 수 있고, 받은 뒤에는 업체에 환불을 요청할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">배송·교환·환불 규정</a></p>' : ""}
         </div>`;
       },
       settle() {
