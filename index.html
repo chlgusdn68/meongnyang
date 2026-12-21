@@ -98,9 +98,26 @@
     }
 
     main {
-      padding-bottom: 130px;
+      padding-bottom: 20px;
       padding-top: 0;
     }
+
+    /* 모든 화면 맨 아래 사업자 정보 (결제대행사 심사에 필요) */
+    .site-foot {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 18px 20px calc(118px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      line-height: 1.75;
+      color: var(--sub);
+      word-break: keep-all;
+    }
+    .site-foot b { font-weight: 600; color: var(--ink); }
+    .site-foot a { color: var(--sub); }
+    .site-foot .links { margin-bottom: 6px; }
+    .site-foot .links a { margin-right: 12px; font-weight: 600; text-decoration: none; }
+    body.chatting .site-foot { display: none; }
 
     /* 홈 상단 세그먼트 탭 (발견 / 펫스타) — 작은 알약 모양 */
     #seg {
@@ -4329,6 +4346,20 @@
   </header>
 
   <main id="m"></main>
+  <footer class="site-foot">
+    <div class="links">
+      <a href="terms.html" target="_blank" rel="noopener">이용약관</a>
+      <a href="privacy.html" target="_blank" rel="noopener"><b>개인정보처리방침</b></a>
+      <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a>
+    </div>
+    <b>멍냥마을</b> · 대표자 최현우 · 사업자등록번호 563-44-01391
+    <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5634401391" target="_blank" rel="noopener">사업자 정보 확인</a><br>
+    통신판매업 신고번호 신고 준비 중<br>
+    주소 부산광역시 동래구 명장로 149, 3층 W281호<br>
+    전화 010-5222-6391 · 팩스 0504-177-6391 · 이메일 <a href="mailto:meongnyangmaeul@gmail.com">meongnyangmaeul@gmail.com</a><br>
+    주문 취소·환불(청약철회)은 상품을 받은 날부터 7일 안에 할 수 있어요. 자세한 내용은 취소·환불 규정을 봐 주세요.<br>
+    멍냥마을은 통신판매중개자이며 스토어 상품의 판매 당사자가 아니에요. 상품·배송·환불의 책임은 각 판매 업체에 있어요.
+  </footer>
   <nav id="n"></nav>
   <div id="post"></div>
   <div id="shop"></div>
