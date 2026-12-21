@@ -267,12 +267,15 @@ exports.onBizApply = onDocumentWritten("bizApply/{uid}", async e => {
   }
 });
 
-// ===== 스토어 결제 (토스페이먼츠) =====
+// ===== 스토어 결제 (포트원 V2 · KG이니시스) =====
 // 주문은 서버만 만들고 고쳐요 (가격·금액을 이웃 폰에서 바꿀 수 없게). 한 주문 = 한 업체.
 const { FieldValue } = require("firebase-admin/firestore");
 const STORE_CATS = ["스토어", "용품점", "수제간식"];
-const tossKey = () => process.env.TOSS_SECRET || "";
-const tossAuth = () => "Basic " + Buffer.from(tossKey() + ":").toString("base64");
+// PORTONE_SECRET: 포트원 콘솔 > 결제 연동 > 식별코드·API Keys의 V2 API Secret (functions/.env 에만 둬요)
+// PAY_LIVE=1: 이니시스 계약 후 실연동으로 바꾸면 넣어요 (없으면 시험 결제로 표시)
+const PO_API = "https://api.portone.io";
+const poHead = () => ({ Authorization: "PortOne " + (process.env.PORTONE_SECRET || ""), "Content-Type": "application/json" });
+const payLive = () => process.env.PAY_LIVE === "1";
 const saleOf = g => Math.round(g.price * (1 - (g.off || 0) / 100) / 10) * 10;
 const won = n => Number(n || 0).toLocaleString("ko-KR") + "원";
 const bad = (m, c = "invalid-argument") => new HttpsError(c, m);
@@ -317,7 +320,7 @@ exports.orderCreate = onCall(async req => {
   const ref = db.collection("orders").doc();
   await ref.set({
     uid, nick: u.get("nick") || "", seller, biz: b.get("name") || "", items: rows.map(({ fee, ...r }) => r),
-    goodsSum, shipFee, amount, orderName, status: "wait", ship, test: tossKey().startsWith("test_"),
+    goodsSum, shipFee, amount, orderName, status: "wait", ship, test: !payLive(),
     createdAt: FieldValue.serverTimestamp()
   });
   return { orderId: ref.id, amount, orderName };
@@ -326,29 +329,33 @@ exports.orderCreate = onCall(async req => {
 exports.orderConfirm = onCall(async req => {
   const uid = needUid(req);
   const d = req.data || {};
-  const orderId = clip(d.orderId, 64), paymentKey = clip(d.paymentKey, 200), amount = Number(d.amount);
-  if (!/^[\w-]{6,64}$/.test(orderId) || !paymentKey) throw bad("결제 정보가 올바르지 않아요.");
+  const orderId = clip(d.orderId, 64);
+  if (!/^[\w-]{6,64}$/.test(orderId)) throw bad("결제 정보가 올바르지 않아요.");
+  if (!process.env.PORTONE_SECRET) throw bad("결제 서버 설정이 아직 안 됐어요.", "failed-precondition");
   const ref = db.doc("orders/" + orderId);
   const o = await ref.get();
   if (!o.exists || o.get("uid") !== uid) throw bad("주문을 찾지 못했어요.", "not-found");
-  if (o.get("status") === "paid" && o.get("paymentKey") === paymentKey) return { ok: true };
+  if (o.get("status") === "paid") return { ok: true };
   if (o.get("status") !== "wait") throw bad("이미 처리된 주문이에요.", "failed-precondition");
-  if (o.get("amount") !== amount) throw bad("결제 금액이 주문과 달라요.");
-  const r = await fetch("https://api.tosspayments.com/v1/payments/confirm", {
-    method: "POST", headers: { Authorization: tossAuth(), "Content-Type": "application/json" },
-    body: JSON.stringify({ paymentKey, orderId, amount })
-  });
+  // 결제 금액은 폰이 아니라 포트원에서 직접 확인해요 (주문 번호 = 결제 번호)
+  const r = await fetch(`${PO_API}/payments/${encodeURIComponent(orderId)}`, { headers: poHead() });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    await ref.update({ failMsg: cut(j.message || "승인 실패", 120) });
-    throw bad(j.message || "결제를 승인하지 못했어요.", "aborted");
+  if (!r.ok) throw bad(j.message || "결제를 확인하지 못했어요.", "aborted");
+  const total = j.amount && j.amount.total;
+  if (j.status !== "PAID") throw bad("결제가 끝나지 않았어요.", "aborted");
+  if (total !== o.get("amount")) {
+    await ref.update({ failMsg: `금액 다름 (결제 ${total})` });
+    throw bad("결제 금액이 주문과 달라요. 문의해 주세요.", "aborted");
   }
+  const test = !(j.channel && j.channel.type === "LIVE");
   await ref.update({
-    status: "paid", paymentKey, method: cut(j.method || "", 20),
-    receipt: (j.receipt && j.receipt.url) || "", paidAt: FieldValue.serverTimestamp()
+    status: "paid", paymentKey: orderId, pgTx: cut(j.pgTxId || j.transactionId || "", 80), test,
+    method: cut((j.method && (j.method.type || "")) === "PaymentMethodCard" ? "카드" : (j.method && j.method.type) || "", 20),
+    receipt: j.receiptUrl || "", paidAt: FieldValue.serverTimestamp()
   });
   const x = o.data();
-  await pushTo(x.seller, { type: "note", title: `🛒 새 주문${x.test ? " (시험)" : ""}`, body: `${x.orderName} · ${won(amount)} · ${x.ship.name}님`, url: "./#sales", tag: "order" });
+  const amount = x.amount;
+  await pushTo(x.seller, { type: "note", title: `🛒 새 주문${test ? " (시험)" : ""}`, body: `${x.orderName} · ${won(amount)} · ${x.ship.name}님`, url: "./#sales", tag: "order" });
   return { ok: true };
 });
 
@@ -400,12 +407,11 @@ exports.orderAct = onCall(async req => {
     // 이웃: 발송 전까지 바로 취소 · 사장님/관리자: 발송 후에도 환불 처리
     if (!(buyer && st === "paid") && !((seller || boss) && (st === "paid" || st === "ship"))) throw bad("취소할 수 없는 주문이에요. 업체에 환불을 요청해 주세요.", "failed-precondition");
     const reason = clip(d.reason, 100) || (buyer ? "구매자 취소" : "판매자 취소");
-    const r = await fetch(`https://api.tosspayments.com/v1/payments/${encodeURIComponent(x.paymentKey)}/cancel`, {
-      method: "POST", headers: { Authorization: tossAuth(), "Content-Type": "application/json", "Idempotency-Key": "cancel_" + orderId },
-      body: JSON.stringify({ cancelReason: reason })
+    const r = await fetch(`${PO_API}/payments/${encodeURIComponent(x.paymentKey || orderId)}/cancel`, {
+      method: "POST", headers: poHead(), body: JSON.stringify({ reason })
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok && j.code !== "ALREADY_CANCELED_PAYMENT") throw bad(j.message || "결제를 취소하지 못했어요.", "aborted");
+    if (!r.ok && j.type !== "PAYMENT_ALREADY_CANCELLED") throw bad(j.message || "결제를 취소하지 못했어요.", "aborted");
     await ref.update({ status: "cancel", cancelReason: reason, cancelBy: buyer ? "buyer" : boss && !seller ? "admin" : "seller", cancelAt: FieldValue.serverTimestamp() });
     if (buyer) await toSeller("주문이 취소됐어요", `${x.orderName} · ${reason}`);
     else await toBuyer("💸 주문이 취소·환불됐어요", `${x.orderName} · ${won(x.amount)} · ${reason}`);

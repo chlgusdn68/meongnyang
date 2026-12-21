@@ -4301,7 +4301,10 @@
     .pay-h { margin: 10px 2px 0; font-size: 15px; font-weight: 600; }
     .pay-f .ct-row.ct-sm { padding: 10px; border-radius: 16px; background: var(--card, #fff); }
     .pay-f .pay-test { margin: 0; }
-    #payMethods, #payAgree { margin: 0 -8px; }
+    #payMethods { margin: 8px 0 4px; }
+    .pay-card { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border: 1.5px solid var(--main); border-radius: 14px; background: var(--soft); font-size: 14px; }
+    .pay-card b { font-weight: 600; }
+    .pay-card span { margin-left: auto; font-size: 12px; color: var(--sub); }
     .gd-note a, .biz-tip a { color: var(--main); }
     .pd-btn.sub { background: var(--soft); color: var(--main); }
     .sp-bar { gap: 8px; }
@@ -9171,10 +9174,11 @@ function mnSwap(root) {
       $("goodPicT").textContent = goodPics ? `📷 사진 ${Math.min(5, goodPics.length)}장 골랐어요` : "📷 상품 사진 고르기 (5장까지)";
     });
 
-    // ===== 스토어 결제: 장바구니 · 주문서 · 토스페이먼츠 · 주문 내역 · 주문 관리 · 정산 =====
-    // 지금은 시험 결제 키예요 (실제로 돈이 나가지 않음). 계약 후 TOSS_CLIENT와 서버의 TOSS_SECRET만 진짜 키로 바꾸면 돼요.
-    const TOSS_CLIENT = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
-    const PAY_TEST = TOSS_CLIENT.startsWith("test_");
+    // ===== 스토어 결제: 장바구니 · 주문서 · 포트원(KG이니시스) · 주문 내역 · 주문 관리 · 정산 =====
+    // 지금은 시험 채널이에요 (실제로 돈이 나가지 않음). 이니시스 계약이 끝나면 PAY_CHANNEL만 실연동 채널 키로 바꾸고 PAY_TEST를 false로 하면 돼요.
+    const PAY_STORE = "store-4ca3b754-b98f-4cc0-8c52-1ccfc20c6274";
+    const PAY_CHANNEL = "channel-key-2883f46b-61cf-40c7-9a92-797864cfad41";   // 멍냥마을 테스트 (INIpayTest)
+    const PAY_TEST = true;
     const FEE_RATE = 0;   // 멍냥마을 판매 수수료 (아직 안 정함)
     const ORD_ST = { wait: ["결제 대기", "gray"], paid: ["결제 완료", "blue"], ship: ["배송 중", "green"], done: ["구매 확정", "dark"], cancel: ["취소·환불", "red"] };
     const SHIP_CO = ["CJ대한통운", "롯데택배", "한진택배", "우체국택배", "로젠택배", "기타"];
@@ -9244,6 +9248,7 @@ function mnSwap(root) {
             <input name="phone" maxlength="20" inputmode="tel" placeholder="받는 분 연락처 (010-0000-0000)" value="${esc(si.phone || "")}" autocomplete="tel">
             <input name="addr" maxlength="120" placeholder="배송 주소 (도로명 주소와 상세 주소)" value="${esc(si.addr || "")}" autocomplete="street-address">
             <input name="memo" maxlength="60" placeholder="배송 요청사항 (선택)" value="${esc(si.memo || "")}">
+            <input name="email" type="email" maxlength="80" placeholder="영수증 받을 이메일" value="${esc(si.email || me.email || "")}" autocomplete="email">
             <p class="biz-tip">배송지는 이 주문을 보내는 <b>${esc(SELLERS[rows[0].p.s].name)}</b>에게만 전달돼요.</p>
             <div class="pay-sum">
               <div><span>상품 금액</span><b>${won(sum)}</b></div>
@@ -9251,7 +9256,6 @@ function mnSwap(root) {
               <div class="tot"><span>결제 금액</span><b>${won(sum + fee)}</b></div>
             </div>
             <div id="payMethods"><p class="empty" style="padding:18px 0">결제 수단을 불러오는 중…</p></div>
-            <div id="payAgree"></div>
             <p class="gd-note">판매·배송·교환·환불은 <b>${esc(SELLERS[rows[0].p.s].name)}</b>${josaIGa(SELLERS[rows[0].p.s].name)} 책임지고, 멍냥마을은 결제를 중개해요. 발송 전에는 주문 내역에서 바로 취소할 수 있어요. <a href="refund.html" target="_blank" rel="noopener">취소·환불 규정</a></p>
             <button type="submit" class="pd-btn pay-go" disabled>${won(sum + fee)} 결제하기</button>
           </form>`;
@@ -9331,12 +9335,12 @@ function mnSwap(root) {
         </button>`;
     }
 
-    // 토스페이먼츠 결제창 붙이기
-    function loadToss() {
-      if (window.TossPayments) return Promise.resolve();
+    // 포트원 결제창 붙이기
+    function loadPortOne() {
+      if (window.PortOne) return Promise.resolve();
       return new Promise((res, rej) => {
         const sc = document.createElement("script");
-        sc.src = "https://js.tosspayments.com/v2/standard";
+        sc.src = "https://cdn.portone.io/v2/browser-sdk.js";
         sc.onload = res;
         sc.onerror = () => rej(new Error("결제창을 불러오지 못했어요"));
         document.head.appendChild(sc);
@@ -9345,18 +9349,10 @@ function mnSwap(root) {
     async function mountPay(c) {
       const rows = c.now ? [{ qty: c.now.qty, p: prodOf("g_" + c.now.gid) }].filter(r => r.p) : cartRows().filter(r => r.p.s === c.s);
       if (!rows.length || !$("payMethods")) return;
-      const amount = sumOf(rows) + feeOf(rows);
       try {
-        await loadToss();
-        const ck = "c_" + String(myUid() || "guest").replace(/[^A-Za-z0-9_\-=.@]/g, "_").slice(0, 48);
-        const widgets = window.TossPayments(TOSS_CLIENT).widgets({ customerKey: ck });
-        $("payMethods").innerHTML = "";
-        await widgets.setAmount({ currency: "KRW", value: amount });
-        await Promise.all([
-          widgets.renderPaymentMethods({ selector: "#payMethods", variantKey: "DEFAULT" }),
-          widgets.renderAgreement({ selector: "#payAgree", variantKey: "AGREEMENT" })
-        ]);
-        payW = { widgets, c };
+        await loadPortOne();
+        $("payMethods").innerHTML = `<div class="pay-card">💳 <b>신용·체크카드</b><span>KG이니시스 결제창이 열려요</span></div>`;
+        payW = { c };
         const b = document.querySelector(".pay-go");
         if (b) b.disabled = false;
       } catch (e) {
@@ -9370,29 +9366,39 @@ function mnSwap(root) {
       const c = payW && payW.c;
       if (!c || !member()) return;
       const ship = { name: String(f.get("name") || "").trim(), phone: String(f.get("phone") || "").trim(), addr: String(f.get("addr") || "").trim(), memo: String(f.get("memo") || "").trim() };
+      const email = String(f.get("email") || "").trim();
       if (!ship.name) return toast("받는 분 이름을 적어 주세요.");
       if (!/^[0-9+\- ]{9,20}$/.test(ship.phone)) return toast("연락처를 숫자로 적어 주세요.");
       if (ship.addr.length < 5) return toast("배송 주소를 적어 주세요.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("영수증 받을 이메일을 적어 주세요.");
       const items = c.now ? [{ gid: c.now.gid, qty: c.now.qty }] : cartRows().filter(r => r.p.s === c.s).map(r => ({ gid: r.gid, qty: r.qty }));
-      localStorage.setItem("shipInfo", JSON.stringify(ship));
+      localStorage.setItem("shipInfo", JSON.stringify({ ...ship, email }));
       b.disabled = true;
       b.textContent = "주문 만드는 중…";
       try {
         const o = await app.shop.call("orderCreate", { items, ship });
-        await payW.widgets.setAmount({ currency: "KRW", value: o.amount });
         localStorage.setItem("payNow", JSON.stringify({ orderId: o.orderId, gids: c.now ? [] : items.map(x => x.gid) }));
         const base = location.origin + location.pathname;
-        await payW.widgets.requestPayment({ orderId: o.orderId, orderName: o.orderName, customerName: ship.name, successUrl: base + "?pay=ok", failUrl: base + "?pay=fail" });
+        b.textContent = "결제창 여는 중…";
+        // 폰·컴퓨터 모두 결제가 끝나면 이 주소로 돌아와요 (?pay=1&paymentId=…&code=…)
+        const res = await window.PortOne.requestPayment({
+          storeId: PAY_STORE, channelKey: PAY_CHANNEL,
+          paymentId: o.orderId, orderName: o.orderName, totalAmount: o.amount,
+          currency: "CURRENCY_KRW", payMethod: "CARD",
+          customer: { fullName: ship.name, phoneNumber: ship.phone, email },
+          redirectUrl: base + "?pay=1", forceRedirect: true
+        });
+        // 창을 띄우기 전에 막힌 경우에만 여기로 와요
+        if (res && res.code !== undefined) throw Object.assign(new Error(res.message || "결제를 시작하지 못했어요."), { code: res.code });
       } catch (err) {
         console.warn("결제 시작 실패:", err);
         b.disabled = false;
         b.textContent = "다시 결제하기";
-        if (err && err.code === "USER_CANCEL") return toast("결제를 취소했어요.");
         toast(String(err.message || err.code || "결제를 시작하지 못했어요."));
       }
     }
 
-    // 결제창에서 돌아왔을 때 (?pay=ok&paymentKey&orderId&amount / ?pay=fail&code&message&orderId)
+    // 결제창에서 돌아왔을 때 (?pay=1&paymentId=주문번호, 실패하면 &code=…&message=… 도 붙어요)
     async function payReturn(tries = 0) {
       const q = new URLSearchParams(location.search);
       const pay = q.get("pay");
@@ -9402,15 +9408,16 @@ function mnSwap(root) {
         return;
       }
       history.replaceState(null, "", location.pathname);
-      const orderId = q.get("orderId");
-      if (pay === "fail") {
-        toast(q.get("code") === "PAY_PROCESS_CANCELED" ? "결제를 취소했어요." : "결제하지 못했어요. " + (q.get("message") || ""));
+      const orderId = q.get("paymentId") || q.get("orderId");
+      if (q.get("code")) {
+        const msg = q.get("pgMessage") || q.get("message") || "";
+        toast(/cancel|취소/i.test(q.get("code") + msg) ? "결제를 취소했어요." : "결제하지 못했어요. " + msg);
         if (orderId) app.shop.call("orderAct", { act: "drop", orderId }).catch(() => {});
         return;
       }
       toast("결제를 확인하고 있어요…");
       try {
-        await app.shop.call("orderConfirm", { paymentKey: q.get("paymentKey"), orderId, amount: Number(q.get("amount")) });
+        await app.shop.call("orderConfirm", { orderId });
         let pn = {};
         try { pn = JSON.parse(localStorage.getItem("payNow") || "{}"); } catch (e) {}
         if (pn.orderId === orderId) { (pn.gids || []).forEach(g => delete cart[g]); cartSave(); localStorage.removeItem("payNow"); }
