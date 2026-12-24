@@ -4698,7 +4698,7 @@ function mnSwap(root) {
 
     // 로그인·가입 오류를 쉬운 말로
     const AUTH_MSG = {
-      "auth/popup-closed-by-user": "",
+      "auth/popup-closed-by-user": "구글 창이 닫혀서 로그인하지 못했어요. 계정을 골랐는데도 이러면 카카오나 아이디로 로그인해 주세요.",
       "auth/cancelled-popup-request": "",
       "auth/popup-blocked": "팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요.",
       "auth/unauthorized-domain": "이 주소에서는 아직 로그인할 수 없어요.",
@@ -5063,11 +5063,13 @@ function mnSwap(root) {
     })();
 
     // 소셜 로그인·가입 (구글 · 카카오)
+    let signing = false;   // 구글 창이 떠 있는 동안 새 버전 때문에 새로고침되면 로그인이 끊겨서 막아 둠
     async function social(kind, btn) {
       if (kind === "kakao") return KAKAO_REST ? kakaoGo() : toast("카카오 로그인은 곧 열려요. 조금만 기다려 주세요! 🐾");
       if (!app.auth) return toast("서버에 연결하는 중이에요. 잠시 후 다시 눌러 주세요.");
       const msgId = gate === "login" ? "loginMsg" : "joinMsg";
       btn.disabled = true;
+      signing = true;
       try {
         const r = await app.auth.google(store.get("autoLogin") !== "0");
         if (r.hasProfile) {
@@ -5082,6 +5084,8 @@ function mnSwap(root) {
         console.warn("구글 로그인 실패:", err);
         btn.disabled = false;
         say(msgId, authMsg(err), "bad");
+      } finally {
+        signing = false;
       }
     }
 
@@ -10977,7 +10981,7 @@ function mnSwap(root) {
       const hadSw = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (!hadSw || swReloaded) return;
-        const busy = (typeof w !== "undefined" && w) || document.querySelector("#write.show, #room.show, #sheet .sheet-panel, #crop");
+        const busy = signing || (typeof w !== "undefined" && w) || document.querySelector("#write.show, #room.show, #sheet .sheet-panel, #crop");
         const inp = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
         if (!busy && !inp) { swReloaded = true; location.reload(); }
         else if (typeof toast === "function") toast("새 버전이 준비됐어요. 앱을 다시 열면 바뀌어요 ✨");

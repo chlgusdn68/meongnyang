@@ -1,5 +1,5 @@
 // 멍냥마을 서비스워커: 앱 파일을 저장해 두고 오프라인에서도 열리게 함
-const CACHE = "meongnyang-v80";
+const CACHE = "meongnyang-v81";
 const FILES = [
   "./",
   "./index.html",
@@ -29,6 +29,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   // 서버(Firebase)와 주고받는 요청은 건드리지 않음
   if (url.origin !== location.origin) return;
+  // 구글 로그인용 화면(/__/auth/…)도 건드리지 않음
+  if (url.pathname.startsWith("/__/")) return;
   const root = new URL("./", self.registration.scope).pathname;
   const isApp = url.pathname === root || url.pathname === root + "index.html";
   const isPic = /\.(png|jpe?g|webp)$/i.test(url.pathname);
