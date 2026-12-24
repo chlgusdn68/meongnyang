@@ -47,6 +47,7 @@ exports.onDm = onDocumentCreated("rooms/{roomId}/msgs/{msgId}", async e => {
 // 알림함에 새 알림 → 그 사람에게
 const NOTE = {
   cmt: n => `💬 ${n.nick}님이 ${/^talk:/.test(n.ref || "") ? "이야기" : "펫스타"}에 댓글을 남겼어요`,
+  reply: n => `↪️ ${n.nick}님이 내 댓글에 답글을 남겼어요`,
   like: n => /^talk:/.test(n.ref || "") ? `🤍 ${n.nick}님이 이야기에 공감했어요` : `🐾 ${n.nick}님이 펫스타에 발바닥을 눌렀어요`,
   review: n => `⭐ ${n.nick}님이 거래 후기를 보냈어요`,
   walk: n => `🦮 ${n.nick}님이 모임에 참여했어요`
@@ -195,7 +196,7 @@ exports.healthDaily = onSchedule({ schedule: "0 9 * * *", timeZone: "Asia/Seoul"
 
 // 카카오 로그인: 카카오가 준 코드 → 카카오 회원번호 확인 → 멍냥마을 출입증(커스텀 토큰)
 // 키는 functions/.env 의 KAKAO_REST_KEY (깃허브에 올리지 않음)
-const OK_BACK = ["https://chlgusdn68.github.io/meongnyang/", "http://localhost:8123/"];
+const OK_BACK = ["https://chlgusdn68.github.io/meongnyang/", "https://meongnyang-maeul.web.app/", "http://localhost:8123/"];
 exports.kakaoLogin = onCall(async req => {
   const { code, redirectUri } = req.data || {};
   const key = process.env.KAKAO_REST_KEY;

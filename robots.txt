@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meongnyang-maeul.web.app/sitemap.xml

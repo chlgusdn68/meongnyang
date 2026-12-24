@@ -281,7 +281,9 @@ service cloud.firestore {
           && request.resource.data.createdAt == request.time
           && okText("text", 300) && okText("nick", 12) && okText("ava", 8) && myNick()
           && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
-          && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
+          && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt", "to", "toNick"])
+          && (!("to" in request.resource.data) || (request.resource.data.to is string && request.resource.data.to.matches("^[A-Za-z0-9]{10,40}$") && okText("toNick", 12)))
+          && (("to" in request.resource.data) || !("toNick" in request.resource.data));
         allow delete: if request.auth != null
           && (resource.data.uid == request.auth.uid || get(path("star", id)).data.uid == request.auth.uid || admin());
       }
@@ -321,7 +323,9 @@ service cloud.firestore {
           && request.resource.data.createdAt == request.time
           && okText("text", 300) && okText("nick", 12) && okText("ava", 8) && myNick()
           && (!("pic" in request.resource.data) || (request.resource.data.pic is string && request.resource.data.pic.size() <= 600))
-          && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt"]);
+          && request.resource.data.keys().hasOnly(["uid", "nick", "ava", "pic", "text", "createdAt", "to", "toNick"])
+          && (!("to" in request.resource.data) || (request.resource.data.to is string && request.resource.data.to.matches("^[A-Za-z0-9]{10,40}$") && okText("toNick", 12)))
+          && (("to" in request.resource.data) || !("toNick" in request.resource.data));
         allow delete: if request.auth != null
           && (resource.data.uid == request.auth.uid || get(path("talk", id)).data.uid == request.auth.uid || admin());
       }
@@ -388,7 +392,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["read"]);
       allow create: if member() && !banned() && uid != request.auth.uid
         && request.resource.data.from == request.auth.uid
-        && request.resource.data.type in ["cmt", "like", "review", "walk"]
+        && request.resource.data.type in ["cmt", "reply", "like", "review", "walk"]
         && request.resource.data.text is string && request.resource.data.text.size() <= 120
         && request.resource.data.ref is string && request.resource.data.ref.size() <= 80
         && okText("nick", 12) && okText("ava", 8) && myNick()

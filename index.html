@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>멍냥마을</title>
+  <title>멍냥마을 - 우리 동네 반려생활</title>
+  <link rel="canonical" href="https://meongnyang-maeul.web.app/">
   <meta name="theme-color" content="#f8f5f0">
-  <meta name="description" content="우리 동네 반려생활 — 용품, 중고마켓, 유기펫, 펫스타">
+  <meta name="description" content="멍냥마을은 동네 반려인을 위한 앱이에요. 반려용품 스토어, 중고마켓, 유기동물 입양, 실종 동물 찾기, 강아지·고양이 사진 자랑까지 이웃과 함께해요.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="멍냥마을">
   <meta property="og:title" content="멍냥마을 — 우리 동네 반려생활">
   <meta property="og:description" content="반려용품 중고거래, 유기펫 입양, 실종 동물 찾기, 펫스타까지. 우리 동네 이웃과 함께해요 🐾">
-  <meta property="og:url" content="https://chlgusdn68.github.io/meongnyang/">
-  <meta property="og:image" content="https://chlgusdn68.github.io/meongnyang/og.jpg">
+  <meta property="og:url" content="https://meongnyang-maeul.web.app/">
+  <meta property="og:image" content="https://meongnyang-maeul.web.app/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -3627,6 +3628,16 @@
     .st-cn { display: inline; width: auto; margin: 0 4px 0 0; padding: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 700; }
     .st-writer { margin-right: 4px; padding: 1px 6px; border-radius: 6px; background: var(--soft); color: var(--main); font-size: 11px; font-weight: 700; }
     .st-cb small { color: var(--sub); font-size: 12px; }
+    .st-re { display: inline; width: auto; margin: 0; padding: 4px 2px; background: none; color: #6b625b; font-size: 12px; font-weight: 600; }
+    .st-c.re { margin-left: 42px; padding: 8px 0; }
+    .st-c.re .st-ava { flex-basis: 26px; width: 26px; height: 26px; font-size: 13px; }
+    .st-c.on { background: var(--soft); border-radius: 14px; box-shadow: 0 0 0 6px var(--soft); }
+    .st-c.gone p { color: var(--sub); }
+    .st-to { margin-right: 3px; color: var(--main); font-weight: 600; }
+    .st-cf .st-rebar { display: none; flex: 0 0 100%; align-items: center; justify-content: space-between; padding: 0 4px; color: var(--sub); font-size: 13px; }
+    .st-cf.re { flex-wrap: wrap; }
+    .st-cf.re .st-rebar { display: flex; }
+    .st-cf .st-rebar button { padding: 6px 8px; color: var(--sub); font-size: 13px; font-weight: 600; }
     .st-cdel { display: inline; width: auto; margin: 0; padding: 0; background: none; color: var(--sub); font-size: 12px; font-weight: 500; }
     .st-cf {
       position: fixed;
@@ -7324,6 +7335,18 @@ function mnSwap(root) {
 
     // 펫스타 글 자세히 (댓글 포함)
     let cmts = [];
+    let replyTo = null;   // 답글 쓰는 중: { id: 답글 단 댓글, root: 맨 위 댓글, u, nick }
+    function setReply(c) {
+      replyTo = c ? { id: c.id, root: c.to || c.id, u: c.u, nick: c.nick || "이웃" } : null;
+      const f = $("cmtForm");
+      if (!f) return;
+      const i = f.querySelector("input");
+      f.classList.toggle("re", !!replyTo);
+      $("reWho").textContent = replyTo ? replyTo.nick + "님에게 답글 쓰는 중" : "";
+      i.placeholder = replyTo ? "답글을 남겨 주세요" : member() ? "따뜻한 댓글을 남겨 주세요" : "로그인하고 댓글을 남겨 보세요";
+      document.querySelectorAll("#cmtList .st-c").forEach(e => e.classList.toggle("on", !!replyTo && e.dataset.cid === replyTo.id));
+      if (replyTo) i.focus();
+    }
     async function openStar(id, focus = false, kind = "star") {
       let x = findRow(kind, id);
       if (!x && app[kind]) { try { x = await app[kind].get(id); } catch (e) { console.warn(e); } }
@@ -7332,6 +7355,7 @@ function mnSwap(root) {
       if (prof) { profBack = true; }
       postOpen = { kind, id };
       cmts = null;
+      replyTo = null;
       document.body.classList.add("in-post");
       $("post").innerHTML = `
         <div class="pd st-pd">
@@ -7343,6 +7367,7 @@ function mnSwap(root) {
           ${kind === "talk" ? talkFull(x) : starCard(x, true)}
           <div class="st-cl" id="cmtList"><p class="st-cl-empty">댓글을 불러오는 중…</p></div>
           <form id="cmtForm" class="st-cf">
+            <div class="st-rebar"><span id="reWho"></span><button type="button" data-re-off="1">취소</button></div>
             <span class="st-ava">${me.profile ? av(me.profile.ava, me.profile.photo) : "🐾"}</span>
             <input name="c" maxlength="300" placeholder="${member() ? "따뜻한 댓글을 남겨 주세요" : "로그인하고 댓글을 남겨 보세요"}" autocomplete="off" enterkeyhint="send">
             <button type="submit">게시</button>
@@ -7378,14 +7403,25 @@ function mnSwap(root) {
       if (!box || !postOpen) return;
       const x = findRow(postOpen.kind, postOpen.id) || {};
       const rows = (cmts || []).filter(c => !c.u || !blocked[c.u]);
-      box.innerHTML = rows.length ? rows.map(c => `
-        <div class="st-c">
+      // 답글은 맨 위 댓글 아래로 모으기. 맨 위 댓글이 지워졌거나 차단한 이웃이면 자리만 남겨 둠
+      const tops = rows.filter(c => !c.to), kids = {};
+      rows.filter(c => c.to).forEach(c => {
+        if (!kids[c.to]) {
+          kids[c.to] = [];
+          if (!tops.some(t => t.id === c.to)) tops.push({ id: c.to, gone: true, t: ((cmts || []).find(o => o.id === c.to) || c).t });
+        }
+        kids[c.to].push(c);
+      });
+      tops.sort((a, b) => a.t - b.t);
+      const one = c => c.gone ? '<div class="st-c gone"><div class="st-cb"><p>볼 수 없는 댓글이에요.</p></div></div>' : `
+        <div class="st-c${c.to ? " re" : ""}${replyTo && replyTo.id === c.id ? " on" : ""}" data-cid="${esc(c.id)}">
           <button type="button" class="st-ava" data-user="${esc(c.u)}">${avU(c)}</button>
           <div class="st-cb">
-            <p><button type="button" class="st-cn" data-user="${esc(c.u)}">${esc(c.nick || "이웃")}</button>${c.u === x.u ? '<span class="st-writer">작성자</span>' : ""} ${clean(esc(c.text))}</p>
-            <small>${ago(c.t)}${c.mine || x.mine || me.admin ? ` · <button type="button" class="st-cdel" data-cmt-del="${esc(c.id)}">삭제</button>` : ""}</small>
+            <p><button type="button" class="st-cn" data-user="${esc(c.u)}">${esc(c.nick || "이웃")}</button>${c.u === x.u ? '<span class="st-writer">작성자</span>' : ""} ${c.toNick ? `<span class="st-to">@${esc(c.toNick)}</span>` : ""}${clean(esc(c.text))}</p>
+            <small>${ago(c.t)} · <button type="button" class="st-re" data-cmt-re="${esc(c.id)}">답글 달기</button>${c.mine || x.mine || me.admin ? ` · <button type="button" class="st-cdel" data-cmt-del="${esc(c.id)}">삭제</button>` : ""}</small>
           </div>
-        </div>`).join("") : '<p class="st-cl-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요 💬</p>';
+        </div>`;
+      box.innerHTML = tops.length ? tops.map(c => one(c) + (kids[c.id] || []).map(one).join("")).join("") : '<p class="st-cl-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요 💬</p>';
     }
 
     // 발바닥(좋아요) 꾹
@@ -7612,6 +7648,7 @@ function mnSwap(root) {
     let notes = [];
     const NOTE_TXT = {
       cmt: n => `회원님의 ${/^talk:/.test(n.ref || "") ? "이야기" : "펫스타"}에 댓글을 남겼어요${n.text ? `: “${esc(n.text)}”` : ""}`,
+      reply: n => `회원님의 댓글에 답글을 남겼어요${n.text ? `: “${esc(n.text)}”` : ""}`,
       like: n => /^talk:/.test(n.ref || "") ? "회원님의 이야기에 공감했어요 🤍" : "회원님의 펫스타에 발바닥을 꾹 눌렀어요 🐾",
       review: n => `거래 후기를 보냈어요${n.text ? `: “${esc(n.text)}”` : ""}`,
       walk: n => `산책 모임에 참여했어요${n.text ? ` · ${esc(n.text)}` : ""}`
@@ -10083,8 +10120,16 @@ function mnSwap(root) {
       if (ds.starShare) shareStar(ds.starShare);
       if (ds.starMenu) starMenu(ds.starMenu);
       if (ds.starEdit) { closeSheet(); openWrite("star", ds.starEdit); }
+      if (ds.reOff) setReply(null);
+      if (ds.cmtRe && postOpen) {
+        if (!member()) {
+          if (me.anon === false) startJoin(me.hasGoogle || me.hasKakao ? "google" : "id");
+          else openGate("welcome", "답글을 달려면 회원가입이나 로그인을 해 주세요 🐾");
+        } else setReply((cmts || []).find(c => c.id === ds.cmtRe) || null);
+      }
       if (ds.cmtDel && postOpen && app[postOpen.kind] && confirm("이 댓글을 지울까요?")) {
         const pid = postOpen.id, pk = postOpen.kind;
+        if (replyTo && replyTo.id === ds.cmtDel) setReply(null);
         app[pk].delComment(pid, ds.cmtDel).then(() => loadCmts(pid))
           .catch(err => { console.warn("댓글 삭제 실패:", err); toast("지우지 못했어요."); });
       }
@@ -10675,12 +10720,18 @@ function mnSwap(root) {
         input.value = "";
         input.disabled = true;
         try {
-          await app[pk].addComment(pid, text.slice(0, 300));
+          const re = replyTo;
+          const cid = await app[pk].addComment(pid, text.slice(0, 300), re);
           const x = findRow(pk, pid);
-          if (x && app.notes) app.notes.send(x.u, "cmt", text.slice(0, 60), pk + ":" + pid);
+          if (app.notes) {
+            if (re) app.notes.send(re.u, "reply", text.slice(0, 60), pk + ":" + pid);
+            // 글쓴이가 곧 답글 받는 사람이면 알림은 한 번만
+            if (x && !(re && re.u === x.u)) app.notes.send(x.u, "cmt", text.slice(0, 60), pk + ":" + pid);
+          }
+          if (replyTo === re) setReply(null);
           await loadCmts(pid);
-          const l = $("cmtList");
-          if (l && l.lastElementChild) l.lastElementChild.scrollIntoView({ block: "nearest" });
+          const l = document.querySelector(`#cmtList [data-cid="${cid}"]`);
+          if (l) l.scrollIntoView({ block: "center" });
         } catch (err) {
           console.warn("댓글 실패:", err);
           input.value = text;
@@ -11230,22 +11281,26 @@ function mnSwap(root) {
             ava: x.get("ava") || "",
             pic: x.get("pic") || "",
             text: x.get("text") || "",
+            to: x.get("to") || "",
+            toNick: x.get("toNick") || "",
             t: x.get("createdAt", { serverTimestamps: "estimate" })?.toMillis?.() || Date.now(),
             mine: x.get("uid") === auth.currentUser?.uid
           }));
         },
-        addComment: (id, text) => {
+        addComment: (id, text, re) => {
           const b = writeBatch(db);
-          b.set(doc(collection(db, col, id, "cmts")), {
+          const ref = doc(collection(db, col, id, "cmts"));
+          b.set(ref, {
             uid: auth.currentUser.uid,
             nick: profile?.nick || "",
             ava: profile?.ava || "",
             ...(profile?.photo ? { pic: profile.photo } : {}),
             text,
+            ...(re ? { to: re.root, toNick: re.nick.slice(0, 12) } : {}),
             createdAt: serverTimestamp()
           });
           b.update(doc(db, col, id), { cmt: increment(1) });
-          return b.commit();
+          return b.commit().then(() => ref.id);
         },
         delComment: (id, cid) => {
           const b = writeBatch(db);
