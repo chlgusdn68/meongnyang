@@ -2,3 +2,4 @@
 .DS_Store
 functions/node_modules/
 functions/.env
+.firebase/
